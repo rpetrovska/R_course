@@ -1,0 +1,557 @@
+---
+title: "Курс програмування в R"
+author: "Роксолана Петровська"
+date: "`r Sys.Date()`"
+output:
+  #html_document: default
+  pdf_document:
+    extra_dependencies: ["titlesec","longtable", "float"]
+    latex_engine: lualatex
+    includes:
+      in_header: header.tex
+lang: uk
+csquotes: true
+tables: true
+mainfont: "Tahoma"
+sansfont: "Tahoma"
+monofont: "Courier New"
+fontsize: 10pt
+header-includes:
+  - \usepackage{pdflscape}
+  - \usepackage{polyglossia}
+  - \setmainlanguage{ukrainian}
+  - \usepackage{csquotes}
+  - \usepackage{titlesec}
+  - \usepackage{longtable}
+  - \AtBeginEnvironment{longtable}{\small}
+  - \usepackage{tabularray}
+  - \setmainlanguage{ukrainian}
+  - \usepackage{caption}
+  - \newfontfamily\cyrillicfont{Tahoma}[Script=Cyrillic]
+  - \newfontfamily\cyrillicfontsf{Tahoma}[Script=Cyrillic]
+  - \newfontfamily\cyrillicfonttt{Courier New}[Script=Cyrillic]
+  - \titlespacing*{\section}{0pt}{0pt}{5pt} #space before / after headers
+  - \titlespacing*{\subsection}{0pt}{0pt}{4pt} #space before / after headers
+  - \DefineVerbatimEnvironment{Highlighting}{Verbatim}{fontsize=\small,commandchars=\\\{\}}
+  - \usepackage{tcolorbox}
+  - \newtcolorbox{yellowbox}{colback=yellow, colframe=yellow, coltext=black, boxsep=5pt, arc=4pt}
+linestretch: 1.3
+geometry: margin=2cm
+---
+
+\captionsetup[table]{labelformat=empty} # table caption without numbers
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_chunk$set(echo = TRUE, dev="cairo_pdf")
+
+library(knitr)
+library(kableExtra)
+library(tinytex)
+library(formatR)
+library(readr) 
+library(dplyr)
+library(ggplot2)
+library(plotly)
+library(rstatix)
+```
+
+#### 1. ПІДГОТОВКА ДАНИХ ДО АНАЛІЗУ
+
+##### **1.1 Підготовка файлів для роботи в R**
+
+- Табличні дані у форматі .xls, .xlsx, .txt, .parquet, тощо можуть містити кириличні знаки, як в назві стовпчиків чи рядків, так і в комірках таблиць. Для роботи в R, назви стовпчиків потрібно писати латинськими знаками. В комірках чи рядках кириличні знаки можуть зберігатися. 
+
+::: {.yellowbox data-latex=""}
+**`R`** не читає кириличні знаки в назві стовпчиків тільки латинські. В назві стовпчиків не можна використовувати: і) пропуски між знаками чи словами; іі) знаки **\*`. , : - ? ! * " ' @`**. Латинські слова в назвах колонок потрібно об"єднувати нижнім підкресленням, як от: tree_dbh_cm.
+:::
+
+##### **1.2 Робота з файлами**
+
+##### [*Копіювання файлів*]{.smallcaps}
+
+- Всі оригінальні файли копіюються в робочу папку. Всі маніпуляції з табличними даними проводяться з копіями файлів, а оригінальні дані залишаються недоторканими. Робоча папка визначається як:
+
+```{r working folder, echo=T, warning=F}
+
+setwd('C:/Users/Roksolana/Desktop/R_course/instructions_examples')
+
+```
+
+Шлях до файлу чи папки обов"язково закривається лапками **`" "`** або **`' '`**, але не змішаними лапками **`" '`**.
+
+::: {.yellowbox data-latex=""}
+Шлях до файлів чи папок в **`R`** прописується через похилу вперед риску **/**, а не через похилу назад риску **`\`**.
+:::
+
+```{r copy_files, echo=TRUE, tidy=TRUE, tidy.opts=list(blank=FALSE, width.cutoff=65)}
+
+files_to_copy = c('C:/Users/Roksolana/Desktop/nfi_spain/nfi_spain_plot.csv', 'C:/Users/Roksolana/Desktop/nfi_spain/nfi4_spain_tree.csv')
+destination = "C:/Users/Roksolana/Desktop/R_course/instructions_examples/"
+file.copy(from = files_to_copy, to = destination)
+```
+
+##### [*Завантаження файлів і прочитання кирилиці в .xlsx /.xls файлах*]{.smallcaps}
+
+- Для завантаження ексель файлів найкраще підходить пакет `readxl`
+- Для завантаження пакета використовуємо команду `install.packages(readxl)`, а після неї команду `library(readxl)`, щоб переконатися, що пакет завантажився.
+- Команда `head(table, n)` показує перші рядки завантаженого файла, n - кількість рядків для показу.
+
+```{r excel reading, echo=TRUE, warning=F, tidy=TRUE, tidy.opts=list(width.cutoff=65)}
+
+library(readxl) 
+sp=read_excel('C:/Users/Roksolana/Desktop/R_course/code_species.xlsx', sheet=1) 
+head(sp, 3)
+```
+
+##### [*Завантаження файлів і прочитання кирилиці в .csv /.txt файлах*]{.smallcaps}
+
+- Спочатку змініть установки **R** для прочитання кирилиці: `Sys.setlocale("LC_CTYPE", "ukrainian")`
+- Завантажте пакет `readr` і вкажіть код Windows-1251 для кирилиці. Пакет найкраще справляється з розшифровкою кирилиці, особливо файлів створених у Windows.
+- Команда `dim()` показує кількість рядків і стовпчиків, а команда `str()` тип даних для кожного стовпчика.
+
+```{r csv reading, echo=TRUE, warning=F, message=F, tidy=TRUE, tidy.opts=list(width.cutoff=55)}
+
+Sys.setlocale("LC_CTYPE", "ukrainian")
+library(readr) 
+inv=read_csv('C:/Users/Roksolana/Desktop/R_course/inventory_1.csv', 
+             locale = locale(encoding = "Windows-1251"))  
+dim(inv)
+str(subset(inv))
+```
+
+##### [*Завантаження файлів і прочитання*]{.smallcaps} .csv/.txt файлів виключно з латиницею
+
+- Це найлегший випадок, файли відкриваються базовою функцією `read.csv()`, тому завантаження спеціального пакету не вимагається.
+- Команда `View()` вивантажує повну таблицю для огляду. Якщо файли великі за обсягом, цією командою користуватися не рекомендується.
+
+```{r csv read, echo=FALSE, warning=F, message=F, tidy=TRUE, tidy.opts=list(width.cutoff=55)}
+
+tree=read_csv('C:/Users/Roksolana/Desktop/R_course/instructions_examples/nfi4_spain_tree.csv') 
+plot=read_csv('C:/Users/Roksolana/Desktop/R_course/instructions_examples/nfi_spain_plot.csv') 
+View(tree)
+```
+
+##### **1.3 Робота з даними**
+
+- В даному курсі використана частина даних лісової статичної інвентаризації НПП Бойківщина (власник даних Франкфуртське зоологічне товариство), національної інвентаризації лісів Іспанії (пакет [forestdata](https://cidree.github.io/forestdata/news/index.html), A. C. Gonzalez).
+
+##### [*Підсумкові результати*]{.smallcaps}
+
+- Функція `summary()` описує основні параметри даних в таблиці і виявляє пропущені, але не дубльовані дані.
+
+```
+{r summary, echo=TRUE, message=FALSE, warning=FALSE}
+
+kable(summary(tree), format = "latex", booktabs = TRUE) %>%
+  kable_styling(position = "left",
+            latex_options =c("scale_down","HOLD_position")) 
+```
+
+##### [*Виявлення пропущених даних*]{.smallcaps}
+
+- Функція `colSums(is.na())` виявляє пропущені дані у всіх стовпчиках таблиці в більш компактному вигляді.
+
+```{r missing, echo=TRUE, warning=F, message=F}
+
+colSums(is.na(tree))
+```
+
+##### [*Фільтрування, дедуплікація, зміна формату даних, об"єднання, відбір, консолідація*]{.smallcaps}
+
+- Основні функції пакета dplyr/tidyvers застосовують для маніпуляції табличними даними. Функції `filter, distinct, mutate, group_by, select, summarize, join` дозволяють фільтрувати, дедуплікувати, створювати нові колонки чи змінювати їх, об"єднувати різні таблиці, відбирати, групувати і консолідувати дані. Зазначені функції можна об"єднувати в один конвеєр обробки даних за допомогою знака `%>%`.
+
+- Функція `filter` виявляє тільки рядки, де комбінація `plot` і `tree_id`, що підраховується функцією `n()`, з"являється більше ніж один раз: `n()>1.`
+
+- Функція `distinct` відкидає (але не видаляє) дуплікати, залишаючи тільки унікальні значення `tree_id`. Якщо не вказати `plot`, у комбінації з `tree_id`, то `distinct` буде вважати дуплікатами всі дерева з однаковими номерами, але на різних площах. Функція `.keep_all=TRUE` залишає решту стовпчиків з даними.
+
+Кількість рядків в завантаженій оригінальній таблиці
+
+```{r dimension, echo=TRUE, warning=F, message=F}
+
+library(dplyr)
+dim(tree)[1]
+```
+
+Виявлені дуплікати в стовпчику tree_id
+
+```{r double, echo=TRUE, warning=F, message=F}
+
+kable(tree%>%
+        filter(n() > 1, .by = c(plot, tree_id))) %>%
+  kable_styling(font_size = 8, latex_options = c("scale_down","HOLD_position"))
+```
+
+Дедуплікована таблиця
+
+```{r deduplicated, echo=TRUE, warning=F, message=F}
+
+tree_deduplicated=tree%>%
+  distinct(plot, tree_id, .keep_all=TRUE)
+```
+
+Кількість рядків в дедуплікованій таблиці
+
+```{r dimension deduplicated, echo=TRUE, warning=F, message=F}
+
+dim(tree_deduplicated)[1]
+```
+
+- Функцiя `mutate` змінює формат даних колонок чи створює нову колонку. У таблиці `tree` колонка `tree_id` читається як знаки (character), а повинна читатися як ціле число (integer). Створимо нову колонку, де `d_mm` - діаметр дерева на висоті 1,3 м буде перерахований в см.
+
+```{r change format, include=FALSE}
+
+tree_deduplicated=tree_deduplicated%>%
+  mutate(tree_id=as.character(tree_id))
+str(tree)
+```
+
+```{r mutate, echo=TRUE, warning=F, message=F}
+
+str(tree_deduplicated$tree_id) 
+tree_formated=tree_deduplicated%>%
+  mutate(tree_id=as.integer(tree_id), d_cm=d_mm/10)
+str(tree_formated$tree_tree_id) 
+```
+
+- Дві таблиці об"єднуються за первинним ключем (`plot`) за допомогою `join`. Різні типи `join` (див. Рисунок 1) утворять різні результати. У нашому випадку, ми хочемо до кожного рядка з `tree_id` доєднати відповідний рядок з таблиці `plot` , а отже нам потрібен `left_join.`
+
+```{r join, echo=TRUE, warning=F, message=F}
+
+head(plot) 
+
+two_tables=tree_formated %>% 
+  left_join(plot, by=c('plot'))
+View(two_tables) 
+```
+
+
+```{r, join_picture, out.width="40%", echo=FALSE, fig.align="center", fig.cap="Різні типи об'єднання двох таблиць"}
+knitr::include_graphics("C:/Users/Roksolana/Desktop/R_course/join_diagram.png")
+```
+
+- Функція `select` відбирає тільки цікаві нам стовпчики (але не видаляє їх), а `group_by, summarize` консолідують і підсумовують дані за певними ознаками. Вираз `select(-c(ifn3_order, d_mm))` відкидає непотрібні стовпчики, а вираз без мінусу відбирає їх як потрібні для аналізу. Функція `mean(d_cm, na.rm=TRUE)` підраховує середній діаметр дерев, НЕ враховуючи пропущені дані NA. Без `na.rm=TRUE`, якщо дані містять NA, середнє значення і середнє квадратичне відхилення неможливо обрахувати.
+
+```{r consolidate, echo=TRUE, warning=F, message=F}
+
+summary_table=two_tables %>% 
+  select(-c(ifn3_order, d_mm))%>%
+  group_by(species_name) %>% 
+  summarize(mean_dbh_cm=mean(d_cm, na.rm=TRUE), 
+            median_dbh_cm=median(d_cm, na.rm=T),
+            sd_dbh_cm=sd(d_cm, na.rm=T),
+            var_db_cm=var(d_cm, na.rm=T))
+```
+
+```{r consolidate_table, echo=FALSE, warning=F, message=F}
+
+kable(summary_table, longtable = FALSE, format="latex")%>%
+  kable_styling(font_size=8, latex_options = c("scale_down",
+                                               "HOLD_position",
+                                               "repeat_header"))
+```
+
+- Наостанок, всі маніпуляції з даними можна прописати одним рядком за допомогою конвеєра `%>%` :
+
+```{r pipeline, echo=TRUE, warning=F, message=F}
+
+summary_table=tree %>% 
+  distinct(plot, tree_id, .keep_all = TRUE) %>%
+  mutate(tree_id=as.integer(tree_id), 
+         d_cm=d_mm/10) %>%
+  left_join(plot, by='plot') %>%
+  select(-c(ifn3_order, d_mm))%>%
+  group_by(species_name) %>% 
+  summarize(mean_dbh_cm=mean(d_cm, na.rm=T), 
+            median_dbh_cm=median(d_cm, na.rm=T),
+            sd_dbh_cm=sd(d_cm, na.rm=T),
+            var_db_cm=var(d_cm, na.rm=T))
+```
+
+##### **1.4 Вибір стовпчиків і рядків у таблиці**
+
+- Вибирати один стовпчик таблиці `tree` можна декількома шляхами: i) за допомогою `$`, наприклад `tree$species_name`; іі) `tree[, 'species_name']`, де кома включає вибір всіх рядків і назву стовпчика; iii) або за допомогою індексів вибрати той же стовпчик `tree[, 6]`, де 6 - це номер стовпчика `species_name.`
+
+- Кілька стовпчиків можна обирати за допомогою кількох індексів, наприклад `tree[, c(1,6)]`, де кома включає всі рядки, а `с(1,6)` вибір стовпчиків `province` i `species_name`. Послідовний вибір кількох стовпчиків роблять за допомогою `tree[, 1:6]`, де `1:6` - це стовпчики від одного до шести.
+
+- Вибір рядків здійснюється по аналогії з вибором стовпчиків, наприклад, `tree[c(2,6), ]`, де `c(2,6)` - вибір тільки другого і шостого рядка, а кома - вибір всіх стовпчиків. Аналогічно в `tree[4:8, ]` обираються всі послідовні рядки від четвертого до восьмого. Таким чином, можна обирати будь-які рядки і стовпчики, наприклад `tree[c(3,5), c(4:8)]` обирає дані на перетині третього і п"ятого рядка зі стовпчиками від четвертого до восьмого.
+
+##### **1.5 Візуалізація даних для швидкого аналізу і виявлення статистичних викидів**
+
+- Графічна візуалізація за допомогою пакету `ggplot2` дозволяє будувати графік шар за шаром (Рисунок 2), включаючи статистичні обрахунки та естетичну частину графіка. Розглянемо приклад, де коробкова і скрипкова діаграми поєднуються. Такий графік інформує про медіану, середнє значення, статистичні викиди і повний розподіл даних.
+
+```{r, ggplot2_picture, out.width="55%", echo=FALSE, fig.align="center", fig.cap="Граматика графіки ggplot2"}
+knitr::include_graphics("C:/Users/Roksolana/Desktop/R_course/ggplot2_simple.png")
+```
+
+- `geom_boxplot` візуалізує коробкову діаграму, а `geom_violin` - скрипкову діаграму. Статистичний шар формується за допомогою `stat_summary`. Підписи вибірки для кожного виду дерев наносяться за допомогою `geom_text`. Естетичні шари графіка, такі як `theme / theme_classic` контролюють розміщення легенди, тло, деякі підписи, `guides` відповідає за легенду і кількість колонок в легенді `(guide_legend(ncol=2))`, а `labs` - за підписи осі `x` та `y`.
+
+- Функція `aes` визначає `x` та `y` координати, в нашому випадку `x=species_name, y=d_cm` , кольори контурів та заливку графічних об"єктів. В коробковій діаграмі звужені участки - `notch` навколо медіани дозволяють візуально порівнювати медіани різних видів дерев. Крім того, можна окремо визначити колір `outlier.colour` та форму викидів `outlier.shape`. Параметр `alpha` визначає прозорість кольору (Рисунок 3).
+
+- Для графіка створимо дві таблиці, в одній виберемо чотири види дерев і їхні діаметри за допомогою `filter`(`%in%)`. Цей вираз використовується, якщо потрібно вибрати декілька значень. В **`R`** категорійні значення завжди пишуться з лапками, а нумеричні - без лапок. В другій таблиці підрахуємо кількість заміряних діаметрів за винятком пропущених даних.
+
+```{r, tables, echo=TRUE, warning=F, message=F}
+
+four_species=tree_formated %>%
+  filter(species_name %in% c('Eucalyptus globulus', 'Quercus robur',
+                             'Pinus radiata','Acer pseudoplatanus'))
+count_obs=tree_formated %>%
+  filter(species_name %in% c('Eucalyptus globulus', 'Quercus robur',
+                             'Pinus radiata', 'Acer pseudoplatanus')) %>%
+  group_by(species_name) %>% 
+  summarize(obs_diameter = sum(!is.na(d_cm)), 
+            label_height= 0, 
+            .groups = "drop")
+```
+
+```{r, boxplot, fig.height=3.5, fig.width=6, echo=TRUE, fig.align="center", warning=FALSE, message=FALSE, fig.cap="Скрипкова і коробкова діаграми. Значення n - це розмір вибірки. Золоті точки - діаметри дерев, червоні точки - середні значення діаметрів, сірі ромби - викиди, звужені місця коробкової діаграми - медіани, нижні і верхні вуса відповідно (Q1 - 1.5 х IQR) і (Q3 + 1.5 х IQR), де IQR міжквартильний розмах."}
+
+library(ggplot2)
+
+ggplot(four_species, aes(species_name, d_cm))+
+  geom_violin(aes(color=species_name), 
+              alpha=0.5, width=1.4, trim = TRUE)+
+  geom_jitter(position = position_jitter(seed = 1, width = 0.13),
+              color='goldenrod2', alpha=0.8, size=1.5, shape=1)+
+  geom_boxplot(notch=T, alfa=0.01, width=0.18, outlier.shape = 18,
+               fill="transparent", color='gray40', outlier.colour = "gray40",
+               outlier.size =3)+
+  stat_summary(fun = "mean", geom = "point", color='red')+
+  geom_text(data=count_obs, aes(species_name, label_height,
+                                label = paste0('n=',obs_diameter)))+
+  labs(x='', y='Діаметр дерев [см] на висоті 1.3 м')+
+  theme_classic()+
+  theme(legend.position = 'none', legend.title = element_blank())+
+  guides(fill=guide_legend(ncol=2))
+```
+
+##### 1.6 Інтерпретація
+
+- На 13 пробних площах було обліковано діаметри чотирьох видів дерев *A. pseudoplatanus* (n=10), *E. globulus* (n=148), *P. radiata* (n=31) і *Q. robur* (n=7). Результати візуального порівняльного аналізу скрипкової і коробкової діаграм (Рисунок 3) демонструють розподіл діаметрів дерев в міжквартильному розмаху IQR і величину мінливості поза нижнім Q1 і верхнім Q3 квартилем. Розподіл даних в *E. globulus* асиметричний вправо (медіана ближча до нижнього Q1 квартилю), *Q. robur* - асиметричний вліво (медіана ближча до верхнього Q3 квартилю), а в *P. radiata* майже симетричний. Викиди лежать поза межами нижніх (Q1 - 1.5 х IQR) і верхніх вус (Q3 + 1.5 х IQR) коробкової діаграми. Скрипкові форми характеризують густину ймовірності даних: чим вищі піки як в *A. pseudoplatanus*, тим більше даних концентрується в даному піку і менша мінливість діаметрів.
+- Саме тому діаметри дерев *A. pseudoplatanus* характеризуються низькою дисперсією σ^2^=10.0 см (коротка скрипкова діаграма) у порівнянні з *E. globulus* (σ^2^=142.0 см), *P. radiata* (σ^2^=263.6 см) чи *Q. robur* (σ^2^=146.8 см) зі значними величинами викидів. Рівень медіан *A. pseudoplatanus* (медіана=16.7 см) та *E. globulus (*медіана*=*17.0 см) майже однаковий, однак для підтвердження припущення про рівність діаметрів потрібен статистичний тест. Однак рівні медіан *Q. robur (медіана=26.0 см)* і *P. radiata (медіана =56.6 см)* значно відрізняються між собою і від *A. pseudoplatanus* та *E. globulus*. Тому навіть без попереднього статистичного тесту можна припускати, що діаметри дерев *Q. robur* і *P.radiata* значно відрізняються від решти видів і один від одного на рівні значущості 5% (p\<0.05).
+
+\newpage
+
+#### 2. ТЕСТУВАННЯ ГІПОТЕЗ
+
+##### **2.1 Як формулювати наукове запитання і гіпотезу?**
+
+- **Наукове запитання має стосуватися вимірюваних даних**.
+- Нульова гіпотеза **H~0~** стверджує, що немає різниці чи впливу між виміряними спостереженнями. Альтернативна гіпотеза **H~1~** стверджує протилежне. Починаємо тестування гіпотез з припущення, що **H~0~** є вірною.
+- Ймовірність різниці/впливу між виміряними спостереженнями визначають за допомогою `p-значення`. За умови **H~0~** це імовірність отримати результат рівний або екстремальніший ніж той, що фактично спостерігався. Поріг, який визначає, наскільки малим має бути `p-значення`, щоб не вірити **H~0~** називається рівнем значущості `α` і визначається самим дослідником (0.05, 0.01, тощо).
+- `p-значення` показує чи перевищує різниця/вплив рівень випадкової мінливості, **проте не дає відповіді, наскільки велика ця різниця/вплив. В практичній площині не тільки статистична значущість має значення, але й величина різниці/впливу**. Велика вибірка чи мале середньоквадратичне відхилення показують маленькі стистично значущі `p-значення`, проте практична різниця може бути нікчемною, тоді як маленькі вибірки не фіксують статистичної значущої різниці в популяції, але величина різниці має практичне значення. Тому достатню велику різницю називають "практичною", а в клінічних дослідженнях "клінічною" і вона не залежить від розміру вибірки. Такі інструменти як розмір ефекту та довірчі інтервали допомагають визначити практичну значущість різниці/впливу.
+
+##### **2.2 Типи даних, незалежні виміри і статистичні тести**
+
+- Використовують параметричні чи непараметричні статистичні тести в залежності від типів даних (Рисунок 4) і наукового запитання.
+
+```{r, data_type, out.width="70%", echo=FALSE, fig.align="center", fig.cap="Типи даних"}
+knitr::include_graphics("C:/Users/Roksolana/Desktop/R_course/data_types.png")
+```
+
+Якщо одне й те саме дерево вимірювалося декілька разів в експерименті "до і після", наприклад, з підживлення добривами, то такі вимірювання є залежними. Лісова інвентаризація одних і тих самих дерев кожні 5-10 років також створює залежні вимірювання (діаметрів, висот, тощо). Такі дані завжди корелюють між собою. Об"єкти досліджень незалежні, якщо, наприклад, пробні площі були вибрані випадковим чином, а отже виміри дерев на площі А ніяк не впливають чи не пов"язані з вимірами дерев на площі Б, а значить є незалежними. Таблиця 1 узагальнює найпоширеніші статистичні тести для порівняння середніх значень **неперервної** залежної змінної.
+
+````{=tex}
+\begin{landscape}
+
+```{r, hypothesis, results='asis', message=FALSE, echo=FALSE}
+
+hypothesis=read_csv("C:/Users/Roksolana/Desktop/R_course/hypothesis_continuous.csv")
+
+knitr::kable(hypothesis, booktabs = TRUE, linesep = "",
+             caption = "Таблиця 1. Найпоширеніші статистичні тести для середнього значення неперервної залежної змінної",  digits = 1, row.names = TRUE, 
+             format='latex')%>%
+  kable_styling(font_size=9.5, 
+                latex_options = c("scale_down", "striped"))%>%
+  column_spec(1, width = "0.5cm")%>%
+  column_spec(2, width = "2.5cm")%>%
+  column_spec(3, width = "2.5cm")%>%
+  column_spec(4, width = "4cm")%>%
+  column_spec(5, width = "7cm")%>%
+  column_spec(6, width = "6cm")%>%
+  column_spec(7, width = "6cm")%>%
+  column_spec(8, width = "6cm")
+```
+\end{landscape}
+````
+
+##### **2.3 Однофакторний дисперсійний аналіз з повторними вимірюваннями ANOVA**
+
+- Порівняємо суми площ поперечних перерізів (G) живих дерев на декількох постійних пробних площах другої, третьої і четвертої національної інвентаризація лісів в провінції Кантабрія, Іспанія. В таблиці хвиля інвентаризації (`version`) є фактором з трьома рівнями (`nf2, nf3, nf4`). Одні й ті ж дерева вимірювалися тричі на одних і тих самих пробних площах.
+- **Припущення**: допускаємо, що не всі дерева присутні в першій хвилі будуть присутні в третій хвилі. Смертність старих і рекрутинг молодих дерев, що досягли інвентаризаційного розміру 7.5 см, стається випадковим чином і не залежить від виду дерев.
+- **Наукове запитання**: чи є різниця в G дерев на обраних пробних площах між трьома хвилями лісової інвентаризації?
+- **H~0~:** G дерев в кожній хвилі лісової інвентаризації рівні. **H~1~:** принаймні одна хвиля лісової інвентаризації різниться G дерев.
+
+```{r, nfi, message=FALSE, warning=FALSE, echo=TRUE}
+
+nfi=read.csv("C:/Users/Roksolana/Desktop/R_course/instructions_examples/nfi_spain_tree.csv")
+
+summary(nfi[,c(4:6,8:15)])
+```
+
+- Відберемо номери площ присутні в усіх трьох інвентаризаціях. Рядки, згруповані за пробною площею, фільтруються `filter(n_distinct(version)==3)` по пробній площі в кожній з трьох хвиль. Також обчислимо G дерев на кожній пробній площі, в кожній хвилі. Мертві дерева, позначені категорією "6", виключимо з аналізу `(!tree_quality_wood=='6'`) за допомогою знаку `!`.
+
+```{r, ba, message=FALSE, warning=FALSE, echo=TRUE}
+
+c(selected_plots=nfi%>%
+  group_by(plot)%>%
+  filter(n_distinct(version, na.rm = TRUE) == 3)%>%
+  distinct(plot))
+
+ba=nfi%>%
+  mutate(tree_area_cm2=pi*(tree_dbh_cm/2)^2)%>%
+  filter(plot %in% 
+           c(6, 11, 13, 15, 19,33,37,40,47,50,52,71,78,83,85,86,
+             89,90,91,98,108,110,112,114,120,121,131,
+             134,135,138,139,142,145),
+         !tree_quality_wood=='6')%>%
+  group_by(version, plot)%>%
+  summarize(G_m2_plot=sum(tree_area_cm2, na.rm=T)/10000)%>%
+  ungroup()
+
+head(ba)
+
+```
+
+##### **2.4 Перевірка припущень лля однофакторного дисперсійного аналізу з повторними вимірюваннями ANOVA**
+
+- **Візуальний огляд** за допомогою скрипкової і коробкової діаграми показує різні середні і медіанні значення G для кожного періоду, зростаючу, а потім спадну зміну G, а також викиди.
+
+
+::: {.yellowbox data-latex=""}
+Для дискретних значень осі Х, функція `stat_summary(aes(group=1))` дозволяє згрупувати і вивести середнє значення (в даному випадку G в кожному періоді). Її застосування відміняє вищу за пріорітетністю естетику групування `(aes(group))` і `(aes(сolor))`. Для неперервних значень осі Х, `stat_summary(aes(group=1))` не застосовується.
+:::
+
+
+```{r, count_plot, echo=FALSE, warning=FALSE, message=FALSE}
+
+count_plot=ba%>%
+  group_by(version)%>%
+  summarize(n_plot=n())
+
+```
+
+```{r, ba_boxplot, fig.height=3, fig.width=5, echo=TRUE, fig.align="center", warning=FALSE, message=FALSE, fig.cap="Середні (червоні точки) і медіанні значення (сірі горизонтальні риски в звужених місцях) суми площ поперечних перерізів G для трьох інвентаризаційних періодів (1986-1996, 1997-2007, 2008-2018). Індивідуальні пробні площі позначені золотистими точками,  динаміка змін - бірюзовою лінією, n - кількість пробних площ."}
+
+ggplot(ba, aes(version, G_m2_plot))+
+  geom_violin(alpha=0.5, width=1.1, trim = TRUE)+
+  geom_point(aes(group = plot), color='goldenrod2', 
+             size=2, shape=1)+
+  stat_summary(aes(group = 1),fun='mean', geom='line', color='cadetblue')+
+  geom_boxplot(notch=T, alfa=0.01, width=0.18, outlier.shape = 18,
+               fill="transparent", color='gray40', outlier.colour = "gray40",
+               outlier.size =3)+
+  stat_summary(fun = "mean", geom = "point", color='red')+
+  geom_text(data=count_plot, aes(version, -0.2,
+                        label = paste0('n=', n_plot)))+
+  labs(x='', y='G, [м2/площа]')+
+  theme_classic()+
+  theme(legend.position = 'none', legend.title = element_blank())+
+  guides(fill=guide_legend(ncol=2))
+
+```
+
+- **Нормальність розподілу залишків** перевіряється візуально (особливо для вибірок \< 30 і великих вибірок \>400) і за допомогою формального тесту Шапіро-Вілка, якщо вибірка \>30. В тесті H~0~: дані нормально розподілені. Зверніть увагу, що не можна стверджувати "нульова гіпотеза приймається", якщо p-значення \>0.05. Неспроможність заперечення H~0~ означає, що тест не знайшов достатньо доказів для заперечення нормальності розподілу даних, оскільки при заданому значення значущості замала вибірка даних. В тесті W значення близькі до 1 означають нормальний розподіл. Залишки G утворюються в будь-якій регресії, де G - залежна, а періоди та ідентифікатори пробних площ - незалежні змінні. В нашому випадку побудуємо лінійну регресію за допомогою функції `lm` і зобразимо залишки G у вигляді гістограми розподілу і квантильного графіка Q-Q.
+
+Регресія в **`R`** має чітку структуру: `lm(G_m2_plot ~ version + plot, data = ba)` , де залежна змінна `G_m2_plot` відокремлена тильдою `~` від незалежних змінних. Набір незалежних змінних поєднується знаком `+`, а джерело даних вказується через `data=ba`.
+
+
+::: {.yellowbox data-latex=""}
+Перед застосуванням числових ідентифікаторів (номери пробних площ/дерев, тощо) як незалежних змінних в регресії, потрібно перетворити їх з числових в категорійні, застосовуючи `as.factor()`. Тоді **`R`** не буде трактувати такі змінні як неперервні і не обчислюватиме некоректні лінійні залежності.
+:::
+
+
+```{r, normality, fig.height=3.5, fig.width=7, echo=TRUE, fig.align="center", warning=FALSE, message=FALSE, fig.cap="Гістограма (А) розподілу залишків G і квантильний розподіл залишків G на Q-Q графіку (Б) з синіми довірчими інтервалами."}
+
+ba=ba%>%mutate(plot=as.factor(plot))
+
+resіduals_g = lm(G_m2_plot ~ version + plot, data = ba)
+par(mfrow = c(1, 2)) 
+
+hist(residuals(resіduals_g), main = "А",
+  xlab = "Інтервали залишків G", 
+  ylab="Частота залишків G в інтервалі")
+
+library(car)
+qqPlot(residuals(resіduals_g), id = T, main="Б", 
+       xlab = "Теоретичний нормальний розподіл", 
+       ylab="Стандартизовані залишки G")
+
+shapiro.test(residuals(resіduals_g))
+
+```
+
+- **Сферичність** означає, що дисперсії різниць G між усіма можливими парами інвентаризаційних періодів є рівними. Переформатуємо дані з довгого в широкий формат, де G буде не в одному, а в трьох стовпчиках для трьох періодів за допомогою `pivot_wider(names_from = version, values_from = G_m2_plot)`. Знайдемо дисперсії різниці для кожної пари періодів (ifn3 - ifn2, ifn4 - ifn3, ifn4 - ifn2). Якщо дисперсії різняться на порядок, тестуємо сферичність за допомогою тесту Мочлі. В тесті H~0~: дисперсії різниць рівні, тобто спостерігається сферичність. Якщо значення тесту Мочлі W наближається до 1, тоді дисперсія сферична. Для малих вибірок одразу рекомендують застосовувати статистичну поправку Грінхауса-Гейссера (консервативна) або ж Гюйна-Фельдта.
+
+Функція `anova_test` з пакету `rstatix` тестує сферичність і обчислює одразу дві поправки. Відповідно GGe - поправка Грінхауса-Гейссера, а HFe - Гюйна-Фельдта. В `anova_test` `dv` - залежна змінна, `wid` - об"єкт дослідження, `within` - фактор.
+
+```{r, sphericity, echo=TRUE, warning=FALSE, message=FALSE}
+
+library(tidyr)
+pivot_wide = ba %>%
+  pivot_wider(names_from = version, values_from = G_m2_plot)
+c("ifn3 - ifn2" = var(pivot_wide$ifn3 - pivot_wide$ifn2, na.rm=T),
+  "ifn4 - ifn3" = var(pivot_wide$ifn4- pivot_wide$ifn3, na.rm=T),
+  "ifn4 - ifn2" = var(pivot_wide$ifn4 - pivot_wide$ifn2, na.rm=T))
+
+library(rstatix)
+
+anova_test(data = ba, dv = G_m2_plot, wid = plot, within = version)
+
+```
+
+- **Значущість G між хвилями**: в нашому випадку `anova_test` не виявила значущої різниці F(2, 64)=1.139, p-значення = 0.327 (Таблиця 2). 
+
+```{r, apa, echo=FALSE, include=FALSE, results='asis', warning=FALSE, message=FALSE}
+
+library(papaja)
+
+shapiro=apa_print(shapiro.test(residuals(resіduals_g)))
+repeated_anova=apa_print(aov(G_m2_plot~ version+Error(plot/version), data=ba))
+anov=apa_print(aov(G_m2_plot~ version+Error(plot/version), data=ba))
+``` 
+
+```{r, ANOVA, echo=FALSE, warning=FALSE, message=FALSE}
+
+apa_table(repeated_anova$table,
+  caption = "Таблиця 2. Результати однофакторного дисперсійного аналізу з повторними вимірюваннями ANOVA")
+```   
+
+- Якщо б ANOVA підтвердила різницю G між періодами, потрібно було б додатково тестувати між якими саме періодами, застосовуючи парний t-test (функція `pairwise_t_test`) і поправку, наприклад, Голма-Бонфероні.
+
+```{r, paired_t_test, echo=TRUE, warning=FALSE, message=FALSE}
+
+paired_t_test=ba %>% pairwise_t_test(G_m2_plot ~ version,
+    paired = TRUE,
+    p.adjust.method = "holm")
+
+```
+
+```{r, print_paired_t_test, echo=FALSE, warning=FALSE, message=FALSE}
+
+kable(paired_t_test, format='latex', booktabs=TRUE, caption="Таблиця 3. Результати парного t-тесту")
+```
+
+##### **Інтерпретація результату**
+
+- Пробні площі були вибрані випадковим чином, незалежність спостережень між різними пробними площами підтверджується тим, що вимірювання дерев на одній пробній площі не впливало на результати вимірювань на іншій площі. Проте в межах однієї і тієї ж пробної площі вимірювання одних й тих самих дерев в декількох періодах створює залежні спостереження. Тому для таких спостережень був застосований однофакторний дисперсійний аналіз з повторюваними вимірюваннями ANOVA. Аналіз виконується за умови нормального розподілу залишків і сферичності дисперсії різниць G між всіма парами періодів. Візуальний огляд нормальності залишків G за допомогою гістограми розподілу і Q-Q графіка не виявили відхилень від нормальності (Рис. 6). Формальний тест на нормальність залишків Шапіро-Вілка не виявив відхилень від нормальності `r shapiro$full_result`. Дисперсії різниць не різнилися на порядок і тест Мочлі не виявив відхилення від сферичності W=0.936 p-значення = 0.361. Для малих вибірок, як в нашому випадку (n=33), додатково застосували консервативну поправку Грінхауса-Гейссера, яка підтвердила сферичність дисперсій: GGe = 0.94, p-значення = 0.324. 
+- ANOVA не виявила значущої різниці G між періодами інвентаризації `r anov$full_result`. Розмір ефекту виражений узагальненим ета-квадратом незначний - 0.022, тобто період інвентаризації не здатен пояснити мінливість G між періодами (Таблиця 2). 
+- З навчальною метою, щоб виявити між якими періодами могла бути різниця G, якщо б ANOVA виявила різницю, був застосований парний t-test (Таблиця 3).
+
+
+::: {.yellowbox data-latex=""}
+Для інтерпретації результату ЗАВЖДИ використовуйте стандарти статистичної звітності з "Посібника з публікацій Американської психологічної асоціації" (APA). В пакеті `papaja` за допомогою функції `apa_print()` можна дізнатися, що саме треба включати для різних типів аналізів. Отриману звітність можна скопіювати в текст або створити окрему таблицю (Таблиці 2, 3).
+:::
+
+```{r, apa_test, eval=FALSE, results='hide', warning=FALSE, message=FALSE}
+
+library(papaja)
+
+shapiro=apa_print(shapiro.test(residuals(resіduals_g)))
+repeated_anova=apa_print(aov(G_m2_plot~ version+Error(plot/version), data=ba))
+
+apa_table(repeated_anova$table,
+  caption = "Результати однофакторного дисперсійного аналізу з повторними вимірюваннями ANOVA")
+```   
+
+
