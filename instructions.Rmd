@@ -12,6 +12,7 @@ output:
 lang: uk
 csquotes: true
 tables: true
+floatsintext: yes
 mainfont: "Tahoma"
 sansfont: "Tahoma"
 monofont: "Courier New"
@@ -36,10 +37,10 @@ header-includes:
   - \usepackage{tcolorbox}
   - \newtcolorbox{yellowbox}{colback=yellow, colframe=yellow, coltext=black, boxsep=5pt, arc=4pt}
 linestretch: 1.3
-geometry: margin=2cm
+geometry: margin=1.8cm
 ---
 
-\captionsetup[table]{labelformat=empty} # table caption without numbers
+\captionsetup[table]{labelformat=empty} \# table caption without numbers
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
@@ -52,6 +53,7 @@ library(formatR)
 library(readr) 
 library(dplyr)
 library(ggplot2)
+library(ggpubr)
 library(plotly)
 library(rstatix)
 ```
@@ -60,10 +62,10 @@ library(rstatix)
 
 ##### **1.1 Підготовка файлів для роботи в R**
 
-- Табличні дані у форматі .xls, .xlsx, .txt, .parquet, тощо можуть містити кириличні знаки, як в назві стовпчиків чи рядків, так і в комірках таблиць. Для роботи в R, назви стовпчиків потрібно писати латинськими знаками. В комірках чи рядках кириличні знаки можуть зберігатися. 
+- Табличні дані у форматі .xls, .xlsx, .txt, .parquet, тощо можуть містити кириличні знаки, як в назві стовпчиків чи рядків, так і в комірках таблиць. **Для роботи в R назви стовпчиків бажано писати латиницею**. При написанні коду кириличні назви стовпчиків потрібно використовувати з гравісами ``` `` ``` (зворотніми лапками), яких немає в українській клавіатурі, але є в англійській. Щоб не переключати клавіатуру часто і не ускладнювати кодування, одразу використовуйте англійську чи латинську літерацію в назві стовпчиків. В комірках чи рядках кириличні знаки можуть зберігатися.
 
 ::: {.yellowbox data-latex=""}
-**`R`** не читає кириличні знаки в назві стовпчиків тільки латинські. В назві стовпчиків не можна використовувати: і) пропуски між знаками чи словами; іі) знаки **\*`. , : - ? ! * " ' @`**. Латинські слова в назвах колонок потрібно об"єднувати нижнім підкресленням, як от: tree_dbh_cm.
+В назві стовпчиків не можна використовувати: і) пропуски між знаками чи словами; іі) знаки **``` . , : ; ? ! \ / * " ' @ + - = ^``> <``% $[ ] { } ( ) ```**. Слова в назвах колонок потрібно об"єднувати нижнім підкресленням, як от: `tree_dbh_cm`.
 :::
 
 ##### **1.2 Робота з файлами**
@@ -127,8 +129,8 @@ str(subset(inv))
 
 ```{r csv read, echo=FALSE, warning=F, message=F, tidy=TRUE, tidy.opts=list(width.cutoff=55)}
 
-tree=read_csv('C:/Users/Roksolana/Desktop/R_course/instructions_examples/nfi4_spain_tree.csv') 
-plot=read_csv('C:/Users/Roksolana/Desktop/R_course/instructions_examples/nfi_spain_plot.csv') 
+tree=read_csv('C:/Users/Roksolana/Documents/R_course/instruction_data/nfi4_spain_tree.csv') 
+plot=read_csv('C:/Users/Roksolana/Documents/R_course/instruction_data/nfi_spain_plot.csv') 
 View(tree)
 ```
 
@@ -140,8 +142,7 @@ View(tree)
 
 - Функція `summary()` описує основні параметри даних в таблиці і виявляє пропущені, але не дубльовані дані.
 
-```
-{r summary, echo=TRUE, message=FALSE, warning=FALSE}
+```{r summary, echo=TRUE, message=FALSE, warning=FALSE}
 
 kable(summary(tree), format = "latex", booktabs = TRUE) %>%
   kable_styling(position = "left",
@@ -175,11 +176,18 @@ dim(tree)[1]
 
 Виявлені дуплікати в стовпчику tree_id
 
-```{r double, echo=TRUE, warning=F, message=F}
+```{r double, echo=TRUE, results='hide', warning=F, message=F}
+
+tree%>%
+  filter(n() > 1, .by = c(plot, tree_id))
+```
+
+```{r double_kable, echo=FALSE, warning=F, message=F}
 
 kable(tree%>%
-        filter(n() > 1, .by = c(plot, tree_id))) %>%
-  kable_styling(font_size = 8, latex_options = c("scale_down","HOLD_position"))
+        filter(n() > 1, .by = c(plot, tree_id)),
+      format = "latex", booktabs = TRUE) %>%
+  kable_styling(font_size = 9, latex_options = c("scale_down","HOLD_position"))
 ```
 
 Дедуплікована таблиця
@@ -197,7 +205,7 @@ tree_deduplicated=tree%>%
 dim(tree_deduplicated)[1]
 ```
 
-- Функцiя `mutate` змінює формат даних колонок чи створює нову колонку. У таблиці `tree` колонка `tree_id` читається як знаки (character), а повинна читатися як ціле число (integer). Створимо нову колонку, де `d_mm` - діаметр дерева на висоті 1,3 м буде перерахований в см.
+- Функцiя `mutate` змінює формат даних колонок чи створює нову колонку. У таблиці `tree` колонка `tree_id` читається як знаки (character), а повинна читатися як ціле число (integer). Створимо нову колонку, де `d_mm` - діаметр дерева на висоті 1.3 м буде перерахований в см.
 
 ```{r change format, include=FALSE}
 
@@ -216,6 +224,10 @@ str(tree_formated$tree_tree_id)
 
 - Дві таблиці об"єднуються за первинним ключем (`plot`) за допомогою `join`. Різні типи `join` (див. Рисунок 1) утворять різні результати. У нашому випадку, ми хочемо до кожного рядка з `tree_id` доєднати відповідний рядок з таблиці `plot` , а отже нам потрібен `left_join.`
 
+```{r, join_picture, out.width="40%", echo=FALSE, fig.align="center", fig.cap="Різні типи об'єднання двох таблиць"}
+knitr::include_graphics("C:/Users/Roksolana/Desktop/R_course/join_diagram.png")
+```
+
 ```{r join, echo=TRUE, warning=F, message=F}
 
 head(plot) 
@@ -223,11 +235,6 @@ head(plot)
 two_tables=tree_formated %>% 
   left_join(plot, by=c('plot'))
 View(two_tables) 
-```
-
-
-```{r, join_picture, out.width="40%", echo=FALSE, fig.align="center", fig.cap="Різні типи об'єднання двох таблиць"}
-knitr::include_graphics("C:/Users/Roksolana/Desktop/R_course/join_diagram.png")
 ```
 
 - Функція `select` відбирає тільки цікаві нам стовпчики (але не видаляє їх), а `group_by, summarize` консолідують і підсумовують дані за певними ознаками. Вираз `select(-c(ifn3_order, d_mm))` відкидає непотрібні стовпчики, а вираз без мінусу відбирає їх як потрібні для аналізу. Функція `mean(d_cm, na.rm=TRUE)` підраховує середній діаметр дерев, НЕ враховуючи пропущені дані NA. Без `na.rm=TRUE`, якщо дані містять NA, середнє значення і середнє квадратичне відхилення неможливо обрахувати.
@@ -338,7 +345,7 @@ ggplot(four_species, aes(species_name, d_cm))+
 
 - **Наукове запитання має стосуватися вимірюваних даних**.
 - Нульова гіпотеза **H~0~** стверджує, що немає різниці чи впливу між виміряними спостереженнями. Альтернативна гіпотеза **H~1~** стверджує протилежне. Починаємо тестування гіпотез з припущення, що **H~0~** є вірною.
-- Ймовірність різниці/впливу між виміряними спостереженнями визначають за допомогою `p-значення`. За умови **H~0~** це імовірність отримати результат рівний або екстремальніший ніж той, що фактично спостерігався. Поріг, який визначає, наскільки малим має бути `p-значення`, щоб не вірити **H~0~** називається рівнем значущості `α` і визначається самим дослідником (0.05, 0.01, тощо).
+- Ймовірність різниці/впливу між виміряними спостереженнями визначають за допомогою `p-значення`. За умови **H~0~** це імовірність отримати результат рівний або екстремальніший ніж той, що фактично спостерігався. Поріг, який визначає, наскільки малим має бути `p-значення`, щоб не вірити **H~0~**, називається рівнем значущості `α` і визначається самим дослідником (0.05, 0.01, тощо).
 - `p-значення` показує чи перевищує різниця/вплив рівень випадкової мінливості, **проте не дає відповіді, наскільки велика ця різниця/вплив. В практичній площині не тільки статистична значущість має значення, але й величина різниці/впливу**. Велика вибірка чи мале середньоквадратичне відхилення показують маленькі стистично значущі `p-значення`, проте практична різниця може бути нікчемною, тоді як маленькі вибірки не фіксують статистичної значущої різниці в популяції, але величина різниці має практичне значення. Тому достатню велику різницю називають "практичною", а в клінічних дослідженнях "клінічною" і вона не залежить від розміру вибірки. Такі інструменти як розмір ефекту та довірчі інтервали допомагають визначити практичну значущість різниці/впливу.
 
 ##### **2.2 Типи даних, незалежні виміри і статистичні тести**
@@ -382,11 +389,18 @@ knitr::kable(hypothesis, booktabs = TRUE, linesep = "",
 - **Наукове запитання**: чи є різниця в G дерев на обраних пробних площах між трьома хвилями лісової інвентаризації?
 - **H~0~:** G дерев в кожній хвилі лісової інвентаризації рівні. **H~1~:** принаймні одна хвиля лісової інвентаризації різниться G дерев.
 
-```{r, nfi, message=FALSE, warning=FALSE, echo=TRUE}
+```{r, nfi, message=FALSE, warning=FALSE, results='hide'}
 
 nfi=read.csv("C:/Users/Roksolana/Desktop/R_course/instructions_examples/nfi_spain_tree.csv")
 
 summary(nfi[,c(4:6,8:15)])
+```
+
+```{r, summary_kable, message=FALSE, include=TRUE, warning=FALSE, echo=FALSE}
+
+kable(summary(nfi[,c(4:6,8:15)]), format = "latex", booktabs = TRUE) %>%
+  kable_styling(position = "left",
+                latex_options =c("scale_down","HOLD_position")) 
 ```
 
 - Відберемо номери площ присутні в усіх трьох інвентаризаціях. Рядки, згруповані за пробною площею, фільтруються `filter(n_distinct(version)==3)` по пробній площі в кожній з трьох хвиль. Також обчислимо G дерев на кожній пробній площі, в кожній хвилі. Мертві дерева, позначені категорією "6", виключимо з аналізу `(!tree_quality_wood=='6'`) за допомогою знаку `!`.
@@ -413,15 +427,13 @@ head(ba)
 
 ```
 
-##### **2.4 Перевірка припущень лля однофакторного дисперсійного аналізу з повторними вимірюваннями ANOVA**
+##### **2.4 Перевірка припущень для однофакторного дисперсійного аналізу з повторними вимірюваннями ANOVA**
 
 - **Візуальний огляд** за допомогою скрипкової і коробкової діаграми показує різні середні і медіанні значення G для кожного періоду, зростаючу, а потім спадну зміну G, а також викиди.
-
 
 ::: {.yellowbox data-latex=""}
 Для дискретних значень осі Х, функція `stat_summary(aes(group=1))` дозволяє згрупувати і вивести середнє значення (в даному випадку G в кожному періоді). Її застосування відміняє вищу за пріорітетністю естетику групування `(aes(group))` і `(aes(сolor))`. Для неперервних значень осі Х, `stat_summary(aes(group=1))` не застосовується.
 :::
-
 
 ```{r, count_plot, echo=FALSE, warning=FALSE, message=FALSE}
 
@@ -431,7 +443,7 @@ count_plot=ba%>%
 
 ```
 
-```{r, ba_boxplot, fig.height=3, fig.width=5, echo=TRUE, fig.align="center", warning=FALSE, message=FALSE, fig.cap="Середні (червоні точки) і медіанні значення (сірі горизонтальні риски в звужених місцях) суми площ поперечних перерізів G для трьох інвентаризаційних періодів (1986-1996, 1997-2007, 2008-2018). Індивідуальні пробні площі позначені золотистими точками,  динаміка змін - бірюзовою лінією, n - кількість пробних площ."}
+```{r, ba_boxplot, fig.height=3, fig.width=5, echo=TRUE, fig.align="center", warning=FALSE, message=FALSE, fig.cap="Середні (червоні точки) і медіанні значення (сірі горизонтальні риски в звужених місцях) суми площ поперечних перерізів G для трьох інвентаризаційних періодів (1986-1996, 1997-2007, 2008-2018). Індивідуальні пробні площі позначені золотистими точками,  динаміка змін - бірюзовою лінією, сірі ромби - викиди, n - кількість пробних площ."}
 
 ggplot(ba, aes(version, G_m2_plot))+
   geom_violin(alpha=0.5, width=1.1, trim = TRUE)+
@@ -455,25 +467,23 @@ ggplot(ba, aes(version, G_m2_plot))+
 
 Регресія в **`R`** має чітку структуру: `lm(G_m2_plot ~ version + plot, data = ba)` , де залежна змінна `G_m2_plot` відокремлена тильдою `~` від незалежних змінних. Набір незалежних змінних поєднується знаком `+`, а джерело даних вказується через `data=ba`.
 
-
 ::: {.yellowbox data-latex=""}
 Перед застосуванням числових ідентифікаторів (номери пробних площ/дерев, тощо) як незалежних змінних в регресії, потрібно перетворити їх з числових в категорійні, застосовуючи `as.factor()`. Тоді **`R`** не буде трактувати такі змінні як неперервні і не обчислюватиме некоректні лінійні залежності.
 :::
 
-
-```{r, normality, fig.height=3.5, fig.width=7, echo=TRUE, fig.align="center", warning=FALSE, message=FALSE, fig.cap="Гістограма (А) розподілу залишків G і квантильний розподіл залишків G на Q-Q графіку (Б) з синіми довірчими інтервалами."}
+```{r, normality, fig.height=3.5, fig.width=7, echo=TRUE, fig.align="center", warning=FALSE, message=FALSE, fig.cap="Гістограма (а) розподілу залишків G і квантильний розподіл залишків G на Q-Q графіку (б) з синіми довірчими інтервалами."}
 
 ba=ba%>%mutate(plot=as.factor(plot))
 
 resіduals_g = lm(G_m2_plot ~ version + plot, data = ba)
 par(mfrow = c(1, 2)) 
 
-hist(residuals(resіduals_g), main = "А",
+hist(residuals(resіduals_g), main = "а",
   xlab = "Інтервали залишків G", 
   ylab="Частота залишків G в інтервалі")
 
 library(car)
-qqPlot(residuals(resіduals_g), id = T, main="Б", 
+qqPlot(residuals(resіduals_g), id = T, main="б", 
        xlab = "Теоретичний нормальний розподіл", 
        ylab="Стандартизовані залишки G")
 
@@ -483,8 +493,6 @@ shapiro.test(residuals(resіduals_g))
 
 - **Сферичність** означає, що дисперсії різниць G між усіма можливими парами інвентаризаційних періодів є рівними. Переформатуємо дані з довгого в широкий формат, де G буде не в одному, а в трьох стовпчиках для трьох періодів за допомогою `pivot_wider(names_from = version, values_from = G_m2_plot)`. Знайдемо дисперсії різниці для кожної пари періодів (ifn3 - ifn2, ifn4 - ifn3, ifn4 - ifn2). Якщо дисперсії різняться на порядок, тестуємо сферичність за допомогою тесту Мочлі. В тесті H~0~: дисперсії різниць рівні, тобто спостерігається сферичність. Якщо значення тесту Мочлі W наближається до 1, тоді дисперсія сферична. Для малих вибірок одразу рекомендують застосовувати статистичну поправку Грінхауса-Гейссера (консервативна) або ж Гюйна-Фельдта.
 
-Функція `anova_test` з пакету `rstatix` тестує сферичність і обчислює одразу дві поправки. Відповідно GGe - поправка Грінхауса-Гейссера, а HFe - Гюйна-Фельдта. В `anova_test` `dv` - залежна змінна, `wid` - об"єкт дослідження, `within` - фактор.
-
 ```{r, sphericity, echo=TRUE, warning=FALSE, message=FALSE}
 
 library(tidyr)
@@ -493,14 +501,18 @@ pivot_wide = ba %>%
 c("ifn3 - ifn2" = var(pivot_wide$ifn3 - pivot_wide$ifn2, na.rm=T),
   "ifn4 - ifn3" = var(pivot_wide$ifn4- pivot_wide$ifn3, na.rm=T),
   "ifn4 - ifn2" = var(pivot_wide$ifn4 - pivot_wide$ifn2, na.rm=T))
+```
+
+Функція `anova_test` з пакету `rstatix` тестує сферичність і обчислює одразу дві поправки. Відповідно GGe - поправка Грінхауса-Гейссера, а HFe - Гюйна-Фельдта. В `anova_test` `dv` - залежна змінна, `wid` - об"єкт дослідження, `within` - фактор.
+
+```{r, anova, echo=TRUE, warning=FALSE, message=FALSE}
 
 library(rstatix)
 
 anova_test(data = ba, dv = G_m2_plot, wid = plot, within = version)
-
 ```
 
-- **Значущість G між хвилями**: в нашому випадку `anova_test` не виявила значущої різниці F(2, 64)=1.139, p-значення = 0.327 (Таблиця 2). 
+- **Значущість G між періодами**: в нашому випадку `anova_test` не виявила значущої різниці F(2, 64)=1.139, p-значення = 0.327 (Таблиця 2).
 
 ```{r, apa, echo=FALSE, include=FALSE, results='asis', warning=FALSE, message=FALSE}
 
@@ -509,13 +521,15 @@ library(papaja)
 shapiro=apa_print(shapiro.test(residuals(resіduals_g)))
 repeated_anova=apa_print(aov(G_m2_plot~ version+Error(plot/version), data=ba))
 anov=apa_print(aov(G_m2_plot~ version+Error(plot/version), data=ba))
-``` 
+effect_size=cohens_d(ba, G_m2_plot ~ version, paired = TRUE)
+
+```
 
 ```{r, ANOVA, echo=FALSE, warning=FALSE, message=FALSE}
 
 apa_table(repeated_anova$table,
-  caption = "Таблиця 2. Результати однофакторного дисперсійного аналізу з повторними вимірюваннями ANOVA")
-```   
+  caption = "Таблиця 2. Результати однофакторного дисперсійного аналізу з повторними вимірюваннями ANOVA", placement = "H")
+```
 
 - Якщо б ANOVA підтвердила різницю G між періодами, потрібно було б додатково тестувати між якими саме періодами, застосовуючи парний t-test (функція `pairwise_t_test`) і поправку, наприклад, Голма-Бонфероні.
 
@@ -523,21 +537,28 @@ apa_table(repeated_anova$table,
 
 paired_t_test=ba %>% pairwise_t_test(G_m2_plot ~ version,
     paired = TRUE,
+    pool.sd = FALSE,
+    detailed = TRUE,
+    conf.level = 0.95,
     p.adjust.method = "holm")
 
 ```
 
 ```{r, print_paired_t_test, echo=FALSE, warning=FALSE, message=FALSE}
 
-kable(paired_t_test, format='latex', booktabs=TRUE, caption="Таблиця 3. Результати парного t-тесту")
+reporting_test=cbind(paired_t_test, effect_size)
+
+kable(reporting_test[, c(1,3:11, 14, 15, 19,22)], format='latex', booktabs=TRUE, caption="Таблиця 3. Результати парного t-критерія Стьюдента")%>%
+  kable_styling(position = "left",
+                latex_options =c("scale_down","HOLD_position"))
+  
 ```
 
-##### **Інтерпретація результату**
+##### **2.5 Інтерпретація результату**
 
-- Пробні площі були вибрані випадковим чином, незалежність спостережень між різними пробними площами підтверджується тим, що вимірювання дерев на одній пробній площі не впливало на результати вимірювань на іншій площі. Проте в межах однієї і тієї ж пробної площі вимірювання одних й тих самих дерев в декількох періодах створює залежні спостереження. Тому для таких спостережень був застосований однофакторний дисперсійний аналіз з повторюваними вимірюваннями ANOVA. Аналіз виконується за умови нормального розподілу залишків і сферичності дисперсії різниць G між всіма парами періодів. Візуальний огляд нормальності залишків G за допомогою гістограми розподілу і Q-Q графіка не виявили відхилень від нормальності (Рис. 6). Формальний тест на нормальність залишків Шапіро-Вілка не виявив відхилень від нормальності `r shapiro$full_result`. Дисперсії різниць не різнилися на порядок і тест Мочлі не виявив відхилення від сферичності W=0.936 p-значення = 0.361. Для малих вибірок, як в нашому випадку (n=33), додатково застосували консервативну поправку Грінхауса-Гейссера, яка підтвердила сферичність дисперсій: GGe = 0.94, p-значення = 0.324. 
-- ANOVA не виявила значущої різниці G між періодами інвентаризації `r anov$full_result`. Розмір ефекту виражений узагальненим ета-квадратом незначний - 0.022, тобто період інвентаризації не здатен пояснити мінливість G між періодами (Таблиця 2). 
-- З навчальною метою, щоб виявити між якими періодами могла бути різниця G, якщо б ANOVA виявила різницю, був застосований парний t-test (Таблиця 3).
+- Пробні площі були вибрані випадковим чином, вимірювання дерев на одній пробній площі не впливало на результати вимірювань на іншій площі, а отже спостереження незалежні. Проте в межах однієї і тієї ж пробної площі вимірювання одних й тих самих дерев в декількох періодах створює залежні спостереження. Тому для таких спостережень був застосований однофакторний дисперсійний аналіз з повторюваними вимірюваннями ANOVA. Аналіз виконується за умови нормального розподілу залишків і сферичності дисперсії різниць G між всіма парами періодів. Візуальний огляд нормальності залишків G за допомогою гістограми розподілу і Q-Q графіка не виявили відхилень від нормальності (Рис. 6). Формальний тест на нормальність залишків Шапіро-Вілка не виявив відхилень від нормальності `r shapiro$full_result`. Дисперсії різниць не різнилися на порядок і тест Мочлі не виявив відхилення від сферичності W=0.936, p-значення = 0.361. Для малих вибірок (n=33), додатково застосували консервативну поправку Грінхауса-Гейссера, яка підтвердила сферичність дисперсій: GGe = 0.94, p-значення = 0.324.
 
+- ANOVA не виявила значущої різниці в G між періодами інвентаризації `r anov$full_result`. Розмір ефекту, виражений узагальненим ета-квадратом, незначний - 0.022, тобто період інвентаризації не здатен пояснити мінливість G між періодами (Таблиця 2). З навчальною метою, щоб виявити між якими періодами могла бути різниця G, якщо б ANOVA виявила значущу різницю, був застосований парний t-критерій Стьюдента. Різниця між середнім G в другому і третьому періоді становила `r round((reporting_test[1, c(1,7:9)])$estimate,2)` м~2~/площу, тест не виявив значущої різниці G між другим і третім періодом інвентаризації: t(`r (reporting_test[1, c(1,7:11)])$df`) = `r round((reporting_test[1, c(1,7:11)])$statistic,2)`, p-значення = `r round((reporting_test[1, c(1,7:11, 14)])$p.adj,3)`, довірчі інтервали 95% CI [`r round((reporting_test[1, c(1,7:11)])$conf.low,3)` - `r round((reporting_test[1, c(1,7:11)])$conf.high,2)`]. Розмір ефекту, виражений *d* Коена виявився незначним, тобто різниця G між цими двома періодами не має практичного значення. G також не відрізнялося між другим і четвертим та третім і четвертим періодами (Таблиця 3).
 
 ::: {.yellowbox data-latex=""}
 Для інтерпретації результату ЗАВЖДИ використовуйте стандарти статистичної звітності з "Посібника з публікацій Американської психологічної асоціації" (APA). В пакеті `papaja` за допомогою функції `apa_print()` можна дізнатися, що саме треба включати для різних типів аналізів. Отриману звітність можна скопіювати в текст або створити окрему таблицю (Таблиці 2, 3).
@@ -552,6 +573,142 @@ repeated_anova=apa_print(aov(G_m2_plot~ version+Error(plot/version), data=ba))
 
 apa_table(repeated_anova$table,
   caption = "Результати однофакторного дисперсійного аналізу з повторними вимірюваннями ANOVA")
-```   
+```
+
+\newpage
+
+##### 3. ПОБУДОВА АЛОМЕТРИЧНОГО РІВНЯННЯ
+
+##### 3.1 Регіональні алометричні рівняння
+
+- Для побудови алометричних рівнянь запасу, фітомаси чи щільності вуглецю використовують або опубліковані і протестовані на практиці регіональні рівняння, або за їх відсутності будують власні рівняння. Опубліковані регіональні рівняння для багатьох регіонів в Європі і світі можна знайти на сайті GlobAllomeTree (FAO, 2013) <http://www.globallometree.org/>. Крім того, більше 900 рівнянь фітомаси для більшості європейських видів дерев запропоновані Forrester et al. 2017. За наявності даних, перевага надається власним алометричним рівнянням над регіональними, оскільки вони точніше відображають ріст локального деревостану.
+
+```{r, allometree, echo=FALSE, results='hidden', warning=FALSE, message=FALSE}
+
+library(jsonlite)
+
+points= fromJSON("C:/Users/Roksolana/Documents/R_course/instruction_data/allometric_equations.json", flatten =TRUE)
+
+allotree=points%>%
+  select(Output,Species_group.Group,Location_group.Group) %>%
+  unnest(Species_group.Group, names_repair = "unique") %>%
+  unnest(Location_group.Group, names_repair = "unique") %>%
+  mutate(Species_name=paste(Genus, Species, sep = "_"),
+         Latitude=as.numeric(Latitude),
+         Longitude=as.numeric(Longitude))%>%
+  filter(Continent=='Europe',
+         Species_name %in% c("Fagus_sylvatica", 
+                             "Quercus_robur", 
+                             "Abies_alba", 
+                             "Picea_abies", 
+                             "Pinus_sylvestris"))%>%
+  select(Output, Genus, Species_name, Latitude, Longitude, Continent, Country)
+
+library(giscoR)
+library(terra)
+library(tidyterra)
+
+proj_points=vect(allotree, geom = c("Longitude", "Latitude"), crs = "EPSG:4326")
+europe= vect(gisco_get_countries(region = "Europe", resolution = "10" ))%>%
+  filter(!ISO3_CODE=='RUS')
+
+library(grid)
+library(png)
+
+logo=rasterGrob(readPNG("C:/Users/Roksolana/Documents/R_course/instruction_data/globallometree.png"), interpolate = TRUE)
+logo_ref=rasterGrob(readPNG("C:/Users/Roksolana/Documents/R_course/instruction_data/reference.png"), interpolate = TRUE)
+```
+
+```{r, allotree_plot, fig.height=3.5, fig.width=5.5, echo=FALSE, fig.align="center", warning=FALSE, message=FALSE, fig.cap="Географія походження алометричних регіональних рівнянь для видів Fagus sylvatica, Quercus robur, Abies alba, Picea abies і Pinus sylvestris"}
+
+library(patchwork)
+
+ggplot() +
+  geom_spatvector(data=europe)+
+  geom_spatvector(data=proj_points, aes(color=Species_name, group=Output))+
+  scale_x_continuous(limit=c(-10, 42))+
+  scale_y_continuous(limit=c(35, 80))+
+  theme_classic()+
+  theme(legend.title = element_blank())+
+  inset_element(p = logo, left = 0.6, bottom = -0.2, right = 1.15, top = 0.5,
+  align_to = "full")+
+  inset_element(p = logo_ref, left = -0.18, bottom = 0.81, right = 1.18, top = 1,
+  align_to = "full")
+
+```
+
+##### 3.2 Побудова власних алометричних рівнянь
+
+- Вимірювання наземної фітомаси (стовбура, гілок і листя) зрубаних *Quercus robur* в дослідженнях (Balboa-Murias et al. 2006, Gómez-García et al. 2015) використаємо для побудови власного алометричного рівняння і передбачення наземної фітомаси виду в 4-му періоді національної інвентаризації Іспанії, провінція Кантабрія. Як правило, розподіл фітомаси відхиляється від нормального і потребує логарифмічної трансформації (Рисунок 7). Щоб уникнути прямого логарифмування залежної змінної і статистичного зміщення під час зворотньої трансформації, рекомендується використовувати генералізовані лінійні моделі (GLM) з вбудованою логарифмічною функцією зв"язку (детальніше розділ 3.7).
+
+::: {.yellowbox data-latex=""}
+В **`R`** натуральний логарифм **ln** обчислюється функцією **`log()`**.
+:::
+
+```{r, equation, echo=FALSE, results='hidden'}
+
+add_param=nfi%>%
+  mutate(tree_ba_m2=pi*((tree_dbh_cm/2)^2)/10000,
+         ba_m2_ha=sum(tree_ba_m2*tree_density_factor, na.rm=T),
+         n_tree_ha=round(sum(tree_density_factor, na.rm=T),0),
+        .by = c(version, plot))%>%
+  filter(version=='ifn4', plot %in% c(13,14,33,47,85,89,90,108,117,120,143,145),
+         tree_sp_name=='Quercus robur')
+
+mass=read.csv('C:/Users/Roksolana/Documents/R_course/instruction_data/biomass_quercus_robur.csv')%>%
+  filter(version=='biomass_study')
+```
+  
+```{r, equation, echo=TRUE, fig.height=3, fig.width=7, fig.align="center", warning=FALSE, message=FALSE, fig.cap="Розподіли фітомаси дерев (а) і ln-трансформації фітомаси (б). Вертикальна суцільна лінія - середнє значення, пунктирна - медіана"}
+
+a=ggplot(mass, aes(mass_kg))+
+  geom_histogram(fill='goldenrod2', alpha=0.8)+
+  geom_vline(aes(xintercept = mean(mass_kg, na.rm = TRUE)), 
+             color = "cadetblue", linewidth = 0.7)+
+  geom_vline(aes(xintercept = median(mass_kg, na.rm = TRUE)), 
+             color = "cadetblue", linetype = "dashed", linewidth = 0.7)+
+  labs(x='Інтервали фітомаси [кг]', y='Частота в інтервалі')+
+  theme_classic()
+b=ggplot(mass, aes(log(mass_kg)))+
+  geom_histogram(fill='cadetblue', alpha=0.7)+
+  geom_vline(aes(xintercept = mean(log(mass_kg), na.rm = TRUE)), 
+             color = "goldenrod2", linewidth = 0.7)+
+  geom_vline(aes(xintercept = median(log(mass_kg), na.rm = TRUE)), 
+             color = "goldenrod2", linetype = "dashed", linewidth = 0.7)+
+  labs(x='ln-трансформація інтервалів фітомаси [кг]', y='Частота в інтервалі')+
+  theme_classic()
+ggarrange(a,b, nrow=1, labels = c('а', 'б'))
+
+```
+
+- Можливі лінійні зв"язки і кореляцію між залежною і незалежною змінною можна візуально і статистично підтвердити за домомогою оглядового графіка.
 
 
+- Змінні можуть мати пропущені дані, які найкраще імпутувати (відновити) ДО побудови моделі. Пропущені дані негативно впливають на вибірку, точність константи регресії, її коефіцієнтів, а отже і точність моделі. Пакет `mice` застосовує мультиваріативне відновлення пропущених даних за допомогою ланцюгових реакцій (MICE). На противагу простому методу заповнення середніми чи медіанними значеннями, MICE будує одразу декілька лінійних регресій для всіх пропущених неперервних даних, де враховує вплив усіх незалежних змінних на залежні змінні, дані яких потрібно відновити. Алгоритм усереднює середнє значення і середньоквадратичне відхилення всіх лінійних регресій, використовуючи правило Рубіна.
+
+- Основна передумова застосування MICE, щоб дані були пропущені випадковим чином. Якщо дані пропущені систематично через інші невідомі причини, то метод не застосовують. Наприклад, дерева з великими діаметрами не були заміряні, тому що не поміщалися в мірну вилку і факт відсутності стрічки-метра не був зафіксований.
+
+- Для імпутації пропущених даних змінної висоти скористаємося лінійною залежністю між діаметром дерева і його висотою. Метод `pmm` чи підбір передбачуваного середнього значення на основі лінійної регресії підбирає існуючі дані зі схожими передбачуваними характеристиками до пропущених даних і заповнює їх, зберігаючи розподіл і дисперсію оригінальних даних. Вираз `m=15` означає, що функція `mice` створює 15 відновлених наборів даних, `maxit=20` - запускає 20 циклів прорахунків на кожен з відновлений набір даних. Чим більше пропущених даних, тим вищі значення для m та maxit. seed=123 фіксують дані згенеровані випадковим чином, щоб отримувати один і той самий результат.
+
+```{r, imputation, echo=TRUE, warning=FALSE, message=FALSE}
+
+colSums(is.na(mass[,3:4]))
+
+library(mice)
+imputed_data = mice(mass[, 3:4], m=15, method='pmm', maxit=20, seed=123, print=FALSE)
+fit = with(imputed_data, lm(tree_heigh_m ~ tree_dbh_cm))
+
+# 4. Pool results using Rubin's rules
+pooled_fit = pool(fit)
+summary(pooled_fit)
+
+
+```
+
+##### 3.3 Відбір найкращої моделі
+
+##### 3.4 Перевірка припущень
+
+##### 3.5 Передбачення фітомаси. Порівняння результатів з регіональними алометричними рівняннями
+
+##### 3.6 Інтерпретація результатів
