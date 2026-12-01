@@ -637,15 +637,40 @@ ggplot() +
 
 ```
 
-##### 3.2 Побудова власних алометричних рівнянь
+##### 3.2 Побудова алометричних рівнянь
 
-- Вимірювання наземної фітомаси (стовбура, гілок і листя) зрубаних *Quercus robur* в дослідженнях (Balboa-Murias et al. 2006, Gómez-García et al. 2015) використаємо для побудови власного алометричного рівняння і передбачення наземної фітомаси виду в 4-му періоді національної інвентаризації Іспанії, провінція Кантабрія. Як правило, розподіл фітомаси відхиляється від нормального і потребує логарифмічної трансформації (Рисунок 7). Щоб уникнути прямого логарифмування залежної змінної і статистичного зміщення під час зворотньої трансформації, рекомендується використовувати генералізовані лінійні моделі (GLM) з вбудованою логарифмічною функцією зв"язку (детальніше розділ 3.7).
+- Діаметри дерев на висоті 1.3 м, висоту дерев і наземну фітомасу (стовбур, гілки і листя) зрубаних дерев *Quercus robur* (Balboa-Murias et al. 2006, Gómez-García et al. 2015) використаємо для побудови алометричного рівняння фітомаси. А також застосуємо його для передбачення наземної фітомаси *Quercus robur* для 4-го періоду національної інвентаризації Іспанії, провінція Кантабрія. 
+
+```{r, mass, echo=FALSE, message=FALSE, warning=FALSE}
+
+mass=read.csv('C:/Users/Roksolana/Documents/R_course/instruction_data/biomass_quercus_robur.csv')%>%
+  filter(version=='biomass_study')
+str(mass[, c(7, 9, 11:15)])
+```
+-Як правило, розподіл фітомаси відхиляється від нормального і потребує логарифмічної трансформації (Рисунок 7). Щоб уникнути прямого логарифмування залежної змінної і статистичного зміщення під час зворотньої трансформації, рекомендується використовувати генералізовані лінійні моделі (GLM) з вбудованою логарифмічною функцією зв"язку (детальніше розділ 3.7). 
 
 ::: {.yellowbox data-latex=""}
 В **`R`** натуральний логарифм **ln** обчислюється функцією **`log()`**.
 :::
 
-```{r, equation, echo=FALSE, results='hidden'}
+-Можливі лінійні чи нелінійні залежності між змінними, а також кореляцію можна підтвердити за домомогою загального оглядового графіка з пакету GGally (Schloerke et al. 2025). Кореляція між діаметром і висотою висока, тому 
+
+```{r, ggpairs, echo=TRUE, fig.height=6, fig.width=12, fig.align="center", warning=FALSE, message=FALSE, fig.cap="Оглядовий графік нетрансформованих змінних (а) і ln-трансформованих змінних (б)"}
+
+library(GGally)
+
+a=ggpairs(mass[, c( 11:13)], 
+    diag = list(continuous = wrap("barDiag", color = "transparent", fill = "cadetblue", alpha = 0.7)),
+    lower = list(continuous = wrap("points", color = "goldenrod3", alpha = 0.8)))+
+  theme_classic()
+b=ggpairs(log(mass[, c( 11:13)]), diag = list(continuous = wrap("barDiag", color = "transparent", fill = "cadetblue", alpha = 0.7)),
+    lower = list(continuous = wrap("points", color = "goldenrod3", alpha = 0.8)))+
+  theme_classic()
+ggarrange(a, b, labels=c('a', 'б'))
+
+```
+
+```{r, nfi4, echo=FALSE, message=FALSE, warning=FALSE}
 
 add_param=nfi%>%
   mutate(tree_ba_m2=pi*((tree_dbh_cm/2)^2)/10000,
@@ -654,36 +679,9 @@ add_param=nfi%>%
         .by = c(version, plot))%>%
   filter(version=='ifn4', plot %in% c(13,14,33,47,85,89,90,108,117,120,143,145),
          tree_sp_name=='Quercus robur')
-
-mass=read.csv('C:/Users/Roksolana/Documents/R_course/instruction_data/biomass_quercus_robur.csv')%>%
-  filter(version=='biomass_study')
-```
-  
-```{r, equation, echo=TRUE, fig.height=3, fig.width=7, fig.align="center", warning=FALSE, message=FALSE, fig.cap="Розподіли фітомаси дерев (а) і ln-трансформації фітомаси (б). Вертикальна суцільна лінія - середнє значення, пунктирна - медіана"}
-
-a=ggplot(mass, aes(mass_kg))+
-  geom_histogram(fill='goldenrod2', alpha=0.8)+
-  geom_vline(aes(xintercept = mean(mass_kg, na.rm = TRUE)), 
-             color = "cadetblue", linewidth = 0.7)+
-  geom_vline(aes(xintercept = median(mass_kg, na.rm = TRUE)), 
-             color = "cadetblue", linetype = "dashed", linewidth = 0.7)+
-  labs(x='Інтервали фітомаси [кг]', y='Частота в інтервалі')+
-  theme_classic()
-b=ggplot(mass, aes(log(mass_kg)))+
-  geom_histogram(fill='cadetblue', alpha=0.7)+
-  geom_vline(aes(xintercept = mean(log(mass_kg), na.rm = TRUE)), 
-             color = "goldenrod2", linewidth = 0.7)+
-  geom_vline(aes(xintercept = median(log(mass_kg), na.rm = TRUE)), 
-             color = "goldenrod2", linetype = "dashed", linewidth = 0.7)+
-  labs(x='ln-трансформація інтервалів фітомаси [кг]', y='Частота в інтервалі')+
-  theme_classic()
-ggarrange(a,b, nrow=1, labels = c('а', 'б'))
+str(add_param[, c(4:12, 20:22)])
 
 ```
-
-- Можливі лінійні зв"язки і кореляцію між залежною і незалежною змінною можна візуально і статистично підтвердити за домомогою оглядового графіка.
-
-
 - Змінні можуть мати пропущені дані, які найкраще імпутувати (відновити) ДО побудови моделі. Пропущені дані негативно впливають на вибірку, точність константи регресії, її коефіцієнтів, а отже і точність моделі. Пакет `mice` застосовує мультиваріативне відновлення пропущених даних за допомогою ланцюгових реакцій (MICE). На противагу простому методу заповнення середніми чи медіанними значеннями, MICE будує одразу декілька лінійних регресій для всіх пропущених неперервних даних, де враховує вплив усіх незалежних змінних на залежні змінні, дані яких потрібно відновити. Алгоритм усереднює середнє значення і середньоквадратичне відхилення всіх лінійних регресій, використовуючи правило Рубіна.
 
 - Основна передумова застосування MICE, щоб дані були пропущені випадковим чином. Якщо дані пропущені систематично через інші невідомі причини, то метод не застосовують. Наприклад, дерева з великими діаметрами не були заміряні, тому що не поміщалися в мірну вилку і факт відсутності стрічки-метра не був зафіксований.
@@ -693,15 +691,6 @@ ggarrange(a,b, nrow=1, labels = c('а', 'б'))
 ```{r, imputation, echo=TRUE, warning=FALSE, message=FALSE}
 
 colSums(is.na(mass[,3:4]))
-
-library(mice)
-imputed_data = mice(mass[, 3:4], m=15, method='pmm', maxit=20, seed=123, print=FALSE)
-fit = with(imputed_data, lm(tree_heigh_m ~ tree_dbh_cm))
-
-# 4. Pool results using Rubin's rules
-pooled_fit = pool(fit)
-summary(pooled_fit)
-
 
 ```
 
