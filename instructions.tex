@@ -1,0 +1,2416 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  ukrainian,
+  10pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Tahoma}
+  \setsansfont[]{Tahoma}
+  \setmonofont[]{Courier New}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage{setspace}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off,provide=*]{babel}
+\else
+\usepackage[bidi=default,shorthands=off,provide=*]{babel}
+\fi
+\ifPDFTeX
+\else
+\babelfont{rm}[]{Tahoma}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage[]{csquotes}
+\usepackage{fontspec}
+\setmainfont{Segoe UI}
+\setsansfont{Segoe UI}
+\setmonofont{Segoe UI}
+\usepackage{polyglossia}
+\setmainlanguage{russian}
+\setotherlanguage{english}
+\usepackage{pdflscape}
+\usepackage{polyglossia}
+\setmainlanguage{ukrainian}
+\usepackage{csquotes}
+\usepackage{titlesec}
+\usepackage{longtable}
+\AtBeginEnvironment{longtable}{\small}
+\usepackage{tabularray}
+\setmainlanguage{ukrainian}
+\usepackage{caption}
+\newfontfamily\cyrillicfont{Tahoma}[Script=Cyrillic]
+\newfontfamily\cyrillicfontsf{Tahoma}[Script=Cyrillic]
+\newfontfamily\cyrillicfonttt{Courier New}[Script=Cyrillic]
+\titlespacing*{\section}{0pt}{0pt}{5pt}
+\titlespacing*{\subsection}{0pt}{0pt}{4pt}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{fontsize=\small,commandchars=\\\{\}}
+\usepackage{tcolorbox}
+\newtcolorbox{yellowbox}{colback=yellow, colframe=yellow, coltext=black, boxsep=5pt, arc=4pt}
+\usepackage{titlesec}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Курс програмування в R},
+  pdfauthor={Роксолана Петровська},
+  pdflang={uk},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Курс програмування в R}
+\author{Роксолана Петровська}
+\date{2026-12-09}
+
+\begin{document}
+\maketitle
+
+\setstretch{1.3}
+\captionsetup[table]{labelformat=empty} \# table caption without numbers
+
+\paragraph{ЗАМІСТЬ
+ПЕРЕДМОВИ}\label{ux437ux430ux43cux456ux441ux442ux44c-ux43fux435ux440ux435ux434ux43cux43eux432ux438}
+
+В цілому український курс програмування в R адаптований для учасників з
+обмеженими знаннями іноземних мов. Проте використання англомовних
+навчальних ресурсів, форумів і платформ для вивчення R сильно
+заохочується. Використання штучного інтелекту українською також
+прискорює процес вивчення і написання коду, проте відповіді ШІ чи пошук
+західно-європейськими мовами можуть бути точнішими, ніж українською.
+Починаючи з 1995 р. ці країни активно впроваджували R в університетах і
+компаніях, а ресурси і знання накопичувалися в Інтернеті. На росії
+активний процес впровадження R в університетах розпочався з 2010 р.,
+тому створені ресурси можна використовувати для навчання, якщо іноземні
+мови є бар''єром для розуміння.
+
+\subparagraph{Навчальні
+матеріали}\label{ux43dux430ux432ux447ux430ux43bux44cux43dux456-ux43cux430ux442ux435ux440ux456ux430ux43bux438}
+
+Для швидкого освоєння програмування в R рекомендується користуватися
+російськими онлайн книгами:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Поздняков И.С. 2026
+  \enquote{\href{https://pozdniakov.github.io/tidy_stats/}{Анализ данных
+  и статистика в R}}, \url{https://pozdniakov.github.io/tidy_stats/}
+\item
+  Селезнёв А. 2022 Язык R для пользователей Excel,
+  \href{https://bookdown.org/selesnow/r-for-excel-users/}{https://bookdown.org/selesnow/r-for-excel-users}
+\item
+  Batra, Neale, et al.~2021. The Epidemiologist R Handbook / Справочник
+  эпидемиолога R
+  2024,\url{https://www.epirhandbook.com/ru/index.ru.html}
+\item
+  Coddy Docs, Документация по R. Краткий справочник по R с примерами,
+  \hyperref[0]{https://coddy.tech/docs/ru/r}
+\end{enumerate}
+
+Крім того, практикувати синтакс використовуючи:
+
+\begin{itemize}
+\item
+  навчальний пакет swirl в R - install.packages(swirl)
+\item
+  безкоштовну частину курсів DataCamp -
+  \url{https://www.datacamp.com/category/r}
+\item
+  GitHub -
+  \url{https://github.com/PacktPublishing/R-Programming-By-Example}
+\item
+  Exercism - \url{https://exercism.org/tracks/r}
+\end{itemize}
+
+Лупайте сю скалу і не скисайте! Роксолана
+
+\newpage
+
+\paragraph{1. ПІДГОТОВКА ДАНИХ ДО
+АНАЛІЗУ}\label{ux43fux456ux434ux433ux43eux442ux43eux432ux43aux430-ux434ux430ux43dux438ux445-ux434ux43e-ux430ux43dux430ux43bux456ux437ux443}
+
+\subparagraph{\texorpdfstring{\textbf{1.1 Підготовка файлів для роботи в
+R}}{1.1 Підготовка файлів для роботи в R}}\label{ux43fux456ux434ux433ux43eux442ux43eux432ux43aux430-ux444ux430ux439ux43bux456ux432-ux434ux43bux44f-ux440ux43eux431ux43eux442ux438-ux432-r}
+
+\begin{itemize}
+\tightlist
+\item
+  Табличні дані у форматі .xls, .xlsx, .txt, .parquet, тощо можуть
+  містити кириличні знаки, як в назві стовпчиків чи рядків, так і в
+  комірках таблиць. \textbf{Для роботи в R назви стовпчиків бажано
+  писати латиницею}. При написанні коду кириличні назви стовпчиків
+  потрібно використовувати з гравісами
+  \texttt{\textasciigrave{}\textasciigrave{}} (зворотніми лапками), яких
+  немає в українській клавіатурі, але є в англійській. Щоб не
+  переключати клавіатуру часто і не ускладнювати кодування, одразу
+  використовуйте англійську чи латинську літерацію в назві стовпчиків. В
+  комірках чи рядках кириличні знаки можуть зберігатися.
+\end{itemize}
+
+\begin{yellowbox}
+В назві стовпчиків не можна використовувати: і) пропуски між знаками чи
+словами; іі) знаки
+\textbf{\texttt{.\ ,\ :\ ;\ ?\ !\ \textbackslash{}\ /\ *\ "\ \textquotesingle{}\ @\ +\ -\ =\ \^{}\textasciigrave{}\textasciigrave{}\textgreater{}\ \textless{}\textasciigrave{}\textasciigrave{}\%\ \${[}\ {]}\ \{\ \}\ (\ )}}.
+Слова в назвах колонок потрібно об''єднувати нижнім підкресленням, як
+от: \texttt{tree\_dbh\_cm}.
+
+\end{yellowbox}
+
+\subparagraph{\texorpdfstring{\textbf{1.2 Робота з
+файлами}}{1.2 Робота з файлами}}\label{ux440ux43eux431ux43eux442ux430-ux437-ux444ux430ux439ux43bux430ux43cux438}
+
+\subparagraph{\texorpdfstring{\textsc{\emph{Копіювання
+файлів}}}{Копіювання файлів}}\label{ux43aux43eux43fux456ux44eux432ux430ux43dux43dux44f-ux444ux430ux439ux43bux456ux432}
+
+\begin{itemize}
+\tightlist
+\item
+  Всі оригінальні файли копіюються в робочу папку. Всі маніпуляції з
+  табличними даними проводяться з копіями файлів, а оригінальні дані
+  залишаються недоторканими. Робоча папка визначається як:
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{setwd}\NormalTok{(}\StringTok{\textquotesingle{}C:/Users/Roksolana/Desktop/R\_course/instructions\_examples\textquotesingle{}}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Шлях до файлу чи папки обов''язково закривається лапками
+\textbf{\texttt{"\ "}} або
+\textbf{\texttt{\textquotesingle{}\ \textquotesingle{}}}, але не
+змішаними лапками \textbf{\texttt{"\ \textquotesingle{}}}.
+
+\begin{yellowbox}
+Шлях до файлів чи папок в \textbf{\texttt{R}} прописується через похилу
+вперед риску \textbf{/}, а не через похилу назад риску
+\textbf{\texttt{\textbackslash{}}}.
+
+\end{yellowbox}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{files\_to\_copy }\OtherTok{=} \FunctionTok{c}\NormalTok{(}\StringTok{"C:/Users/Roksolana/Documents/R\_course/instruction\_data/nfi\_spain\_plot.csv"}\NormalTok{,}
+    \StringTok{"C:/Users/Roksolana/Documents/R\_course/instruction\_data/nfi4\_spain\_tree.csv"}\NormalTok{)}
+\NormalTok{destination }\OtherTok{=} \StringTok{"C:/Users/Roksolana/Desktop/R\_course/instructions\_examples/"}
+\FunctionTok{file.copy}\NormalTok{(}\AttributeTok{from =}\NormalTok{ files\_to\_copy, }\AttributeTok{to =}\NormalTok{ destination)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] FALSE FALSE
+\end{verbatim}
+
+\subparagraph{\texorpdfstring{\textsc{\emph{Завантаження файлів і
+прочитання кирилиці в .xlsx /.xls
+файлах}}}{Завантаження файлів і прочитання кирилиці в .xlsx /.xls файлах}}\label{ux437ux430ux432ux430ux43dux442ux430ux436ux435ux43dux43dux44f-ux444ux430ux439ux43bux456ux432-ux456-ux43fux440ux43eux447ux438ux442ux430ux43dux43dux44f-ux43aux438ux440ux438ux43bux438ux446ux456-ux432-.xlsx-.xls-ux444ux430ux439ux43bux430ux445}
+
+\begin{itemize}
+\tightlist
+\item
+  Для завантаження ексель файлів найкраще підходить пакет
+  \texttt{readxl} {[}@R-readxl{]}.
+\item
+  Для завантаження пакета використовуємо команду
+  \texttt{install.packages(readxl)}, а після неї команду
+  \texttt{library(readxl)}, щоб переконатися, що пакет завантажився.
+\item
+  Команда \texttt{head(table,\ n)} показує перші рядки завантаженого
+  файла, n - кількість рядків для показу.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(readxl)}
+\NormalTok{sp }\OtherTok{=} \FunctionTok{read\_excel}\NormalTok{(}\StringTok{"C:/Users/Roksolana/Documents/R\_course/instruction\_data/code\_species.xlsx"}\NormalTok{,}
+    \AttributeTok{sheet =} \DecValTok{1}\NormalTok{)}
+\FunctionTok{head}\NormalTok{(sp, }\DecValTok{3}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 3 x 5
+##   item_code item_label_ua  item_label_en item_description_en item_description_uk
+##       <dbl> <chr>          <chr>         <lgl>               <lgl>              
+## 1        -1 без вводу      Keine Angabe  NA                  NA                 
+## 2       411 бук лісовий    Fagus sylvat~ NA                  NA                 
+## 3       561 граб звичайний Carpinus bet~ NA                  NA
+\end{verbatim}
+
+\subparagraph{\texorpdfstring{\textsc{\emph{Завантаження файлів і
+прочитання кирилиці в .csv /.txt
+файлах}}}{Завантаження файлів і прочитання кирилиці в .csv /.txt файлах}}\label{ux437ux430ux432ux430ux43dux442ux430ux436ux435ux43dux43dux44f-ux444ux430ux439ux43bux456ux432-ux456-ux43fux440ux43eux447ux438ux442ux430ux43dux43dux44f-ux43aux438ux440ux438ux43bux438ux446ux456-ux432-.csv-.txt-ux444ux430ux439ux43bux430ux445}
+
+\begin{itemize}
+\tightlist
+\item
+  Спочатку змініть установки \textbf{R} для прочитання кирилиці:
+  \texttt{Sys.setlocale("LC\_CTYPE",\ "ukrainian")}
+\item
+  Завантажте пакет \texttt{readr} (Wickham, Hester, et al. 2026)і
+  вкажіть код Windows-1251 для кирилиці. Пакет найкраще справляється з
+  розшифровкою кирилиці, особливо файлів створених у Windows.
+\item
+  Команда \texttt{dim()} показує кількість рядків і стовпчиків, а
+  команда \texttt{str()} тип даних для кожного стовпчика.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{Sys.setlocale}\NormalTok{(}\StringTok{"LC\_CTYPE"}\NormalTok{, }\StringTok{"ukrainian"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "Ukrainian_Ukraine.1251"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(readr)}
+\NormalTok{inv }\OtherTok{=} \FunctionTok{read\_csv}\NormalTok{(}\StringTok{"C:/Users/Roksolana/Documents/R\_course/instruction\_data/inventory\_1.csv"}\NormalTok{,}
+    \AttributeTok{locale =} \FunctionTok{locale}\NormalTok{(}\AttributeTok{encoding =} \StringTok{"Windows{-}1251"}\NormalTok{))}
+\FunctionTok{dim}\NormalTok{(inv)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 5 5
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{str}\NormalTok{(}\FunctionTok{subset}\NormalTok{(inv))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## tibble [5 x 5] (S3: tbl_df/tbl/data.frame)
+##  $ plot_id            : num [1:5] 241 242 244 277 278
+##  $ x                  : num [1:5] 638865 639439 638869 637716 638289
+##  $ y                  : num [1:5] 5432644 5432647 5433269 5437012 5437017
+##  $ year               : num [1:5] 2022 2022 2022 2023 2022
+##  $ department_district: chr [1:5] "Verkhnenske_19" "Verkhnenske_19" "Verkhnenske_19" "Verkhnenske_6" ...
+\end{verbatim}
+
+\subparagraph{\texorpdfstring{\textsc{\emph{Завантаження файлів і
+прочитання}} .csv/.txt файлів виключно
+латиницею}{Завантаження файлів і прочитання .csv/.txt файлів виключно латиницею}}\label{ux437ux430ux432ux430ux43dux442ux430ux436ux435ux43dux43dux44f-ux444ux430ux439ux43bux456ux432-ux456-ux43fux440ux43eux447ux438ux442ux430ux43dux43dux44f-.csv.txt-ux444ux430ux439ux43bux456ux432-ux432ux438ux43aux43bux44eux447ux43dux43e-ux43bux430ux442ux438ux43dux438ux446ux435ux44e}
+
+\begin{itemize}
+\tightlist
+\item
+  Це найлегший випадок, файли відкриваються базовою функцією
+  \texttt{read.csv()}, тому завантаження спеціального пакету не
+  вимагається.
+\item
+  Команда \texttt{View()} вивантажує повну таблицю для огляду. Якщо
+  файли великі за обсягом, цією командою користуватися не
+  рекомендується.
+\end{itemize}
+
+\subparagraph{\texorpdfstring{\textbf{1.3 Робота з
+даними}}{1.3 Робота з даними}}\label{ux440ux43eux431ux43eux442ux430-ux437-ux434ux430ux43dux438ux43cux438}
+
+\begin{itemize}
+\tightlist
+\item
+  В даному курсі використана частина даних лісової статичної
+  інвентаризації НПП Бойківщина (власник даних Франкфуртське зоологічне
+  товариство), національної інвентаризації лісів Іспанії (пакет Tovar і
+  Granda (2026)).
+\end{itemize}
+
+\subparagraph{\texorpdfstring{\textsc{\emph{Підсумкові
+результати}}}{Підсумкові результати}}\label{ux43fux456ux434ux441ux443ux43cux43aux43eux432ux456-ux440ux435ux437ux443ux43bux44cux442ux430ux442ux438}
+
+\begin{itemize}
+\tightlist
+\item
+  Функція \texttt{summary()} описує основні параметри даних в таблиці і
+  виявляє пропущені, але не дубльовані дані.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{kable}\NormalTok{(}\FunctionTok{summary}\NormalTok{(tree), }\AttributeTok{format =} \StringTok{"latex"}\NormalTok{, }\AttributeTok{booktabs =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{kable\_styling}\NormalTok{(}\AttributeTok{position =} \StringTok{"left"}\NormalTok{,}
+            \AttributeTok{latex\_options =}\FunctionTok{c}\NormalTok{(}\StringTok{"scale\_down"}\NormalTok{,}\StringTok{"HOLD\_position"}\NormalTok{)) }
+\end{Highlighting}
+\end{Shaded}
+
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{
+\begin{tabular}{lllllllllll}
+\toprule
+  &    province &      plot &    tree\_id &   ifn4\_order &   ifn3\_order & species\_name &      d\_mm &      h\_m &    hcrown\_m &  agent\_name\\
+\midrule
+ & Min.   :39 & Min.   : 1.00 & Min.   : 1.00 & Min.   :  1.00 & Min.   : 0.000 & Length:228 & Min.   : 75.5 & Min.   : 3.90 & Min.   : 0.000 & Length:228\\
+ & 1st Qu.:39 & 1st Qu.: 6.00 & 1st Qu.: 6.00 & 1st Qu.:  5.00 & 1st Qu.: 0.000 & Class :character & 1st Qu.:136.2 & 1st Qu.:12.30 & 1st Qu.: 4.450 & Class :character\\
+ & Median :39 & Median :13.00 & Median :18.00 & Median : 11.00 & Median : 0.000 & Mode  :character & Median :196.2 & Median :17.20 & Median : 5.600 & Mode  :character\\
+ & Mean   :39 & Mean   :12.36 & Mean   :18.42 & Mean   : 29.75 & Mean   : 3.846 & NA & Mean   :255.6 & Mean   :18.11 & Mean   : 6.124 & NA\\
+ & 3rd Qu.:39 & 3rd Qu.:16.75 & 3rd Qu.:29.00 & 3rd Qu.: 23.00 & 3rd Qu.: 2.000 & NA & 3rd Qu.:308.5 & 3rd Qu.:23.55 & 3rd Qu.: 6.850 & NA\\
+\addlinespace
+ & Max.   :39 & Max.   :25.00 & Max.   :47.00 & Max.   :888.00 & Max.   :32.000 & NA & Max.   :786.0 & Max.   :34.90 & Max.   :18.300 & NA\\
+ & NA & NA & NA & NA & NA & NA & NA's   :2 & NA's   :6 & NA's   :173 & NA\\
+\bottomrule
+\end{tabular}}
+
+\subparagraph{\texorpdfstring{\textsc{\emph{Виявлення пропущених
+даних}}}{Виявлення пропущених даних}}\label{ux432ux438ux44fux432ux43bux435ux43dux43dux44f-ux43fux440ux43eux43fux443ux449ux435ux43dux438ux445-ux434ux430ux43dux438ux445}
+
+\begin{itemize}
+\tightlist
+\item
+  Функція \texttt{colSums(is.na())} виявляє пропущені дані у всіх
+  стовпчиках таблиці в більш компактному вигляді.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{colSums}\NormalTok{(}\FunctionTok{is.na}\NormalTok{(tree))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##     province         plot      tree_id   ifn4_order   ifn3_order species_name 
+##            0            0            0            0            0            1 
+##         d_mm          h_m     hcrown_m   agent_name 
+##            2            6          173            0
+\end{verbatim}
+
+\subparagraph{\texorpdfstring{\textsc{\emph{Фільтрування, дедуплікація,
+зміна формату даних, об''єднання, відбір,
+консолідація}}}{Фільтрування, дедуплікація, зміна формату даних, об''єднання, відбір, консолідація}}\label{ux444ux456ux43bux44cux442ux440ux443ux432ux430ux43dux43dux44f-ux434ux435ux434ux443ux43fux43bux456ux43aux430ux446ux456ux44f-ux437ux43cux456ux43dux430-ux444ux43eux440ux43cux430ux442ux443-ux434ux430ux43dux438ux445-ux43eux431ux454ux434ux43dux430ux43dux43dux44f-ux432ux456ux434ux431ux456ux440-ux43aux43eux43dux441ux43eux43bux456ux434ux430ux446ux456ux44f}
+
+\begin{itemize}
+\item
+  Основні функції пакета dplyr/tidyvers (Wickham, François, et al. 2026)
+  застосовують для маніпуляції табличними даними. Функції
+  \texttt{filter,\ distinct,\ mutate,\ group\_by,\ select,\ summarize,\ join}
+  дозволяють фільтрувати, дедуплікувати, створювати нові колонки чи
+  змінювати їх, об''єднувати різні таблиці, відбирати, групувати і
+  консолідувати дані. Зазначені функції можна об''єднувати в один
+  конвеєр обробки даних за допомогою знака \texttt{\%\textgreater{}\%}.
+\item
+  Функція \texttt{filter} виявляє тільки рядки, де комбінація
+  \texttt{plot} і \texttt{tree\_id}, що підраховується функцією
+  \texttt{n()}, з''являється більше ніж один раз:
+  \texttt{n()\textgreater{}1.}
+\item
+  Функція \texttt{distinct} відкидає (але не видаляє) дуплікати,
+  залишаючи тільки унікальні значення \texttt{tree\_id}. Якщо не вказати
+  \texttt{plot}, у комбінації з \texttt{tree\_id}, то \texttt{distinct}
+  буде вважати дуплікатами всі дерева з однаковими номерами, але на
+  різних площах. Функція \texttt{.keep\_all=TRUE} залишає решту
+  стовпчиків з даними.
+\end{itemize}
+
+Кількість рядків в завантаженій оригінальній таблиці
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(dplyr)}
+\FunctionTok{dim}\NormalTok{(tree)[}\DecValTok{1}\NormalTok{]}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 228
+\end{verbatim}
+
+Виявлені дуплікати в стовпчику tree\_id
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tree}\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(}\FunctionTok{n}\NormalTok{() }\SpecialCharTok{\textgreater{}} \DecValTok{1}\NormalTok{, }\AttributeTok{.by =} \FunctionTok{c}\NormalTok{(plot, tree\_id))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{table}[H]
+\centering\begingroup\fontsize{9}{11}\selectfont
+
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{
+\begin{tabular}{rrrrrlrrrl}
+\toprule
+province & plot & tree\_id & ifn4\_order & ifn3\_order & species\_name & d\_mm & h\_m & hcrown\_m & agent\_name\\
+\midrule
+39 & 1 & 3 & 3 & 3 & Quercus ilex ssp. ballota & 291.0 & 10.7 & NA & No damages detected\\
+39 & 13 & 24 & 10 & 16 & Quercus robur & 338.5 & 15.8 & NA & Epiphytic plants\\
+39 & 25 & 8 & 8 & 2 & Eucalyptus globulus & 238.0 & 28.8 & NA & No damages detected\\
+39 & 25 & 8 & 8 & 2 & Eucalyptus globulus & 238.0 & NA & NA & No damages detected\\
+39 & 13 & 24 & 10 & 16 & Quercus robur & NA & NA & NA & Epiphytic plants\\
+\addlinespace
+39 & 1 & 3 & 3 & 3 & NA & NA & 10.7 & NA & No damages detected\\
+\bottomrule
+\end{tabular}}
+\endgroup{}
+\end{table}
+
+Дедуплікована таблиця
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tree\_deduplicated}\OtherTok{=}\NormalTok{tree}\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{distinct}\NormalTok{(plot, tree\_id, }\AttributeTok{.keep\_all=}\ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Кількість рядків в дедуплікованій таблиці
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{dim}\NormalTok{(tree\_deduplicated)[}\DecValTok{1}\NormalTok{]}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 225
+\end{verbatim}
+
+\begin{itemize}
+\tightlist
+\item
+  Функцiя \texttt{mutate} змінює формат даних колонок чи створює нову
+  колонку. У таблиці \texttt{tree} колонка \texttt{tree\_id} читається
+  як знаки (character), а повинна читатися як ціле число (integer).
+  Створимо нову колонку, де \texttt{d\_mm} - діаметр дерева на висоті
+  1.3 м буде перерахований в см.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{str}\NormalTok{(tree\_deduplicated}\SpecialCharTok{$}\NormalTok{tree\_id) }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##  chr [1:225] "36" "24" "12" "3" "8" "25" "22" "44" "33" "42" "27" "35" "39" ...
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tree\_formated}\OtherTok{=}\NormalTok{tree\_deduplicated}\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{tree\_id=}\FunctionTok{as.integer}\NormalTok{(tree\_id), }\AttributeTok{d\_cm=}\NormalTok{d\_mm}\SpecialCharTok{/}\DecValTok{10}\NormalTok{)}
+\FunctionTok{str}\NormalTok{(tree\_formated}\SpecialCharTok{$}\NormalTok{tree\_tree\_id) }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##  NULL
+\end{verbatim}
+
+\begin{itemize}
+\tightlist
+\item
+  Дві таблиці об''єднуються за первинним ключем (\texttt{plot}) за
+  допомогою \texttt{join}. Різні типи \texttt{join} (див. Рисунок 1)
+  утворять різні результати. У нашому випадку, ми хочемо до кожного
+  рядка з \texttt{tree\_id} доєднати відповідний рядок з таблиці
+  \texttt{plot} , а отже нам потрібен \texttt{left\_join.}
+\end{itemize}
+
+\begin{figure}
+
+{\centering \includegraphics[width=0.4\linewidth]{../../Desktop/R_course/join_diagram} 
+
+}
+
+\caption{Різні типи об'єднання двох таблиць}\label{fig:join_picture}
+\end{figure}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{head}\NormalTok{(plot) }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 6 x 4
+##   province  plot      X       Y
+##      <dbl> <dbl>  <dbl>   <dbl>
+## 1       39     1 376000 4800988
+## 2       39     3 379003 4804985
+## 3       39     6 385985 4804984
+## 4       39     7 388004 4804996
+## 5       39    11 384975 4803982
+## 6       39    12 392996 4803994
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{two\_tables}\OtherTok{=}\NormalTok{tree\_formated }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{left\_join}\NormalTok{(plot, }\AttributeTok{by=}\FunctionTok{c}\NormalTok{(}\StringTok{\textquotesingle{}plot\textquotesingle{}}\NormalTok{))}
+\FunctionTok{View}\NormalTok{(two\_tables) }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  Функція \texttt{select} відбирає тільки цікаві нам стовпчики (але не
+  видаляє їх), а \texttt{group\_by,\ summarize} консолідують і
+  підсумовують дані за певними ознаками. Вираз
+  \texttt{select(-c(ifn3\_order,\ d\_mm))} відкидає непотрібні
+  стовпчики, а вираз без мінусу відбирає їх як потрібні для аналізу.
+  Функція \texttt{mean(d\_cm,\ na.rm=TRUE)} підраховує середній діаметр
+  дерев, НЕ враховуючи пропущені дані NA. Без \texttt{na.rm=TRUE}, якщо
+  дані містять NA, середнє значення і середнє квадратичне відхилення
+  неможливо обрахувати.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{summary\_table}\OtherTok{=}\NormalTok{two\_tables }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\FunctionTok{c}\NormalTok{(ifn3\_order, d\_mm))}\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(species\_name) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{summarize}\NormalTok{(}\AttributeTok{mean\_dbh\_cm=}\FunctionTok{mean}\NormalTok{(d\_cm, }\AttributeTok{na.rm=}\ConstantTok{TRUE}\NormalTok{), }
+            \AttributeTok{median\_dbh\_cm=}\FunctionTok{median}\NormalTok{(d\_cm, }\AttributeTok{na.rm=}\NormalTok{T),}
+            \AttributeTok{sd\_dbh\_cm=}\FunctionTok{sd}\NormalTok{(d\_cm, }\AttributeTok{na.rm=}\NormalTok{T),}
+            \AttributeTok{var\_db\_cm=}\FunctionTok{var}\NormalTok{(d\_cm, }\AttributeTok{na.rm=}\NormalTok{T))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{table}[H]
+\centering\begingroup\fontsize{8}{10}\selectfont
+
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{
+\begin{tabular}{l|r|r|r|r}
+\hline
+species\_name & mean\_dbh\_cm & median\_dbh\_cm & sd\_dbh\_cm & var\_db\_cm\\
+\hline
+Acer pseudoplatanus & 17.56500 & 16.725 & 3.1632482 & 10.0061389\\
+\hline
+Castanea sativa & 25.76667 & 25.750 & 0.9751068 & 0.9508333\\
+\hline
+Corylus avellana & 10.52500 & 10.475 & 1.5013882 & 2.2541667\\
+\hline
+Eucalyptus globulus & 20.51233 & 17.000 & 11.9260402 & 142.2304341\\
+\hline
+Juglans regia & 17.10000 & 17.100 & 1.8384776 & 3.3800000\\
+\hline
+Laurus nobilis & 8.50000 & 8.500 & NA & NA\\
+\hline
+Pinus radiata & 55.42742 & 56.700 & 15.9865769 & 255.5706398\\
+\hline
+Platanus hispanica & 61.25000 & 61.250 & NA & NA\\
+\hline
+Quercus ilex ssp. ballota & 23.67000 & 26.650 & 5.8639364 & 34.3857500\\
+\hline
+Quercus robur & 27.01429 & 26.200 & 12.1175394 & 146.8347619\\
+\hline
+Salix atrocinerea & 26.21667 & 30.100 & 7.6086026 & 57.8908333\\
+\hline
+Salix spp. & 21.43125 & 17.950 & 6.5878642 & 43.3999554\\
+\hline
+\end{tabular}}
+\endgroup{}
+\end{table}
+
+\begin{itemize}
+\tightlist
+\item
+  Наостанок, всі маніпуляції з даними можна прописати одним рядком за
+  допомогою конвеєра \texttt{\%\textgreater{}\%} :
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{summary\_table}\OtherTok{=}\NormalTok{tree }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{distinct}\NormalTok{(plot, tree\_id, }\AttributeTok{.keep\_all =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{tree\_id=}\FunctionTok{as.integer}\NormalTok{(tree\_id), }
+         \AttributeTok{d\_cm=}\NormalTok{d\_mm}\SpecialCharTok{/}\DecValTok{10}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{left\_join}\NormalTok{(plot, }\AttributeTok{by=}\StringTok{\textquotesingle{}plot\textquotesingle{}}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\FunctionTok{c}\NormalTok{(ifn3\_order, d\_mm))}\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(species\_name) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{summarize}\NormalTok{(}\AttributeTok{mean\_dbh\_cm=}\FunctionTok{mean}\NormalTok{(d\_cm, }\AttributeTok{na.rm=}\NormalTok{T), }
+            \AttributeTok{median\_dbh\_cm=}\FunctionTok{median}\NormalTok{(d\_cm, }\AttributeTok{na.rm=}\NormalTok{T),}
+            \AttributeTok{sd\_dbh\_cm=}\FunctionTok{sd}\NormalTok{(d\_cm, }\AttributeTok{na.rm=}\NormalTok{T),}
+            \AttributeTok{var\_db\_cm=}\FunctionTok{var}\NormalTok{(d\_cm, }\AttributeTok{na.rm=}\NormalTok{T))}
+\end{Highlighting}
+\end{Shaded}
+
+\subparagraph{\texorpdfstring{\textbf{1.4 Вибір стовпчиків і рядків у
+таблиці}}{1.4 Вибір стовпчиків і рядків у таблиці}}\label{ux432ux438ux431ux456ux440-ux441ux442ux43eux432ux43fux447ux438ux43aux456ux432-ux456-ux440ux44fux434ux43aux456ux432-ux443-ux442ux430ux431ux43bux438ux446ux456}
+
+\begin{itemize}
+\item
+  Вибирати один стовпчик таблиці \texttt{tree} можна декількома шляхами:
+  i) за допомогою \texttt{\$}, наприклад \texttt{tree\$species\_name};
+  іі)
+  \texttt{tree{[},\ \textquotesingle{}species\_name\textquotesingle{}{]}},
+  де кома включає вибір всіх рядків і назву стовпчика; iii) або за
+  допомогою індексів вибрати той же стовпчик \texttt{tree{[},\ 6{]}}, де
+  6 - це номер стовпчика \texttt{species\_name.}
+\item
+  Кілька стовпчиків можна обирати за допомогою кількох індексів,
+  наприклад \texttt{tree{[},\ c(1,6){]}}, де кома включає всі рядки, а
+  \texttt{с(1,6)} вибір стовпчиків \texttt{province} i
+  \texttt{species\_name}. Послідовний вибір кількох стовпчиків роблять
+  за допомогою \texttt{tree{[},\ 1:6{]}}, де \texttt{1:6} - це стовпчики
+  від одного до шести.
+\item
+  Вибір рядків здійснюється по аналогії з вибором стовпчиків, наприклад,
+  \texttt{tree{[}c(2,6),\ {]}}, де \texttt{c(2,6)} - вибір тільки
+  другого і шостого рядка, а кома - вибір всіх стовпчиків. Аналогічно в
+  \texttt{tree{[}4:8,\ {]}} обираються всі послідовні рядки від
+  четвертого до восьмого. Таким чином, можна обирати будь-які рядки і
+  стовпчики, наприклад \texttt{tree{[}c(3,5),\ c(4:8){]}} обирає дані на
+  перетині третього і п''ятого рядка зі стовпчиками від четвертого до
+  восьмого.
+\end{itemize}
+
+\subparagraph{\texorpdfstring{\textbf{1.5 Візуалізація даних для
+швидкого аналізу і виявлення статистичних
+викидів}}{1.5 Візуалізація даних для швидкого аналізу і виявлення статистичних викидів}}\label{ux432ux456ux437ux443ux430ux43bux456ux437ux430ux446ux456ux44f-ux434ux430ux43dux438ux445-ux434ux43bux44f-ux448ux432ux438ux434ux43aux43eux433ux43e-ux430ux43dux430ux43bux456ux437ux443-ux456-ux432ux438ux44fux432ux43bux435ux43dux43dux44f-ux441ux442ux430ux442ux438ux441ux442ux438ux447ux43dux438ux445-ux432ux438ux43aux438ux434ux456ux432}
+
+\begin{itemize}
+\tightlist
+\item
+  Графічна візуалізація за допомогою пакету \texttt{ggplot2} ({Wickham,
+  Chang, et al.} 2026) дозволяє будувати графік шар за шаром (Рисунок
+  2), включаючи статистичні обрахунки та естетичну частину графіка.
+  Розглянемо приклад, де коробкова і скрипкова діаграми поєднуються.
+  Такий графік інформує про медіану, середнє значення, статистичні
+  викиди і повний розподіл даних.
+\end{itemize}
+
+\begin{figure}
+
+{\centering \includegraphics[width=0.55\linewidth]{instruction_data/ggplot2_simple} 
+
+}
+
+\caption{Граматика графіки ggplot2}\label{fig:ggplot2_picture}
+\end{figure}
+
+\begin{itemize}
+\item
+  \texttt{geom\_boxplot} візуалізує коробкову діаграму, а
+  \texttt{geom\_violin} - скрипкову діаграму. Статистичний шар
+  формується за допомогою \texttt{stat\_summary}. Підписи вибірки для
+  кожного виду дерев наносяться за допомогою \texttt{geom\_text}.
+  Естетичні шари графіка, такі як \texttt{theme\ /\ theme\_classic}
+  контролюють розміщення легенди, тло, деякі підписи, \texttt{guides}
+  відповідає за легенду і кількість колонок в легенді
+  \texttt{(guide\_legend(ncol=2))}, а \texttt{labs} - за підписи осі
+  \texttt{x} та \texttt{y}.
+\item
+  Функція \texttt{aes} визначає \texttt{x} та \texttt{y} координати, в
+  нашому випадку \texttt{x=species\_name,\ y=d\_cm} , кольори контурів
+  та заливку графічних об''єктів. В коробковій діаграмі звужені участки
+  - \texttt{notch} навколо медіани дозволяють візуально порівнювати
+  медіани різних видів дерев. Крім того, можна окремо визначити колір
+  \texttt{outlier.colour} та форму викидів \texttt{outlier.shape}.
+  Параметр \texttt{alpha} визначає прозорість кольору (Рисунок 3).
+\item
+  Для графіка створимо дві таблиці, в одній виберемо чотири види дерев і
+  їхні діаметри за допомогою \texttt{filter}(\texttt{\%in\%)}. Цей вираз
+  використовується, якщо потрібно вибрати декілька значень. В
+  \textbf{\texttt{R}} категорійні значення завжди пишуться з лапками, а
+  нумеричні - без лапок. В другій таблиці підрахуємо кількість заміряних
+  діаметрів за винятком пропущених даних.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{four\_species}\OtherTok{=}\NormalTok{tree\_formated }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(species\_name }\SpecialCharTok{\%in\%} \FunctionTok{c}\NormalTok{(}\StringTok{\textquotesingle{}Eucalyptus globulus\textquotesingle{}}\NormalTok{, }\StringTok{\textquotesingle{}Quercus robur\textquotesingle{}}\NormalTok{,}
+                             \StringTok{\textquotesingle{}Pinus radiata\textquotesingle{}}\NormalTok{,}\StringTok{\textquotesingle{}Acer pseudoplatanus\textquotesingle{}}\NormalTok{))}
+\NormalTok{count\_obs}\OtherTok{=}\NormalTok{tree\_formated }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(species\_name }\SpecialCharTok{\%in\%} \FunctionTok{c}\NormalTok{(}\StringTok{\textquotesingle{}Eucalyptus globulus\textquotesingle{}}\NormalTok{, }\StringTok{\textquotesingle{}Quercus robur\textquotesingle{}}\NormalTok{,}
+                             \StringTok{\textquotesingle{}Pinus radiata\textquotesingle{}}\NormalTok{, }\StringTok{\textquotesingle{}Acer pseudoplatanus\textquotesingle{}}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(species\_name) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{summarize}\NormalTok{(}\AttributeTok{obs\_diameter =} \FunctionTok{sum}\NormalTok{(}\SpecialCharTok{!}\FunctionTok{is.na}\NormalTok{(d\_cm)), }
+            \AttributeTok{label\_height=} \DecValTok{0}\NormalTok{, }
+            \AttributeTok{.groups =} \StringTok{"drop"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(ggplot2)}
+
+\FunctionTok{ggplot}\NormalTok{(four\_species, }\FunctionTok{aes}\NormalTok{(species\_name, d\_cm))}\SpecialCharTok{+}
+  \FunctionTok{geom\_violin}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{color=}\NormalTok{species\_name), }
+              \AttributeTok{alpha=}\FloatTok{0.5}\NormalTok{, }\AttributeTok{width=}\FloatTok{1.4}\NormalTok{, }\AttributeTok{trim =} \ConstantTok{TRUE}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{geom\_jitter}\NormalTok{(}\AttributeTok{position =} \FunctionTok{position\_jitter}\NormalTok{(}\AttributeTok{seed =} \DecValTok{1}\NormalTok{, }\AttributeTok{width =} \FloatTok{0.13}\NormalTok{),}
+              \AttributeTok{color=}\StringTok{\textquotesingle{}goldenrod2\textquotesingle{}}\NormalTok{, }\AttributeTok{alpha=}\FloatTok{0.8}\NormalTok{, }\AttributeTok{size=}\FloatTok{1.5}\NormalTok{, }\AttributeTok{shape=}\DecValTok{1}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{notch=}\NormalTok{T, }\AttributeTok{alfa=}\FloatTok{0.01}\NormalTok{, }\AttributeTok{width=}\FloatTok{0.18}\NormalTok{, }\AttributeTok{outlier.shape =} \DecValTok{18}\NormalTok{,}
+               \AttributeTok{fill=}\StringTok{"transparent"}\NormalTok{, }\AttributeTok{color=}\StringTok{\textquotesingle{}gray40\textquotesingle{}}\NormalTok{, }\AttributeTok{outlier.colour =} \StringTok{"gray40"}\NormalTok{,}
+               \AttributeTok{outlier.size =}\DecValTok{3}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{stat\_summary}\NormalTok{(}\AttributeTok{fun =} \StringTok{"mean"}\NormalTok{, }\AttributeTok{geom =} \StringTok{"point"}\NormalTok{, }\AttributeTok{color=}\StringTok{\textquotesingle{}red\textquotesingle{}}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{geom\_text}\NormalTok{(}\AttributeTok{data=}\NormalTok{count\_obs, }\FunctionTok{aes}\NormalTok{(species\_name, label\_height,}
+                                \AttributeTok{label =} \FunctionTok{paste0}\NormalTok{(}\StringTok{\textquotesingle{}n=\textquotesingle{}}\NormalTok{,obs\_diameter)))}\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{x=}\StringTok{\textquotesingle{}\textquotesingle{}}\NormalTok{, }\AttributeTok{y=}\StringTok{\textquotesingle{}Діаметр дерев [см] на висоті 1.3 м\textquotesingle{}}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{theme\_classic}\NormalTok{()}\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{legend.position =} \StringTok{\textquotesingle{}none\textquotesingle{}}\NormalTok{, }\AttributeTok{legend.title =} \FunctionTok{element\_blank}\NormalTok{())}\SpecialCharTok{+}
+  \FunctionTok{guides}\NormalTok{(}\AttributeTok{fill=}\FunctionTok{guide\_legend}\NormalTok{(}\AttributeTok{ncol=}\DecValTok{2}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+
+{\centering \includegraphics{instructions_files/figure-latex/boxplot-1} 
+
+}
+
+\caption{Скрипкова і коробкова діаграми. Значення n - це розмір вибірки. Золоті точки - діаметри дерев, червоні точки - середні значення діаметрів, сірі ромби - викиди, звужені місця коробкової діаграми - медіани, нижні і верхні вуса відповідно (Q1 - 1.5 х IQR) і (Q3 + 1.5 х IQR), де IQR міжквартильний розмах.}\label{fig:boxplot}
+\end{figure}
+
+\subparagraph{1.6
+Інтерпретація}\label{ux456ux43dux442ux435ux440ux43fux440ux435ux442ux430ux446ux456ux44f}
+
+\begin{itemize}
+\tightlist
+\item
+  На 13 пробних площах було обліковано діаметри чотирьох видів дерев
+  \emph{A. pseudoplatanus} (n=10), \emph{E. globulus} (n=148), \emph{P.
+  radiata} (n=31) і \emph{Q. robur} (n=7). Результати візуального
+  порівняльного аналізу скрипкової і коробкової діаграм (Рисунок 3)
+  демонструють розподіл діаметрів дерев в міжквартильному розмаху IQR і
+  величину мінливості поза нижнім Q1 і верхнім Q3 квартилем. Розподіл
+  даних в \emph{E. globulus} асиметричний вправо (медіана ближча до
+  нижнього Q1 квартилю), \emph{Q. robur} - асиметричний вліво (медіана
+  ближча до верхнього Q3 квартилю), а в \emph{P. radiata} майже
+  симетричний. Викиди лежать поза межами нижніх (Q1 - 1.5 х IQR) і
+  верхніх вус (Q3 + 1.5 х IQR) коробкової діаграми. Скрипкові форми
+  характеризують густину ймовірності даних: чим вищі піки як в \emph{A.
+  pseudoplatanus}, тим більше даних концентрується в даному піку і менша
+  мінливість діаметрів.
+\item
+  Саме тому діаметри дерев \emph{A. pseudoplatanus} характеризуються
+  низькою дисперсією σ\textsuperscript{2}=10.0 см (коротка скрипкова
+  діаграма) у порівнянні з \emph{E. globulus}
+  (σ\textsuperscript{2}=142.0 см), \emph{P. radiata}
+  (σ\textsuperscript{2}=263.6 см) чи \emph{Q. robur}
+  (σ\textsuperscript{2}=146.8 см) зі значними величинами викидів. Рівень
+  медіан \emph{A. pseudoplatanus} (медіана=16.7 см) та \emph{E. globulus
+  (}медіана\emph{=}17.0 см) майже однаковий, однак для підтвердження
+  припущення про рівність діаметрів потрібен статистичний тест. Однак
+  рівні медіан \emph{Q. robur (медіана=26.0 см)} і \emph{P. radiata
+  (медіана =56.6 см)} значно відрізняються між собою і від \emph{A.
+  pseudoplatanus} та \emph{E. globulus}. Тому навіть без попереднього
+  статистичного тесту можна припускати, що діаметри дерев \emph{Q.
+  robur} і \emph{P.radiata} значно відрізняються від решти видів і один
+  від одного на рівні значущості 5\% (p\textless0.05).
+\end{itemize}
+
+\newpage
+
+\paragraph{2. ТЕСТУВАННЯ
+ГІПОТЕЗ}\label{ux442ux435ux441ux442ux443ux432ux430ux43dux43dux44f-ux433ux456ux43fux43eux442ux435ux437}
+
+\subparagraph{\texorpdfstring{\textbf{2.1 Як формулювати наукове
+запитання і
+гіпотезу?}}{2.1 Як формулювати наукове запитання і гіпотезу?}}\label{ux44fux43a-ux444ux43eux440ux43cux443ux43bux44eux432ux430ux442ux438-ux43dux430ux443ux43aux43eux432ux435-ux437ux430ux43fux438ux442ux430ux43dux43dux44f-ux456-ux433ux456ux43fux43eux442ux435ux437ux443}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Наукове запитання має стосуватися вимірюваних даних}.
+\item
+  Нульова гіпотеза H\textsubscript{0} стверджує, що немає різниці чи
+  впливу між виміряними спостереженнями. Альтернативна гіпотеза
+  H\textsubscript{1} стверджує протилежне. Починаємо тестування гіпотез
+  з припущення, що H\textsubscript{0} є вірною.
+\item
+  Ймовірність різниці/впливу між виміряними спостереженнями визначають
+  за допомогою \texttt{p-значення}. За умови H\textsubscript{0} це
+  імовірність отримати результат рівний або екстремальніший ніж той, що
+  фактично спостерігався. Поріг, який визначає, наскільки малим має бути
+  \texttt{p-значення}, щоб не вірити H\textsubscript{0}, називається
+  рівнем значущості \texttt{α} і визначається самим дослідником (0.05,
+  0.01, тощо).
+\item
+  \texttt{p-значення} показує чи перевищує різниця/вплив рівень
+  випадкової мінливості, \textbf{проте не дає відповіді, наскільки
+  велика ця різниця/вплив. В практичній площині не тільки статистична
+  значущість має значення, але й величина різниці/впливу}. Велика
+  вибірка чи мале середньоквадратичне відхилення показують маленькі
+  стистично значущі \texttt{p-значення}, проте практична різниця може
+  бути нікчемною, тоді як маленькі вибірки не фіксують статистичної
+  значущої різниці в популяції, але величина різниці має практичне
+  значення. Тому достатню велику різницю називають \enquote{практичною},
+  а в клінічних дослідженнях \enquote{клінічною} і вона не залежить від
+  розміру вибірки. Такі інструменти як розмір ефекту та довірчі
+  інтервали допомагають визначити практичну значущість різниці/впливу.
+\end{itemize}
+
+\subparagraph{\texorpdfstring{\textbf{2.2 Типи даних, незалежні виміри і
+статистичні
+тести}}{2.2 Типи даних, незалежні виміри і статистичні тести}}\label{ux442ux438ux43fux438-ux434ux430ux43dux438ux445-ux43dux435ux437ux430ux43bux435ux436ux43dux456-ux432ux438ux43cux456ux440ux438-ux456-ux441ux442ux430ux442ux438ux441ux442ux438ux447ux43dux456-ux442ux435ux441ux442ux438}
+
+\begin{itemize}
+\tightlist
+\item
+  Використовують параметричні чи непараметричні статистичні тести в
+  залежності від типів даних (Рисунок 4) і наукового запитання.
+\end{itemize}
+
+\begin{figure}
+
+{\centering \includegraphics[width=0.7\linewidth]{../../Desktop/R_course/data_types} 
+
+}
+
+\caption{Типи даних}\label{fig:data_type}
+\end{figure}
+
+Якщо одне й те саме дерево вимірювалося декілька разів в експерименті
+\enquote{до і після}, наприклад, з підживлення добривами, то такі
+вимірювання є залежними. Лісова інвентаризація одних і тих самих дерев
+кожні 5-10 років також створює залежні вимірювання (діаметрів, висот,
+тощо). Такі дані завжди корелюють між собою. Об''єкти досліджень
+незалежні, якщо, наприклад, пробні площі були вибрані випадковим чином,
+а отже виміри дерев на площі А ніяк не впливають чи не пов''язані з
+вимірами дерев на площі Б, а значить є незалежними. Таблиця 1 узагальнює
+найпоширеніші статистичні тести для порівняння середніх значень
+\textbf{неперервної} залежної змінної.
+
+\begin{landscape}
+
+\begin{table}
+\centering
+\caption{\label{tab:hypothesis}Таблиця 1. Найпоширеніші статистичні тести для середнього значення неперервної залежної змінної}
+\centering
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{
+\fontsize{9.5}{11.5}\selectfont
+\begin{tabular}[t]{>{\raggedright\arraybackslash}p{0.5cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{4cm}>{\raggedright\arraybackslash}p{7cm}>{\raggedright\arraybackslash}p{6cm}>{\raggedright\arraybackslash}p{6cm}>{\raggedright\arraybackslash}p{6cm}}
+\toprule
+  & К-сть груп / факторів & Спостереження & Статистичний тест & Гіпотеза & Припущення тесту & Якщо припущення порушені & Корекція р-значення на множинних попарних порівняннях\\
+\midrule
+\cellcolor{gray!10}{1} & \cellcolor{gray!10}{1 група} & \cellcolor{gray!10}{порівняння середнього значення з гіпотетичним значенням} & \cellcolor{gray!10}{одновибірковий t-тест (t-критерій Стьюдента)} & \cellcolor{gray!10}{У двосторонньому t-тесті H0: середнє значення і гіпотетичне значення однакові, H1: середнє значення обох неоднакове; в односторонньому t-тесті H0: середнє значення більше ніж гіпотетичне; H1: середнє значення менше ніж гіпотетичне} & \cellcolor{gray!10}{- незалежність спостережень,  - нормальність розподілу, - відсутність значних викидів;} & \cellcolor{gray!10}{одновибірковий критерій знакових рангів Вілкоксона} & \cellcolor{gray!10}{немає множинних порівнянь;}\\
+2 & 2 групи & незалежні (непарні) & t-тест для незалежних вибірок & У двосторонньому t-тесті H0: середнє значення обох груп однакове, H1: середнє значення обох груп неоднакове; в односторонньому t-тесті H0: середнє значення групи А більше ніж Б; H1: середнє значення групи А менше ніж Б & - незалежність спостережень,  - нормальність розподілу, - гомогенність дисперсій & U-критерій Манна-Уітні, критерій Велча, якщо дисперсії негомогенні; & поправки Бонферроні,  Голма-Бонферроні, Бенджаміні-Хохберга;\\
+\cellcolor{gray!10}{3} & \cellcolor{gray!10}{1 група, вимірюється двічі (наприклад "до" і "після")} & \cellcolor{gray!10}{залежні (парні)} & \cellcolor{gray!10}{парний t-тест (t-критерій Стьюдента для залежних вибірок)} & \cellcolor{gray!10}{У двосторонньому t-тесті H0: різниці між парами "до" і "після" немає, тобто середнє значення різниці дорівнює нулю, H1: середнє значення різниці між парами не дорівнює нулю. Якщо потрібно дізнатися напрямок ефекту, тоді за допомогою одностороннього t-тесту тестується гіпотеза H0: середнє значення "до" менше ніж "після", тобто середнє значення різниці між парами більше нуля, H1: середнє значення менше нуля;} & \cellcolor{gray!10}{- пари спостережень є незалежними одна від одної; нормальний розподіл різниць між парами;} & \cellcolor{gray!10}{критерій знакових рангів Вілкоксона} & \cellcolor{gray!10}{те саме}\\
+4 & 1 фактор, 3+ рівні & незалежні групи & однофакторний дисперсійний аналіз ANOVA & один F-тест. H0: усі середні значення рівнів рівні; H1: принаймні один рівень має відмінне середнє значення від інших рівнів; & - незалежність спостережень, - нормальність розподілу залишків кожного рівня, - гомогенність дисперсій; & критерій Краскела-Уолліса & критерій Тьюкі, Даннета (обидва для гомогенних дисперсій);\\
+\cellcolor{gray!10}{5} & \cellcolor{gray!10}{1 фактор, 3+ рівні} & \cellcolor{gray!10}{повторювані вимірювання} & \cellcolor{gray!10}{однофакторний дисперсійний аналіз з повторними вимірюваннями ANOVA} & \cellcolor{gray!10}{H0: рівні середні значення всіх рівнів, H1: принаймні один рівень має відмінне середнє значення від інших рівнів} & \cellcolor{gray!10}{- незалежність між об'єктами спостереження (дані одного об'єкта не впливають на дані іншого), - нормальність розподілу різниці між парами, - відсутність різких викидів, - сферичність (дисперсії різниць між усіма можливими парами спостережень є рівними в генеральній сукупності);} & \cellcolor{gray!10}{критерій Фрідмана; MANOVA; якщо вимога сферичності дисперсії не виконується, тоді поправки Грінхауса — Гейссера або Гюйна — Фельдта;} & \cellcolor{gray!10}{парний t-тест для кожної пари рівнів з поправками Бонферроні, Голма-Бонферроні, Бенджаміні-Хохберга;}\\
+6 & 2 фактори (2+ рівні) & два фактори без повторюваних вимірювань & двофакторний дисперсійний аналіз ANOVA & три F-тести. Вплив факторів А, факторів Б і вплив взаємодії двох факторів A <U+00D7> B; & - незалежність спостережень, - нормальність розподілу залишків, - гомогенність дисперсій у факторах; & якщо спостереження групуються в кластери (залежні) - лінійна модель змішаних ефектів; якщо залишки не мають нормального розподілу (нерівні вибірки факторів і рівнів) - трансформація залежної змінної або пермутаційний дисперсійний аналіз ANOVA; якщо дисперсія негомогенна - багатофакторна регресія методом найменших квадратів із робастними стандартними похибками; & критерій Тьюкі, якщо взаємодія факторів А х Б значуща. Якщо ні, тоді парний t-тест для значущих факторів А чи Б з поправками Бонфероні і т.д. За умови нерівних вибірок факторів і рівнів, обчислюється ANOVA сума квадратів III (якщо цікавить взаємодія факторів); або  ANOVA сума квадратів II (якщо цікавить тільки вплив кожного фактору).\\
+\cellcolor{gray!10}{7} & \cellcolor{gray!10}{2 фактори} & \cellcolor{gray!10}{два фактори, принаймні одна категорія з повторними вимірюваннями} & \cellcolor{gray!10}{змішаний дисперсійний аналіз ANOVA} & \cellcolor{gray!10}{Три рівні гіпотез: і) між факторами, іі) в межах кожного фактора між рівнями, ііі) взаємодію двох факторів;} & \cellcolor{gray!10}{- незалежність спостережень (між факторами), - нормальність розподілу залишків, - відсутність різких викидів, гомогенність дисперсії і супутних змінних (коваріатів), - сферичність (дисперсії різниць між усіма можливими парами спостережень є рівними в генеральній сукупності);} & \cellcolor{gray!10}{те ж що й для двофакторної і повторюваної ANOVA} & \cellcolor{gray!10}{звітується тільки взаємодія факторів А х Б, якщо вона значуща. Якщо взаємодія незначуща, а окремий фактор А чи Б значущий, повідомляється тільки розмір ефекту цього фактора.}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+\end{landscape}
+
+\subparagraph{\texorpdfstring{\textbf{2.3 Однофакторний дисперсійний
+аналіз з повторними вимірюваннями
+ANOVA}}{2.3 Однофакторний дисперсійний аналіз з повторними вимірюваннями ANOVA}}\label{ux43eux434ux43dux43eux444ux430ux43aux442ux43eux440ux43dux438ux439-ux434ux438ux441ux43fux435ux440ux441ux456ux439ux43dux438ux439-ux430ux43dux430ux43bux456ux437-ux437-ux43fux43eux432ux442ux43eux440ux43dux438ux43cux438-ux432ux438ux43cux456ux440ux44eux432ux430ux43dux43dux44fux43cux438-anova}
+
+\begin{itemize}
+\tightlist
+\item
+  Порівняємо суми площ поперечних перерізів на гектар (G) живих дерев на
+  декількох постійних пробних площах другої, третьої і четвертої
+  національної інвентаризація лісів в провінції Кантабрія, Іспанія. На
+  площах не велися рубки в трьох періодах. В таблиці хвиля
+  інвентаризації (\texttt{version}) є фактором з трьома рівнями
+  (\texttt{nf2,\ nf3,\ nf4}). Одні й ті ж дерева вимірювалися тричі на
+  одних і тих самих пробних площах.
+\item
+  \textbf{Припущення}: не всі дерева присутні в першій хвилі будуть
+  присутні в третій хвилі, проте смертність старих компенсує рекрутинг
+  молодих дерев, що досягли інвентаризаційного розміру 7.5 см.
+  Смертність стається випадковим чином, не залежить від виду дерев і
+  однакова на всіх площах.
+\item
+  \textbf{Наукове запитання}: чи є різниця в G дерев на обраних пробних
+  площах між трьома хвилями лісової інвентаризації?
+\item
+  H\textsubscript{0}: G дерев в кожній хвилі лісової інвентаризації
+  рівні. H\textsubscript{1}: принаймні в одній хвилі лісової
+  інвентаризації G дерев різниться .
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{nfi}\OtherTok{=}\FunctionTok{read.csv}\NormalTok{(}\StringTok{"C:/Users/Roksolana/Documents/R\_course/instruction\_data/nfi\_spain\_tree.csv"}\NormalTok{)}
+
+\FunctionTok{summary}\NormalTok{(nfi[,}\FunctionTok{c}\NormalTok{(}\DecValTok{5}\SpecialCharTok{:}\DecValTok{14}\NormalTok{)])}
+\end{Highlighting}
+\end{Shaded}
+
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{
+\begin{tabular}{llllllllllll}
+\toprule
+  &      plot &   version & province\_name\_original & tree\_sp\_name & tree\_density\_factor &  tree\_dbh\_cm &  tree\_heigh\_m & tree\_cubing\_form & tree\_quality\_wood & tree\_distance &  tree\_azimuth\\
+\midrule
+ & Min.   :  33.0 & Length:2507 & Length:2507 & Length:2507 & Min.   :  5.093 & Min.   :  7.10 & Min.   : 0.00 & Min.   :1.000 & Min.   :1.000 & Min.   : 0.500 & Min.   :  0.0\\
+ & 1st Qu.: 225.0 & Class :character & Class :character & Class :character & 1st Qu.: 14.147 & 1st Qu.: 14.90 & 1st Qu.:10.60 & 1st Qu.:2.000 & 1st Qu.:2.000 & 1st Qu.: 4.900 & 1st Qu.: 96.0\\
+ & Median : 454.0 & Mode  :character & Mode  :character & Mode  :character & Median : 31.831 & Median : 21.95 & Median :15.00 & Median :2.000 & Median :2.000 & Median : 8.200 & Median :187.0\\
+ & Mean   : 478.7 & NA & NA & NA & Mean   : 32.200 & Mean   : 27.90 & Mean   :15.53 & Mean   :2.759 & Mean   :2.511 & Mean   : 9.307 & Mean   :192.6\\
+ & 3rd Qu.: 699.0 & NA & NA & NA & 3rd Qu.: 31.831 & 3rd Qu.: 35.83 & 3rd Qu.:20.00 & 3rd Qu.:3.000 & 3rd Qu.:3.000 & 3rd Qu.:12.400 & 3rd Qu.:288.0\\
+\addlinespace
+ & Max.   :1054.0 & NA & NA & NA & Max.   :127.324 & Max.   :203.80 & Max.   :45.00 & Max.   :6.000 & Max.   :6.000 & Max.   :28.200 & Max.   :399.0\\
+ & NA & NA & NA & NA & NA's   :116 & NA's   :116 & NA's   :166 & NA's   :175 & NA's   :116 & NA's   :116 & NA's   :116\\
+\bottomrule
+\end{tabular}}
+
+\begin{itemize}
+\tightlist
+\item
+  Обчислимо G дерев на кожній пробній площі, в кожній хвилі за допомогою
+  коефіцієнта розширення для кожногого класу діаметрів дерев на
+  субплощах з радіусом 5, 10, 15, 25 м (рисунок 5). Мертві дерева,
+  позначені категорією \enquote{6}, виключимо з аналізу
+  \texttt{(!tree\_quality\_wood==\textquotesingle{}6\textquotesingle{}})
+  за допомогою знаку \texttt{!}.
+\end{itemize}
+
+\begin{figure}
+
+{\centering \includegraphics[width=0.75\linewidth]{instruction_data/nfi_plot} 
+
+}
+
+\caption{Поділ постійної пробної площі на субплощі для кожного класу діаметрів дерев в національний лісовій інвентаризації Іспанії і коефіцієнти розширення густоти дерев на гектар}\label{fig:nfi-plot}
+\end{figure}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ba}\OtherTok{=}\NormalTok{nfi}\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{tree\_area\_cm2=}\NormalTok{pi}\SpecialCharTok{*}\NormalTok{(tree\_dbh\_cm}\SpecialCharTok{/}\DecValTok{2}\NormalTok{)}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)}\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(}\SpecialCharTok{!}\NormalTok{tree\_quality\_wood}\SpecialCharTok{==}\DecValTok{6}\NormalTok{)}\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{tree\_ba\_m2=}\NormalTok{pi}\SpecialCharTok{*}\NormalTok{((tree\_dbh\_cm}\SpecialCharTok{/}\DecValTok{2}\NormalTok{)}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)}\SpecialCharTok{/}\DecValTok{10000}\NormalTok{,}
+         \AttributeTok{G\_m2\_ha=}\FunctionTok{sum}\NormalTok{(tree\_ba\_m2}\SpecialCharTok{*}\NormalTok{tree\_density\_factor, }\AttributeTok{na.rm=}\NormalTok{T),}
+         \AttributeTok{n\_tree\_ha=}\FunctionTok{round}\NormalTok{(}\FunctionTok{sum}\NormalTok{(tree\_density\_factor, }\AttributeTok{na.rm=}\NormalTok{T),}\DecValTok{0}\NormalTok{),}
+        \AttributeTok{.by =} \FunctionTok{c}\NormalTok{(version, plot))}\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(plot, version)}\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{distinct}\NormalTok{(G\_m2\_ha)}
+
+\FunctionTok{head}\NormalTok{(ba)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 6 x 3
+## # Groups:   plot, version [6]
+##    plot version G_m2_ha
+##   <int> <chr>     <dbl>
+## 1    33 ifn2       10.8
+## 2    48 ifn2       26.1
+## 3    53 ifn2       18.2
+## 4    63 ifn2       26.5
+## 5    85 ifn2       29.5
+## 6   135 ifn2       23.2
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{c}\NormalTok{(}\AttributeTok{selected\_plots=}\NormalTok{ba}\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(plot)}\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(}\FunctionTok{n\_distinct}\NormalTok{(version, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{==} \DecValTok{3}\NormalTok{)}\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{distinct}\NormalTok{(plot))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## $selected_plots.plot
+##  [1]   33   53   63   85  135  184  225  226  255  260  303  334  352  356  400
+## [16]  413  445  454  488  490  509  514  544  555  565  571  602  624  699  719
+## [31]  748  831  839  857  879  910  967  988 1050 1054
+\end{verbatim}
+
+\subparagraph{\texorpdfstring{\textbf{2.4 Перевірка припущень для
+однофакторного дисперсійного аналізу з повторними вимірюваннями
+ANOVA}}{2.4 Перевірка припущень для однофакторного дисперсійного аналізу з повторними вимірюваннями ANOVA}}\label{ux43fux435ux440ux435ux432ux456ux440ux43aux430-ux43fux440ux438ux43fux443ux449ux435ux43dux44c-ux434ux43bux44f-ux43eux434ux43dux43eux444ux430ux43aux442ux43eux440ux43dux43eux433ux43e-ux434ux438ux441ux43fux435ux440ux441ux456ux439ux43dux43eux433ux43e-ux430ux43dux430ux43bux456ux437ux443-ux437-ux43fux43eux432ux442ux43eux440ux43dux438ux43cux438-ux432ux438ux43cux456ux440ux44eux432ux430ux43dux43dux44fux43cux438-anova}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Візуальний огляд} за допомогою скрипкової і коробкової
+  діаграми показує різні середні і медіанні значення G для кожного
+  періоду, спочатку спадаюча, а потім зростаюча зміна, а також викиди.
+\end{itemize}
+
+\begin{yellowbox}
+Для дискретних значень осі Х, функція
+\texttt{stat\_summary(aes(group=1))} дозволяє згрупувати і вивести
+середнє значення (в даному випадку G в кожному періоді). Її застосування
+відміняє вищу за пріорітетністю естетику групування
+\texttt{(aes(group))} і \texttt{(aes(сolor))}. Для неперервних значень
+осі Х, \texttt{stat\_summary(aes(group=1))} не застосовується.
+
+\end{yellowbox}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(ba, }\FunctionTok{aes}\NormalTok{(version, G\_m2\_ha))}\SpecialCharTok{+}
+  \FunctionTok{geom\_violin}\NormalTok{(}\AttributeTok{alpha=}\FloatTok{0.5}\NormalTok{, }\AttributeTok{width=}\FloatTok{0.8}\NormalTok{, }\AttributeTok{trim =} \ConstantTok{TRUE}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{group =}\NormalTok{ plot), }\AttributeTok{color=}\StringTok{\textquotesingle{}goldenrod2\textquotesingle{}}\NormalTok{, }
+             \AttributeTok{size=}\DecValTok{2}\NormalTok{, }\AttributeTok{shape=}\DecValTok{1}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{stat\_summary}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{group =} \DecValTok{1}\NormalTok{),}\AttributeTok{fun=}\StringTok{\textquotesingle{}mean\textquotesingle{}}\NormalTok{, }\AttributeTok{geom=}\StringTok{\textquotesingle{}line\textquotesingle{}}\NormalTok{, }\AttributeTok{color=}\StringTok{\textquotesingle{}cadetblue\textquotesingle{}}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{notch=}\NormalTok{T, }\AttributeTok{alpha=}\FloatTok{0.01}\NormalTok{, }\AttributeTok{width=}\FloatTok{0.18}\NormalTok{, }\AttributeTok{outlier.shape =} \DecValTok{18}\NormalTok{,}
+               \AttributeTok{fill=}\StringTok{"transparent"}\NormalTok{, }\AttributeTok{color=}\StringTok{\textquotesingle{}gray40\textquotesingle{}}\NormalTok{, }\AttributeTok{outlier.colour =} \StringTok{"gray40"}\NormalTok{,}
+               \AttributeTok{outlier.size =}\DecValTok{3}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{stat\_summary}\NormalTok{(}\AttributeTok{fun =} \StringTok{"mean"}\NormalTok{, }\AttributeTok{geom =} \StringTok{"point"}\NormalTok{, }\AttributeTok{color=}\StringTok{\textquotesingle{}red\textquotesingle{}}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{geom\_text}\NormalTok{(}\AttributeTok{data=}\NormalTok{count\_plot, }\FunctionTok{aes}\NormalTok{(version, }\SpecialCharTok{{-}}\FloatTok{0.2}\NormalTok{,}
+                        \AttributeTok{label =} \FunctionTok{paste0}\NormalTok{(}\StringTok{\textquotesingle{}n=\textquotesingle{}}\NormalTok{, n\_plot)))}\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{x=}\StringTok{\textquotesingle{}\textquotesingle{}}\NormalTok{, }\AttributeTok{y=}\StringTok{\textquotesingle{}G, [м2/га]\textquotesingle{}}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{theme\_classic}\NormalTok{()}\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{legend.position =} \StringTok{\textquotesingle{}none\textquotesingle{}}\NormalTok{, }\AttributeTok{legend.title =} \FunctionTok{element\_blank}\NormalTok{())}\SpecialCharTok{+}
+  \FunctionTok{guides}\NormalTok{(}\AttributeTok{fill=}\FunctionTok{guide\_legend}\NormalTok{(}\AttributeTok{ncol=}\DecValTok{2}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+
+{\centering \includegraphics{instructions_files/figure-latex/ba_boxplot-1} 
+
+}
+
+\caption{Середні (червоні точки) і медіанні значення (сірі горизонтальні риски в звужених місцях) суми площ поперечних перерізів G для трьох інвентаризаційних періодів (1986-1996, 1997-2007, 2008-2018). Індивідуальні пробні площі позначені золотистими точками,  динаміка змін - бірюзовою лінією, n - кількість пробних площ.}\label{fig:ba_boxplot}
+\end{figure}
+
+\begin{itemize}
+\item
+  \textbf{Нормальність розподілу залишків} перевіряється візуально
+  (особливо для вибірок \textless{} 30 і великих вибірок
+  \textgreater400) і за допомогою формального тесту Шапіро-Вілка
+  (\textbf{ShapiroS.S.Wilk1965?}), якщо вибірка \textgreater30. В тесті
+  Шапіро-Вілка W значення близькі до 1 означають нормальний розподіл. В
+  цьому тесті гіпотеза H\textsubscript{0} стверджує, що дані нормально
+  розподілені, а гіпотеза H\textsubscript{1} заперечує нормальний
+  розподіл. Зверніть увагу, що не стверджують \enquote{нульова гіпотеза
+  приймається}, якщо p-значення \textgreater0.05. Неспроможність
+  заперечення H\textsubscript{0} означає, що тест не знайшов достатньо
+  доказів для заперечення нормальності розподілу даних, оскільки при
+  заданому значення значущості замала вибірка даних.
+\item
+  Залишки G утворюються в будь-якій регресії, де G - залежна, а періоди
+  та ідентифікатори пробних площ - незалежні змінні. В нашому випадку
+  побудуємо лінійну регресію за допомогою функції \texttt{lm} і
+  зобразимо залишки G у вигляді гістограми розподілу і квантильного
+  графіка Q-Q. Регресія в \textbf{\texttt{R}} має чітку структуру:
+  \texttt{lm(G\_m2\_ha\ \textasciitilde{}\ version\ +\ plot,\ data\ =\ ba)}
+  , де залежна змінна \texttt{G\_m2\_ha} відокремлена тильдою
+  \texttt{\textasciitilde{}} від незалежних змінних. Набір незалежних
+  змінних поєднується знаком \texttt{+}, а джерело даних вказується
+  через \texttt{data=ba}.
+\end{itemize}
+
+\begin{yellowbox}
+Перед застосуванням числових ідентифікаторів (номери пробних площ/дерев,
+тощо) як незалежних змінних в регресії, потрібно перетворити їх з
+числових в категорійні, застосовуючи \texttt{as.factor()}. Тоді
+\textbf{\texttt{R}} не буде трактувати такі змінні як неперервні і не
+обчислюватиме некоректні лінійні залежності.
+
+\end{yellowbox}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ba}\OtherTok{=}\NormalTok{ba}\SpecialCharTok{\%\textgreater{}\%}\FunctionTok{mutate}\NormalTok{(}\AttributeTok{plot=}\FunctionTok{as.factor}\NormalTok{(plot))}
+
+\NormalTok{resіduals\_g }\OtherTok{=} \FunctionTok{lm}\NormalTok{(G\_m2\_ha }\SpecialCharTok{\textasciitilde{}}\NormalTok{ version }\SpecialCharTok{+}\NormalTok{ plot, }\AttributeTok{data =}\NormalTok{ ba)}
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{)) }
+
+\FunctionTok{hist}\NormalTok{(}\FunctionTok{residuals}\NormalTok{(resіduals\_g), }\AttributeTok{main =} \StringTok{"а"}\NormalTok{,}
+  \AttributeTok{xlab =} \StringTok{"Інтервали залишків G"}\NormalTok{, }
+  \AttributeTok{ylab=}\StringTok{"Частота залишків G в інтервалі"}\NormalTok{)}
+
+\FunctionTok{library}\NormalTok{(car)}
+\FunctionTok{qqPlot}\NormalTok{(}\FunctionTok{residuals}\NormalTok{(resіduals\_g), }\AttributeTok{id =}\NormalTok{ T, }\AttributeTok{main=}\StringTok{"б"}\NormalTok{, }
+       \AttributeTok{xlab =} \StringTok{"Теоретичний нормальний розподіл"}\NormalTok{, }
+       \AttributeTok{ylab=}\StringTok{"Стандартизовані залишки G"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+
+{\centering \includegraphics{instructions_files/figure-latex/normality-1} 
+
+}
+
+\caption{Гістограма (а) розподілу залишків G і квантильний розподіл залишків G на Q-Q графіку (б) з синіми довірчими інтервалами.}\label{fig:normality}
+\end{figure}
+
+\begin{verbatim}
+## [1] 107  98
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{shapiro.test}\NormalTok{(}\FunctionTok{residuals}\NormalTok{(resіduals\_g))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  Shapiro-Wilk normality test
+## 
+## data:  residuals(resіduals_g)
+## W = 0.98499, p-value = 0.2052
+\end{verbatim}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Сферичність} означає, що дисперсії різниць G між усіма
+  можливими парами інвентаризаційних періодів є рівними. Переформатуємо
+  дані з довгого в широкий формат, де G буде не в одному, а в трьох
+  стовпчиках для трьох періодів за допомогою
+  \texttt{pivot\_wider(names\_from\ =\ version,\ values\_from\ =\ G\_m2\_ha)}
+  з пакету tidyr (Wickham et al. 2025). Знайдемо дисперсії різниці для
+  кожної пари періодів (ifn3 - ifn2, ifn4 - ifn3, ifn4 - ifn2). Якщо
+  дисперсії різняться на порядок, тестуємо сферичність за допомогою
+  тесту Мочлі (Mauchly 1940). В тесті H\textsubscript{0}: дисперсії
+  різниць рівні, тобто спостерігається сферичність. Якщо значення тесту
+  Мочлі W наближається до 1, тоді дисперсія сферична. Для малих вибірок
+  одразу рекомендують застосовувати консервативну поправку
+  Грінхауса-Гейссера (Greenhouse, S. W., Geisser 1959) або ж
+  Гюйна-Фельдта (Huynh, H., Feldt 1970). Якщо поправка наближається до
+  1, тоді дисперсія сферична.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(tidyr)}
+
+\NormalTok{pivot\_wide }\OtherTok{=}\NormalTok{ ba }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{pivot\_wider}\NormalTok{(}\AttributeTok{names\_from =}\NormalTok{ version, }\AttributeTok{values\_from =}\NormalTok{ G\_m2\_ha)}
+\FunctionTok{c}\NormalTok{(}\StringTok{"ifn3 {-} ifn2"} \OtherTok{=} \FunctionTok{var}\NormalTok{(pivot\_wide}\SpecialCharTok{$}\NormalTok{ifn3 }\SpecialCharTok{{-}}\NormalTok{ pivot\_wide}\SpecialCharTok{$}\NormalTok{ifn2, }\AttributeTok{na.rm=}\NormalTok{T),}
+  \StringTok{"ifn4 {-} ifn3"} \OtherTok{=} \FunctionTok{var}\NormalTok{(pivot\_wide}\SpecialCharTok{$}\NormalTok{ifn4}\SpecialCharTok{{-}}\NormalTok{ pivot\_wide}\SpecialCharTok{$}\NormalTok{ifn3, }\AttributeTok{na.rm=}\NormalTok{T),}
+  \StringTok{"ifn4 {-} ifn2"} \OtherTok{=} \FunctionTok{var}\NormalTok{(pivot\_wide}\SpecialCharTok{$}\NormalTok{ifn4 }\SpecialCharTok{{-}}\NormalTok{ pivot\_wide}\SpecialCharTok{$}\NormalTok{ifn2, }\AttributeTok{na.rm=}\NormalTok{T))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## ifn3 - ifn2 ifn4 - ifn3 ifn4 - ifn2 
+##    41.34354    26.28775    52.69649
+\end{verbatim}
+
+Функція \texttt{anova\_test} з пакету \texttt{rstatix} (Kassambara 2026)
+тестує сферичність і обчислює одразу дві поправки. Відповідно GGe -
+поправка Грінхауса-Гейссера, а HFe - Гюйна-Фельдта. В
+\texttt{anova\_test} \texttt{dv} - залежна змінна, \texttt{wid} -
+об''єкт дослідження, \texttt{within} - фактор.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(rstatix)}
+
+\FunctionTok{anova\_test}\NormalTok{(}\AttributeTok{data =}\NormalTok{ ba, }\AttributeTok{dv =}\NormalTok{ G\_m2\_ha, }\AttributeTok{wid =}\NormalTok{ plot, }\AttributeTok{within =}\NormalTok{ version)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## ANOVA Table (type III tests)
+## 
+## $ANOVA
+##    Effect DFn DFd     F     p p<.05   ges
+## 1 version   2  78 1.557 0.217       0.007
+## 
+## $`Mauchly's Test for Sphericity`
+##    Effect     W    p p<.05
+## 1 version 0.855 0.05      
+## 
+## $`Sphericity Corrections`
+##    Effect   GGe     DF[GG] p[GG] p[GG]<.05   HFe      DF[HF] p[HF] p[HF]<.05
+## 1 version 0.873 1.75, 68.1  0.22           0.911 1.82, 71.02 0.219
+\end{verbatim}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Значущість G між періодами}: в нашому випадку
+  \texttt{anova\_test} не виявила значущої різниці F(2, 78)=1.557,
+  p-значення = 0.217 (Таблиця 2).
+\end{itemize}
+
+\begin{table}[H]
+
+\begin{center}
+\begin{threeparttable}
+
+\caption{\label{tab:ANOVA}Таблиця 2. Результати однофакторного дисперсійного аналізу з повторними вимірюваннями ANOVA}
+
+\begin{tabular}{lllllll}
+\toprule
+Effect & \multicolumn{1}{c}{$\hat{\eta}^2_G$} & \multicolumn{1}{c}{90\% CI} & \multicolumn{1}{c}{$F$} & \multicolumn{1}{c}{$\mathit{df}$} & \multicolumn{1}{c}{$\mathit{df}_{\mathrm{res}}$} & \multicolumn{1}{c}{$p$}\\
+\midrule
+Version & .007 & {}[.000, .043] & 1.56 & 2 & 78 & .217\\
+\bottomrule
+\end{tabular}
+
+\end{threeparttable}
+\end{center}
+
+\end{table}
+
+\begin{itemize}
+\tightlist
+\item
+  Якщо б ANOVA підтвердила різницю G між періодами, потрібно було б
+  додатково тестувати між якими саме періодами, застосовуючи парний
+  t-test (функція \texttt{pairwise\_t\_test}) і поправку, наприклад,
+  Голма-Бонфероні (Holm 1979). Значущої різниці не виявилося між жодною
+  парою періодів.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{paired\_t\_test}\OtherTok{=}\NormalTok{ba }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{pairwise\_t\_test}\NormalTok{(G\_m2\_ha }\SpecialCharTok{\textasciitilde{}}\NormalTok{ version,}
+    \AttributeTok{paired =} \ConstantTok{TRUE}\NormalTok{,}
+    \AttributeTok{pool.sd =} \ConstantTok{FALSE}\NormalTok{,}
+    \AttributeTok{detailed =} \ConstantTok{TRUE}\NormalTok{,}
+    \AttributeTok{conf.level =} \FloatTok{0.95}\NormalTok{,}
+    \AttributeTok{p.adjust.method =} \StringTok{"holm"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{table}[H]
+
+\caption{\label{tab:print_paired_t_test}Таблиця 3. Результати парного t-критерія Стьюдента}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{
+\begin{tabular}[t]{rllrrrrrrrrlrl}
+\toprule
+estimate & group1 & group2 & n1 & n2 & statistic & p & df & conf.low & conf.high & p.adj & p.adj.signif & effsize & magnitude\\
+\midrule
+0.9451490 & ifn2 & ifn3 & 40 & 40 & 0.9296648 & 0.3582635 & 39 & -1.111231 & 3.0015290 & 0.7165271 & ns & 0.1469929 & negligible\\
+-0.8202814 & ifn2 & ifn4 & 40 & 40 & -0.7146642 & 0.4790728 & 39 & -3.141897 & 1.5013345 & 0.7165271 & ns & -0.1129983 & negligible\\
+-1.7654304 & ifn3 & ifn4 & 40 & 40 & -2.1777292 & 0.0355382 & 39 & -3.405175 & -0.1256856 & 0.1066146 & ns & -0.3443292 & small\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subparagraph{\texorpdfstring{\textbf{2.5 Інтерпретація
+результату}}{2.5 Інтерпретація результату}}\label{ux456ux43dux442ux435ux440ux43fux440ux435ux442ux430ux446ux456ux44f-ux440ux435ux437ux443ux43bux44cux442ux430ux442ux443}
+
+\begin{itemize}
+\item
+  Пробні площі були вибрані випадковим чином, вимірювання дерев на одній
+  пробній площі не впливало на результати вимірювань на іншій площі, а
+  отже спостереження незалежні. Проте в межах однієї і тієї ж пробної
+  площі вимірювання одних й тих самих дерев в декількох періодах створює
+  залежні спостереження. Тому був застосований однофакторний
+  дисперсійний аналіз з повторюваними вимірюваннями ANOVA. Аналіз
+  виконується за умови нормального розподілу залишків і сферичності
+  дисперсії різниць G між всіма парами періодів. Візуальний огляд
+  нормальності залишків G за допомогою гістограми розподілу і Q-Q
+  графіка не виявили відхилень від нормальності (Рис. 6). Формальний
+  тест на нормальність залишків Шапіро-Вілка не виявив відхилень від
+  нормальності \(W = 0.98\), \(p = .205\). Дисперсії різниць не
+  різнилися на порядок і тест Мочлі не виявив відхилення від сферичності
+  W=0.855, p-значення = 0.05. Для малих вибірок (n=40), додатково
+  застосували консервативну поправку Грінхауса-Гейссера, яка підтвердила
+  сферичність дисперсій: GGe = 0.87, p-значення = 0.22.
+\item
+  ANOVA не виявила значущої різниці в G між періодами інвентаризації
+  \(F(2, 78) = 1.56\), \(p = .217\), \(\hat{\eta}^2_G = .007\), 90\% CI
+  \([.000, .043]\). Розмір ефекту, виражений узагальненим ета-квадратом,
+  незначний - 0.007, тобто період інвентаризації не здатен пояснити
+  мінливість G між періодами (Таблиця 2). Щоб виявити між якими
+  періодами могла бути різниця G, якщо б ANOVA виявила значущу різницю,
+  був застосований парний t-критерій Стьюдента. Різниця між середнім G в
+  другому і третьому періоді становила 0.95 м\textsubscript{2}/га, тест
+  не виявив значущої різниці G між другим і третім періодом
+  інвентаризації: t(39) = 0.93, p-значення = 0.717, довірчі інтервали
+  95\% CI {[}-1.111 - 3{]}. Розмір ефекту, виражений \emph{d} Коена
+  (Cohen 1988) виявився незначним, тобто різниця G між цими двома
+  періодами не має практичного значення. G також не відрізнялося між
+  другим і четвертим та третім і четвертим періодами (Таблиця 3).
+\end{itemize}
+
+\begin{yellowbox}
+Для інтерпретації результату ЗАВЖДИ використовуйте стандарти
+статистичної звітності з \enquote{Посібника з публікацій Американської
+психологічної асоціації} (APA). В пакеті
+\texttt{papaja\ {[}@papaja2026{]}} за допомогою функцій
+\texttt{apa\_print()\ /apa\_table()} можна дізнатися, що саме треба
+включати. Отримані результати скопіюйте в текст або створіть таблиці
+(Таблиці 2, 3).
+
+\end{yellowbox}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(papaja)}
+
+\NormalTok{shapiro}\OtherTok{=}\FunctionTok{apa\_print}\NormalTok{(}\FunctionTok{shapiro.test}\NormalTok{(}\FunctionTok{residuals}\NormalTok{(resіduals\_g)))}
+\NormalTok{repeated\_anova}\OtherTok{=}\FunctionTok{apa\_print}\NormalTok{(}\FunctionTok{aov}\NormalTok{(G\_m2\_plot}\SpecialCharTok{\textasciitilde{}}\NormalTok{ version}\SpecialCharTok{+}\FunctionTok{Error}\NormalTok{(plot}\SpecialCharTok{/}\NormalTok{version), }\AttributeTok{data=}\NormalTok{ba))}
+
+\FunctionTok{apa\_table}\NormalTok{(repeated\_anova}\SpecialCharTok{$}\NormalTok{table,}
+  \AttributeTok{caption =} \StringTok{"Результати однофакторного дисперсійного аналізу з повторними вимірюваннями ANOVA"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\newpage
+
+\subparagraph{3. ПОБУДОВА АЛОМЕТРИЧНОГО
+РІВНЯННЯ}\label{ux43fux43eux431ux443ux434ux43eux432ux430-ux430ux43bux43eux43cux435ux442ux440ux438ux447ux43dux43eux433ux43e-ux440ux456ux432ux43dux44fux43dux43dux44f}
+
+\subparagraph{3.1 Регіональні алометричні
+рівняння}\label{ux440ux435ux433ux456ux43eux43dux430ux43bux44cux43dux456-ux430ux43bux43eux43cux435ux442ux440ux438ux447ux43dux456-ux440ux456ux432ux43dux44fux43dux43dux44f}
+
+\begin{itemize}
+\tightlist
+\item
+  Для побудови регіональниз алометричних рівнянь запасу, фітомаси чи
+  щільності вуглецю використовують відкриті дані з тих же регіонів і
+  побудовані на їх основі регіональні алометричні рівняння. Опубліковані
+  регіональні рівняння для багатьох регіонів в Європі і світі можна
+  знайти на сайті GlobAllomeTree (FAO, 2013)
+  \url{http://www.globallometree.org/}. Крім того, більше 900 рівнянь
+  фітомаси для більшості європейських видів дерев запропоновані
+  Forrester et al. (2017). За наявності локальних даних запасу чи
+  фітомаси, перевага надається локальним алометричним рівнянням над
+  регіональними, оскільки вони точніше відображають ріст місцевого
+  деревостану.
+\end{itemize}
+
+\begin{figure}
+
+{\centering \includegraphics{instructions_files/figure-latex/allotree_plot-1} 
+
+}
+
+\caption{Географія походження алометричних регіональних рівнянь для видів Fagus sylvatica, Quercus robur, Abies alba, Picea abies і Pinus sylvestris}\label{fig:allotree_plot}
+\end{figure}
+
+\subparagraph{3.2 Побудова алометричних
+рівнянь}\label{ux43fux43eux431ux443ux434ux43eux432ux430-ux430ux43bux43eux43cux435ux442ux440ux438ux447ux43dux438ux445-ux440ux456ux432ux43dux44fux43dux44c}
+
+\begin{itemize}
+\tightlist
+\item
+  Діаметри дерев на висоті 1.3 м, висоту дерев і наземну фітомасу
+  (стовбур, гілки і листя) зрубаних дерев \emph{Quercus robur} в регіоні
+  Галіція, Іспанія Balboa-murias et al. (2006) використаємо для побудови
+  регіонального алометричного рівняння фітомаси. А також застосуємо його
+  для передбачення наземної фітомаси \emph{Quercus robur} в сусідньому
+  регіоні Кантабрія на основі 4-го періоду національної інвентаризації
+  Іспанії.
+\end{itemize}
+
+\begin{verbatim}
+## 'data.frame':    66 obs. of  7 variables:
+##  $ latitude : num  42.7 42.7 42.7 42.7 42.7 42.7 42.7 42.7 42.7 42.7 ...
+##  $ longitude: num  -7.95 -7.95 -7.95 -7.95 -7.95 -7.95 -7.95 -7.95 -7.95 -7.95 ...
+##  $ dbh_cm   : num  5.9 7.8 9.8 11.7 13.6 15.5 17.5 19.4 21.3 23.2 ...
+##  $ height_m : num  5.21 6.78 8.22 9.56 10.8 ...
+##  $ n_tree_ha: num  864 864 864 864 864 864 864 864 864 864 ...
+##  $ ba_m2_ha : num  31.9 31.9 31.9 31.9 31.9 ...
+##  $ mass_kg  : num  5.23 15.05 25.12 34.58 50.82 ...
+\end{verbatim}
+
+\begin{itemize}
+\tightlist
+\item
+  Як правило, розподіл фітомаси дерев відхиляється від нормального і
+  потребує логарифмічної трансформації (Рисунок 7). Щоб уникнути прямого
+  логарифмування залежної змінної і статистичного зміщення під час
+  зворотньої трансформації, рекомендується використовувати узагальнені
+  лінійні моделі (GLM) з вбудованою логарифмічною функцією зв''язку
+  (детальніше розділ 3.7).
+\end{itemize}
+
+\begin{yellowbox}
+В \textbf{\texttt{R}} натуральний логарифм \textbf{ln} обчислюється
+функцією \textbf{\texttt{log()}}.
+
+\end{yellowbox}
+
+\begin{itemize}
+\tightlist
+\item
+  Можливі лінійні чи нелінійні залежності між змінними, розподіл даних,
+  а також кореляцію можна підтвердити за домомогою зведеної діаграми
+  (рисунок 8) з пакету GGally (Schloerke et al. 2025). Значущість
+  кореляції підтверджується кількістю зірочок. ln-трансформовані
+  діаметри дерев і фітомаса лінійно залежні один від одного, а без
+  трансформації ця залежність нелінійна.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(GGally)}
+
+\FunctionTok{ggpairs}\NormalTok{(mass\_log[, }\FunctionTok{c}\NormalTok{(}\DecValTok{5}\SpecialCharTok{:}\DecValTok{9}\NormalTok{, }\DecValTok{12}\SpecialCharTok{:}\DecValTok{13}\NormalTok{)], }
+    \AttributeTok{diag =} \FunctionTok{list}\NormalTok{(}\AttributeTok{continuous =} \FunctionTok{wrap}\NormalTok{(}\StringTok{"barDiag"}\NormalTok{, }
+    \AttributeTok{color =} \StringTok{"transparent"}\NormalTok{, }\AttributeTok{fill =} \StringTok{"cadetblue"}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.7}\NormalTok{)),}
+    \AttributeTok{lower =} \FunctionTok{list}\NormalTok{(}\AttributeTok{continuous =} \FunctionTok{wrap}\NormalTok{(}\StringTok{"points"}\NormalTok{, }\AttributeTok{color =} \StringTok{"goldenrod3"}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.8}\NormalTok{)))}\SpecialCharTok{+}
+   \FunctionTok{theme\_classic}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+
+{\centering \includegraphics{instructions_files/figure-latex/ggpairs-1} 
+
+}
+
+\caption{Зведена діаграма нетрансформованих змінних}\label{fig:ggpairs}
+\end{figure}
+
+\begin{itemize}
+\tightlist
+\item
+  Перед побудовою алометричного рівняння, перевіримо мультиколінеарність
+  незалежних змінних за допомогою пакету \texttt{usdm} (Naimi 2023) і
+  функції \texttt{vif()} - коефіцієнта інфляції дисперсії. Як правило,
+  якщо коефіцієнт \textgreater5, то незалежні змінні мають високу
+  мультиколінеарність, тобто несуть дублюючу інформацію. Якщо прибрати
+  висоту дерев і заново оцінити коефіцієнт інфляції дисперсії, то
+  значення будуть \textless{} 5. Про рекомендації стосовно порогових
+  значень коефіцієнта інфляції дисперсії читайте
+  \href{https://ru.statisticseasily.com/\%D0\%B3\%D0\%BB\%D0\%BE\%D1\%81\%D1\%81\%D0\%B0\%D1\%80\%D0\%B8\%D0\%B9/\%D1\%87\%D1\%82\%D0\%BE-\%D1\%82\%D0\%B0\%D0\%BA\%D0\%BE\%D0\%B5-\%D0\%BA\%D0\%BE\%D1\%8D\%D1\%84\%D1\%84\%D0\%B8\%D1\%86\%D0\%B8\%D0\%B5\%D0\%BD\%D1\%82-\%D0\%B8\%D0\%BD\%D1\%84\%D0\%BB\%D1\%8F\%D1\%86\%D0\%B8\%D0\%B8-\%D0\%B4\%D0\%B8\%D1\%81\%D0\%BF\%D0\%B5\%D1\%80\%D1\%81\%D0\%B8\%D0\%B8-vif/}{тут}
+  (\href{https://ru.statisticseasily.com/\%D0\%B3\%D0\%BB\%D0\%BE\%D1\%81\%D1\%81\%D0\%B0\%D1\%80\%D0\%B8\%D0\%B9/\%D1\%87\%D1\%82\%D0\%BE-\%D1\%82\%D0\%B0\%D0\%BA\%D0\%BE\%D0\%B5-\%D0\%BA\%D0\%BE\%D1\%8D\%D1\%84\%D1\%84\%D0\%B8\%D1\%86\%D0\%B8\%D0\%B5\%D0\%BD\%D1\%82-\%D0\%B8\%D0\%BD\%D1\%84\%D0\%BB\%D1\%8F\%D1\%86\%D0\%B8\%D0\%B8-\%D0\%B4\%D0\%B8\%D1\%81\%D0\%BF\%D0\%B5\%D1\%80\%D1\%81\%D0\%B8\%D0\%B8-vif/}{https://ru.statisticseasily.com/}).
+  Коефіцієнти для координат, суми площ поперечних перерізів, густоти
+  дерев невизначені, тому що значення цих змінних однакові в кожному
+  рядку.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(usdm)}
+\NormalTok{usdm}\SpecialCharTok{::}\FunctionTok{vif}\NormalTok{(mass[, }\DecValTok{3}\SpecialCharTok{:}\DecValTok{9}\NormalTok{])}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   Variables       VIF
+## 1  latitude       Inf
+## 2 longitude       Inf
+## 3    dbh_cm 57.992308
+## 4  height_m 36.354083
+## 5 n_tree_ha       Inf
+## 6  ba_m2_ha       Inf
+## 7   mass_kg  6.952593
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{usdm}\SpecialCharTok{::}\FunctionTok{vif}\NormalTok{(mass[, }\FunctionTok{c}\NormalTok{(}\DecValTok{3}\SpecialCharTok{:}\DecValTok{5}\NormalTok{,}\DecValTok{7}\SpecialCharTok{:}\DecValTok{9}\NormalTok{)])}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   Variables      VIF
+## 1  latitude      Inf
+## 2 longitude      Inf
+## 3    dbh_cm 3.903200
+## 4 n_tree_ha      Inf
+## 5  ba_m2_ha      Inf
+## 6   mass_kg 3.901104
+\end{verbatim}
+
+\begin{itemize}
+\tightlist
+\item
+  ln-трансформуємо незалежну зміну діаметр дерева та застосуємо функцію
+  \texttt{glm} для побудови декількох алометричних рівнянь фітомаси.
+  Фітомаса, як залежна змінна, ln-трансформується автоматично завдяки
+  вбудованій функції логарифмічного зв''язку для нормального розподілу:
+  \texttt{family=gaussian(link=\textquotesingle{}log\textquotesingle{})}.
+  Спочатку будуємо найпростіше рівняння з однією незалежною змінною або
+  без (\texttt{glm(mass\_kg\ \textasciitilde{}1))}. Дальше будуємо
+  найпрактичніше на нашу думку рівняння \texttt{fit2} з мінімальною
+  кількістю легких у вимірюванні або доступних змінних, а потім будуємо
+  повну модель \texttt{fit3}, додаючи решту незалежних змінних:
+  кількість дерев на гектар, суму площ поперечних перерізів і
+  географічні координати.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fit1}\OtherTok{=}\FunctionTok{glm}\NormalTok{(mass\_kg }\SpecialCharTok{\textasciitilde{}} \FunctionTok{log}\NormalTok{(dbh\_cm), }\AttributeTok{family=}\FunctionTok{gaussian}\NormalTok{(}\AttributeTok{link=}\StringTok{\textquotesingle{}log\textquotesingle{}}\NormalTok{), }\AttributeTok{data=}\NormalTok{mass)}
+\NormalTok{fit2}\OtherTok{=}\FunctionTok{glm}\NormalTok{(mass\_kg }\SpecialCharTok{\textasciitilde{}} \FunctionTok{log}\NormalTok{(dbh\_cm) }\SpecialCharTok{+}\NormalTok{ n\_tree\_ha, }
+          \AttributeTok{family=}\FunctionTok{gaussian}\NormalTok{(}\AttributeTok{link=}\StringTok{\textquotesingle{}log\textquotesingle{}}\NormalTok{), }\AttributeTok{data=}\NormalTok{mass)}
+\NormalTok{fit3}\OtherTok{=}\FunctionTok{glm}\NormalTok{(mass\_kg }\SpecialCharTok{\textasciitilde{}} \FunctionTok{log}\NormalTok{(dbh\_cm) }\SpecialCharTok{+}\NormalTok{ n\_tree\_ha }\SpecialCharTok{+}\NormalTok{ ba\_m2\_ha }\SpecialCharTok{+}\NormalTok{latitude }\SpecialCharTok{+}\NormalTok{ longitude,}
+          \AttributeTok{family=}\FunctionTok{gaussian}\NormalTok{(}\AttributeTok{link=}\StringTok{\textquotesingle{}log\textquotesingle{}}\NormalTok{), }\AttributeTok{data=}\NormalTok{mass) }
+\FunctionTok{summary}\NormalTok{(fit2);}\FunctionTok{summary}\NormalTok{(fit3);}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## glm(formula = mass_kg ~ log(dbh_cm) + n_tree_ha, family = gaussian(link = "log"), 
+##     data = mass)
+## 
+## Coefficients:
+##               Estimate Std. Error t value Pr(>|t|)    
+## (Intercept) -5.7621299  0.9524765  -6.050 8.74e-08 ***
+## log(dbh_cm)  3.5434974  0.2298576  15.416  < 2e-16 ***
+## n_tree_ha   -0.0007963  0.0002087  -3.815 0.000312 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## (Dispersion parameter for gaussian family taken to be 251372)
+## 
+##     Null deviance: 175948870  on 65  degrees of freedom
+## Residual deviance:  15836420  on 63  degrees of freedom
+## AIC: 1012.9
+## 
+## Number of Fisher Scoring iterations: 6
+\end{verbatim}
+
+\begin{verbatim}
+## 
+## Call:
+## glm(formula = mass_kg ~ log(dbh_cm) + n_tree_ha + ba_m2_ha + 
+##     latitude + longitude, family = gaussian(link = "log"), data = mass)
+## 
+## Coefficients: (3 not defined because of singularities)
+##               Estimate Std. Error t value Pr(>|t|)    
+## (Intercept) -5.7621299  0.9524765  -6.050 8.74e-08 ***
+## log(dbh_cm)  3.5434974  0.2298576  15.416  < 2e-16 ***
+## n_tree_ha   -0.0007963  0.0002087  -3.815 0.000312 ***
+## ba_m2_ha            NA         NA      NA       NA    
+## latitude            NA         NA      NA       NA    
+## longitude           NA         NA      NA       NA    
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## (Dispersion parameter for gaussian family taken to be 251372)
+## 
+##     Null deviance: 175948870  on 65  degrees of freedom
+## Residual deviance:  15836420  on 63  degrees of freedom
+## AIC: 1012.9
+## 
+## Number of Fisher Scoring iterations: 6
+\end{verbatim}
+
+\begin{itemize}
+\tightlist
+\item
+  Функція summary() виводить результати узагальненої лінійної моделі
+  \textbf{в логарифмічній шкалі}. В стовпчику Estimate подаються
+  константа регресії (Intercept), її коефіцієнти
+  (\texttt{log(dbh\_cm),\ n\_tree\_ha}, тощо). В стовпчику Std. Error
+  зазначені стандартні похибки константи і коефіцієнтів, t value вимірює
+  як далеко (в стандартних похибках) коефіцієнт знаходиться від нуля.
+  Стовпчик Pr(\textgreater\textbar t\textbar) вказує p-значення.
+  Deviance, або міра відхилення від ідеальної моделі (узагальнений
+  аналог суми квадратів залишків адаптований для різних типів
+  ненормальних розподілів - біноміального, Пуассона тощо). Null deviance
+  - вимірює всю мінливість даних, residual deviance - мінливість, яка
+  залишилася після додавання незалежних змінних у модель. Чим менша
+  залишкова мінливість і, відповідно, чим більша різниця між двома
+  параметрами тим більше мінливості пояснює запропонована модель. AIC /
+  BIC критерії (Akaike Information Criterion / Bayesian Information
+  Criterion) беруть до уваги міру відхилення (deviance) та кількість
+  параметрів, за яким відбувається вибір моделі (точніша vs.~складніша).
+  Чим менший AIC / BIC, тим в цілому краща модель. BIC строгіший
+  критерій, тому частіше використовується в малих вибірках, а також
+  постійний критерій на великих вибірках і надмірно не припасовує
+  результати моделі як AIC.
+\end{itemize}
+
+\subparagraph{3.3 Відбір найкращої
+моделі}\label{ux432ux456ux434ux431ux456ux440-ux43dux430ux439ux43aux440ux430ux449ux43eux457-ux43cux43eux434ux435ux43bux456}
+
+\begin{itemize}
+\tightlist
+\item
+  Діаметр і густота дерев є статистично значущими змінними, а додавання
+  суми площ поперечних перерізів і координат не покращують модель, а
+  роблять її сингулярною (нульова дисперсія цих змінних через однакові
+  значення суми площ поперечних перерізів і координат в кожному рядку).
+  Отже потрібно вирішити, які з чотирьох змінних з однаковими значеннями
+  потрібно залишити в моделі. Цю задачу полегшить функція
+  \texttt{step()}, що відбере змінні в зворотньому порядку, починаючи
+  від повної моделі, на основі BIC критерію. По замовчуванню вибір
+  моделі відбувається на основі AIC, а для BIC зазначаємо
+  \texttt{k\ =\ log(nrow(mass))}. Якщо параметр \texttt{trace=0,}
+  змінити на \texttt{trace=1}, то з''являться результати відбору кожної
+  незалежної змінної. За результатами відбору змінні діаметр і густота
+  дерев найкраще пояснюють фітомасу дерев (BIC = 1019.49), а отже модель
+  fit2 найкраща кандидатка.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{backward\_selection\_bic }\OtherTok{=} \FunctionTok{step}\NormalTok{(fit3, }\AttributeTok{direction =} \StringTok{"backward"}\NormalTok{, }\AttributeTok{trace =} \DecValTok{0}\NormalTok{,  }\AttributeTok{k =} \FunctionTok{log}\NormalTok{(}\FunctionTok{nrow}\NormalTok{(mass)))}
+\FunctionTok{summary}\NormalTok{(backward\_selection\_bic )}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## glm(formula = mass_kg ~ log(dbh_cm) + n_tree_ha, family = gaussian(link = "log"), 
+##     data = mass)
+## 
+## Coefficients:
+##               Estimate Std. Error t value Pr(>|t|)    
+## (Intercept) -5.7621299  0.9524765  -6.050 8.74e-08 ***
+## log(dbh_cm)  3.5434974  0.2298576  15.416  < 2e-16 ***
+## n_tree_ha   -0.0007963  0.0002087  -3.815 0.000312 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## (Dispersion parameter for gaussian family taken to be 251372)
+## 
+##     Null deviance: 175948870  on 65  degrees of freedom
+## Residual deviance:  15836420  on 63  degrees of freedom
+## AIC: 1012.9
+## 
+## Number of Fisher Scoring iterations: 6
+\end{verbatim}
+
+\begin{itemize}
+\tightlist
+\item
+  Щоб визначити значущість міри відхилення (deviance), протестуємо
+  побудоване рівняння за допомогою функції anova(). Відхилення нульової
+  моделі (без незалежних змінних, тільки з константою) дорівнює
+  175948870 з них 156324027 пояснює \texttt{log(dbh\_cm)} і 3788423
+  пояснює \texttt{n\_tree\_ha}. Тобто дві змінні пояснюють майже всю
+  мінливість моделі \texttt{fit2} (p-значення \textless0.05). В
+  узагальнених лінійних моделях p-значення грунтуються на χ2-розподілі
+  для біноміального і пуассонівського сімейств і на F-розподілі для
+  гаусівського і гамма сімейств.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{anova}\NormalTok{(fit2, }\AttributeTok{test=}\StringTok{\textquotesingle{}F\textquotesingle{}}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Analysis of Deviance Table
+## 
+## Model: gaussian, link: log
+## 
+## Response: mass_kg
+## 
+## Terms added sequentially (first to last)
+## 
+## 
+##             Df  Deviance Resid. Df Resid. Dev       F    Pr(>F)    
+## NULL                            65  175948870                      
+## log(dbh_cm)  1 156324027        64   19624843 621.883 < 2.2e-16 ***
+## n_tree_ha    1   3788423        63   15836420  15.071 0.0002506 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+\end{verbatim}
+
+\begin{itemize}
+\item
+  Узагальнені лінійні моделі не використовують коефіцієнт детермінації
+  R\textsuperscript{\textsubscript{2}} для оцінки якості припасовування
+  моделі. В більшості випадків цей показник - міра відхилення
+  (deviance), AIC/BIC. Інші коефіцієнти, такі як
+  псевдо-R\textsuperscript{2}, \textbf{не рекомендують} включати в
+  звітність, оскільки їх важко порівнювати для двох моделей і,
+  відповідно, тлумачити. Більше про випадки використання
+  псевдо-R\textsuperscript{2} читайте тут -
+  \url{http://www.ats.ucla.edu/stat/mult_pkg/faq/general/Psuedo_RSquareds.htm}
+\item
+  Скористаємося АPA стилем, щоб відзвітувати про результати моделі
+  \texttt{fit2} (Таблиця 4 ) і застосуємо функцією \texttt{tidy()}.
+  Коефіцієнти можна отримати та експонувати напряму за допомогою
+  \texttt{exp(coef())}, а також довірчі інтервали -
+  \texttt{exp(confint())}. Стандартну похибку, результати статистики і
+  p-значення не експонентують.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{exp\_result}\OtherTok{=}\FunctionTok{tidy}\NormalTok{(fit2, }\AttributeTok{conf.int =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{exponentiate =} \ConstantTok{FALSE}\NormalTok{)}\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{conf.low=}\FunctionTok{round}\NormalTok{(conf.low, }\DecValTok{4}\NormalTok{), }\AttributeTok{conf.high=}\FunctionTok{round}\NormalTok{(conf.high, }\DecValTok{4}\NormalTok{))}\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{unite}\NormalTok{(ci, conf.low, conf.high, }\AttributeTok{sep=}\StringTok{\textquotesingle{}{-}\textquotesingle{}}\NormalTok{)}
+
+\NormalTok{papaja}\SpecialCharTok{::}\FunctionTok{apa\_table}\NormalTok{(exp\_result, }\AttributeTok{placement=}\StringTok{\textquotesingle{}H\textquotesingle{}}\NormalTok{, }\AttributeTok{digits =} \DecValTok{2}\NormalTok{,}
+          \AttributeTok{col.names =} \FunctionTok{c}\NormalTok{(}\StringTok{"Змінні"}\NormalTok{, }\StringTok{"b"}\NormalTok{, }\StringTok{"Станд. похибка"}\NormalTok{, }\StringTok{"t{-}cтатистика"}\NormalTok{, }
+                        \StringTok{"p{-}значення"}\NormalTok{, }\StringTok{"95}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{\% ДІ"}\NormalTok{),}
+          \AttributeTok{caption =} \StringTok{"Таблиця 4. Трансформовані коефіцієнти і довірчі інтервали алометричного рівняння фітомаси"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{table}[H]
+
+\begin{center}
+\begin{threeparttable}
+
+\caption{\label{tab:glm-table}Таблиця 4. Трансформовані коефіцієнти і довірчі інтервали алометричного рівняння фітомаси}
+
+\begin{tabular}{llllll}
+\toprule
+Змінні & b & Станд. похибка & t-cтатистика & p-значення & 95\% ДІ\\
+\midrule
+(Intercept) & -5.76 & 0.95 & -6.05 & 0.00 & -7.9185--3.8705\\
+log(dbh\_cm) & 3.54 & 0.23 & 15.42 & 0.00 & 3.0801-4.0706\\
+n\_tree\_ha & 0.00 & 0.00 & -3.82 & 0.00 & -0.0012--4e-04\\
+\bottomrule
+\end{tabular}
+
+\end{threeparttable}
+\end{center}
+
+\end{table}
+
+\subparagraph{3.4 Перевірка
+припущень}\label{ux43fux435ux440ux435ux432ux456ux440ux43aux430-ux43fux440ux438ux43fux443ux449ux435ux43dux44c}
+
+\begin{itemize}
+\tightlist
+\item
+  Наступний ряд припущень має виконуватися для валідності результатів
+  узагальненої лінійної моделі: i) незалежність спостережень; ii)
+  нормальний розподіл залишків; iii) однорідність дисперсії. Оскільки
+  дані походять з двох різних досліджень, в різний час і на різних
+  локаціях, то спостереження незалежні. Нормальний розподіл залишків та
+  однорідність дисперсії можна діагностувати візуально за допомогою
+  функції autoplot() в пакеті ggfortify (Horikoshi і Tang 2025). А також
+  провести формальний тест Бройша-Пагана
+  (\textbf{BreuschT.S?},Pagan1979) на однорідність дисперсії. В ньому
+  гіпотеза H\textsubscript{0} тестує однорідність, а H\textsubscript{1}
+  відповідно неоднорідність дисперсії.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(ggfortify)}
+\NormalTok{pl}\OtherTok{=}\FunctionTok{autoplot}\NormalTok{(fit2, }\AttributeTok{smooth.colour =} \ConstantTok{NA}\NormalTok{, }\AttributeTok{label.size =}\DecValTok{3}\NormalTok{, }\AttributeTok{alpha=}\FloatTok{0.5}\NormalTok{,}
+            \AttributeTok{label.hjust =} \FloatTok{1.5}\NormalTok{, }\AttributeTok{label.vjust =} \FloatTok{1.5}\NormalTok{, }\AttributeTok{label.repel =} \ConstantTok{TRUE}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+
+\NormalTok{pl[[}\DecValTok{1}\NormalTok{]]}\OtherTok{=}\NormalTok{pl[[}\DecValTok{1}\NormalTok{]]}\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Залишки vs модельні значення"}\NormalTok{, }\AttributeTok{x=}\StringTok{"Модельні значення"}\NormalTok{, }\AttributeTok{y=}\StringTok{"Залишки"}\NormalTok{)}
+\NormalTok{pl[[}\DecValTok{2}\NormalTok{]]}\OtherTok{=}\NormalTok{pl[[}\DecValTok{2}\NormalTok{]]}\SpecialCharTok{+}\FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Q{-}Q графік"}\NormalTok{, }\AttributeTok{x=}\StringTok{"Теоретичні квантилі"}\NormalTok{,}
+             \AttributeTok{y=}\StringTok{"Станд. залишки відхил."}\NormalTok{)}
+\NormalTok{pl[[}\DecValTok{3}\NormalTok{]]}\OtherTok{=}\NormalTok{pl[[}\DecValTok{3}\NormalTok{]]}\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Однорідність дисперсії"}\NormalTok{, }\AttributeTok{x=}\StringTok{"Теоретичні квантилі"}\NormalTok{,}
+             \AttributeTok{y=}\StringTok{"\textbackslash{}u221a(станд.залишки відхил.)"}\NormalTok{)}
+\NormalTok{pl[[}\DecValTok{4}\NormalTok{]]}\OtherTok{=}\NormalTok{pl[[}\DecValTok{4}\NormalTok{]]}\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Впливовість спостережень"}\NormalTok{, }\AttributeTok{x=}\StringTok{"Вплив"}\NormalTok{,}
+             \AttributeTok{y=}\StringTok{"Станд. залишки Пірсона"}\NormalTok{)}
+
+\FunctionTok{ggarrange}\NormalTok{(pl[[}\DecValTok{1}\NormalTok{]],pl[[}\DecValTok{2}\NormalTok{]],pl[[}\DecValTok{3}\NormalTok{]],pl[[}\DecValTok{4}\NormalTok{]], }\AttributeTok{ncol=}\DecValTok{2}\NormalTok{, }\AttributeTok{nrow=}\DecValTok{2}\NormalTok{, }
+          \AttributeTok{labels=}\FunctionTok{c}\NormalTok{(}\StringTok{"a"}\NormalTok{, }\StringTok{"б"}\NormalTok{, }\StringTok{"в"}\NormalTok{, }\StringTok{"г"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+
+{\centering \includegraphics{instructions_files/figure-latex/diagnostics-1} 
+
+}
+
+\caption{Діагностичні графіки припасованої моделі фітомаси нормального розподілу, дисперсії і впливових спостережень}\label{fig:diagnostics}
+\end{figure}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(lmtest)}
+\FunctionTok{bptest}\NormalTok{(fit2)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+##  studentized Breusch-Pagan test
+## 
+## data:  fit2
+## BP = 2.1193, df = 2, p-value = 0.3466
+\end{verbatim}
+
+\begin{itemize}
+\item
+  Діагностичні графіки (рисунок 9 а-г) демонструють залишки і дисперсію
+  моделі на логарифмічній шкалі. На рисунку (9 а) залишки розподілені
+  рівномірно навколо нуля, проте для великих значень фітомаси вони
+  збільшуються і утворюють лійку, тобто модель погано припасовує високі
+  значення фітомаси. На рисунку (9 б) розподіл стандартизованих залишків
+  проходить вздовж діаогналі як при нормальному розподілі за винятком
+  викидів (спостереження 59, 63, 66). Дисперсія однорідна, без скупчень
+  на рисунку (9 в), проте вона наростає для високих величин фітомаси.
+  Тест Бройша-Пагана підтвердив однорідність дисперсії залишків
+  (p-значення \textgreater{} 0.05).
+\item
+  На рисунку (9 г) спостерігаються три впливових спостереженнь (33, 63,
+  66). Не плутати впливове спостереження з викидом. Викид, не зважаючи
+  на величину, може лежати на осі QQ графіка та ідеально вписуватися в
+  регресію, а отже не змінювати значення константи, коефіцієнтів і
+  стандартних похибок регресії. Впливове спостереження змінює параметри
+  регресії, бо є не тільки набагато меншим/більшим середніх значень
+  фітомаси, але й лежить набагато нижче/вище на осі У стандартизованих
+  залишків (рисунок 9 б) чи на осі У стандартизованих залишків Пірсона
+  (рисунок 9 г). Крім того, впливове спостереження не означає помилку чи
+  неякісні дані. У нашому випадку вибірка дерев з великими діаметрами і
+  фітомасою замала для припасовування регресії. Функція autoplot()
+  демонструє на графіках тільки перші три найвпливовіші спостереження.
+  Повний перелік впливових спостережень в три рази більших за середнє
+  значення Кука можна отримати за допомогою функції cooks.distance() та
+  which(cd \textgreater{} 3 * mean(cd)). В статистиці немає фіксованих
+  порогових значень Кука і є декілька методів визначення впливових
+  значень (детальніше -
+  \url{https://casrai.org/guides/cooks-distance-and-influential-observations})
+\end{itemize}
+
+\begin{verbatim}
+## [1] 33 63 64 65 66
+\end{verbatim}
+
+\begin{itemize}
+\tightlist
+\item
+  Алометричне рівняння фітомаси потрібно припасувати ще раз без
+  впливових спостережень (33, 63, 64, 65, 66) і відзвітувати, як
+  змінюються параметри регресії з ними і без них (Таблиця 5). Це варто
+  робити, тому що практикуючим лісівникам і дослідникам часто потрібні
+  вужчі довірчі інтервали і точніша модель.
+\end{itemize}
+
+\begin{table}[H]
+
+\begin{center}
+\begin{threeparttable}
+
+\caption{\label{tab:leverage}Таблиця 5. Коефіцієнти і довірчі інтервали моделі без впливових спостережень.}
+
+\begin{tabular}{llllll}
+\toprule
+Змінні & b & Станд. похибка & t-cтатистика & p-значення & 95\% ДІ\\
+\midrule
+(Intercept) & -4.330 & 0.538 & -8.048 & 0.000 & -5.497--3.259\\
+log(dbh\_cm) & 3.096 & 0.138 & 22.437 & 0.000 & 2.819-3.397\\
+n\_tree\_ha & 0.000 & 0.000 & -2.065 & 0.043 & -0.001-0\\
+\bottomrule
+\end{tabular}
+
+\end{threeparttable}
+\end{center}
+
+\end{table}
+
+\begin{itemize}
+\tightlist
+\item
+  Отримаємо результати припасованої моделі за допомогою функції
+  predict(). Середні значення моделі і стандартні похибки потрібно
+  експонентувати, тому для обчислення довірчих інтервалів застосуємо
+  формулу: exp(fit ± 1.96 * se.fit). Крім того, результати predict()
+  потрібно перетворити в табличні дані за допомогою data.frame().
+  Отриману таблицю модельних результатів об''єднаємо з вхідними даними
+  фітомаси за допомогою функції сbind(), що означає об''єднання по
+  колонках.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fit2\_result}\OtherTok{=}\FunctionTok{data.frame}\NormalTok{(}\FunctionTok{predict}\NormalTok{(fit2, }\AttributeTok{se.fit =} \ConstantTok{TRUE}\NormalTok{))}\SpecialCharTok{\%\textgreater{}\%}
+\FunctionTok{mutate}\NormalTok{(}\AttributeTok{fit\_exp=}\FunctionTok{exp}\NormalTok{(fit),}
+  \AttributeTok{fit\_ci\_low=}\FunctionTok{exp}\NormalTok{(fit }\SpecialCharTok{{-}} \FloatTok{1.96} \SpecialCharTok{*}\NormalTok{ se.fit), }
+         \AttributeTok{fit\_ci\_high=}\FunctionTok{exp}\NormalTok{(fit }\SpecialCharTok{+} \FloatTok{1.96} \SpecialCharTok{*}\NormalTok{ se.fit))}\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\FunctionTok{c}\NormalTok{(fit, residual.scale, se.fit))}
+
+\NormalTok{model\_result}\OtherTok{=}\FunctionTok{cbind}\NormalTok{(mass, fit2\_result)}
+\NormalTok{mod\_result}\OtherTok{=}\NormalTok{model\_result}\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{id =} \FunctionTok{rownames}\NormalTok{(model\_result))}
+\FunctionTok{str}\NormalTok{(mod\_result[, }\FunctionTok{c}\NormalTok{(}\DecValTok{1}\SpecialCharTok{:}\DecValTok{9}\NormalTok{, }\DecValTok{12}\SpecialCharTok{:}\DecValTok{14}\NormalTok{)])}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 'data.frame':    66 obs. of  12 variables:
+##  $ species    : chr  "Quercus robur" "Quercus robur" "Quercus robur" "Quercus robur" ...
+##  $ country    : chr  "Spain" "Spain" "Spain" "Spain" ...
+##  $ latitude   : num  42.7 42.7 42.7 42.7 42.7 42.7 42.7 42.7 42.7 42.7 ...
+##  $ longitude  : num  -7.95 -7.95 -7.95 -7.95 -7.95 -7.95 -7.95 -7.95 -7.95 -7.95 ...
+##  $ dbh_cm     : num  5.9 7.8 9.8 11.7 13.6 15.5 17.5 19.4 21.3 23.2 ...
+##  $ height_m   : num  5.21 6.78 8.22 9.56 10.8 ...
+##  $ n_tree_ha  : num  864 864 864 864 864 864 864 864 864 864 ...
+##  $ ba_m2_ha   : num  31.9 31.9 31.9 31.9 31.9 ...
+##  $ mass_kg    : num  5.23 15.05 25.12 34.58 50.82 ...
+##  $ fit_exp    : num  0.852 2.29 5.142 9.635 16.422 ...
+##  $ fit_ci_low : num  0.297 0.906 2.253 4.57 8.331 ...
+##  $ fit_ci_high: num  2.44 5.79 11.74 20.31 32.37 ...
+\end{verbatim}
+
+\subparagraph{3.6 Передбачення фітомаси і візуалізація
+результатів}\label{ux43fux435ux440ux435ux434ux431ux430ux447ux435ux43dux43dux44f-ux444ux456ux442ux43eux43cux430ux441ux438-ux456-ux432ux456ux437ux443ux430ux43bux456ux437ux430ux446ux456ux44f-ux440ux435ux437ux443ux43bux44cux442ux430ux442ux456ux432}
+
+\begin{itemize}
+\tightlist
+\item
+  Застосуємо функцію predict() для передбачення фітомаси дерев 4-го
+  періоду нац. лісової інвентаризації Іспанія (Кантабрія, див. розділ
+  2). Для передбачення, назви змінних мають бути однаковими з назвами
+  змінних в моделі fit2. Також, щоб передбачення автоматично
+  експонентувалися, використаємо \texttt{type\ =\ "response"}. Зауважте,
+  що \texttt{type\ =\ "response"} без \texttt{newdata}, а тільки з
+  моделлю не буде трансформувати дані.
+\end{itemize}
+
+\begin{verbatim}
+## 'data.frame':    238 obs. of  18 variables:
+##  $ year                  : int  2009 2009 2009 2009 2009 2009 2009 2010 2010 2010 ...
+##  $ plot                  : int  33 33 33 33 33 33 33 63 63 63 ...
+##  $ version               : chr  "ifn4" "ifn4" "ifn4" "ifn4" ...
+##  $ province_name_original: chr  "Cantabria" "Cantabria" "Cantabria" "Cantabria" ...
+##  $ tree_tree_id          : int  3 5 6 7 10 14 15 1 3 5 ...
+##  $ tree_sp_name          : chr  "Quercus robur" "Quercus robur" "Quercus robur" "Quercus robur" ...
+##  $ tree_density_factor   : num  5.09 5.09 5.09 31.83 14.15 ...
+##  $ dbh_cm                : num  67.5 54.2 59.9 15.2 38.2 ...
+##  $ tree_heigh_m          : num  17.4 15.7 19.3 11.5 9.7 ...
+##  $ tree_cubing_form      : int  4 2 2 5 4 5 5 2 5 5 ...
+##  $ tree_quality_wood     : int  2 3 2 4 5 3 4 2 5 5 ...
+##  $ tree_distance         : num  9.1 8.2 20.9 4.5 10.1 ...
+##  $ tree_azimuth          : int  52 154 163 193 235 345 345 2 16 26 ...
+##  $ X                     : num  -4.35 -4.35 -4.35 -4.35 -4.35 ...
+##  $ Y                     : num  43.4 43.4 43.4 43.4 43.4 ...
+##  $ tree_ba_m2            : num  0.358 0.231 0.281 0.018 0.115 ...
+##  $ ba_m2_ha              : num  13.4 13.4 13.4 13.4 13.4 ...
+##  $ n_tree_ha             : num  521 521 521 521 521 521 521 758 758 758 ...
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{biomass\_predicted}\OtherTok{=}\FunctionTok{data.frame}\NormalTok{(}\FunctionTok{predict}\NormalTok{(fit2, }\AttributeTok{newdata=}\NormalTok{nfi\_extended[, }\FunctionTok{c}\NormalTok{(}\DecValTok{8}\NormalTok{,}\DecValTok{18}\NormalTok{)], }\AttributeTok{type =} \StringTok{"response"}\NormalTok{, }\AttributeTok{se.fit =} \ConstantTok{TRUE}\NormalTok{))}\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{pred\_ci\_low=}\NormalTok{fit }\SpecialCharTok{{-}} \FloatTok{1.96} \SpecialCharTok{*}\NormalTok{ se.fit, }
+         \AttributeTok{pred\_ci\_high=}\NormalTok{fit }\SpecialCharTok{+} \FloatTok{1.96} \SpecialCharTok{*}\NormalTok{ se.fit)}\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{rename}\NormalTok{(}\AttributeTok{predicted=}\NormalTok{fit)}\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{residual.scale)}
+\FunctionTok{head}\NormalTok{(biomass\_predicted, }\DecValTok{3}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   predicted   se.fit pred_ci_low pred_ci_high
+## 1  6302.146 321.4457    5672.113     6932.180
+## 2  2905.336 146.0088    2619.158     3191.513
+## 3  4115.073 181.0366    3760.241     4469.905
+\end{verbatim}
+
+\begin{itemize}
+\tightlist
+\item
+  Отримані таблиці передбачених результатів об''єднаємо з даними
+  інвентаризації. Це дозволить порівнювати спостереження, модельні дані
+  і передбачення на одному графіку (рисунок 10). Крім того, порівняємо
+  такі ж результати для моделі, де були виключені впливові
+  спостереження.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{predicted\_result}\OtherTok{=}\FunctionTok{cbind}\NormalTok{(nfi\_extended, biomass\_predicted)}
+
+\NormalTok{b}\OtherTok{=}\FunctionTok{ggplot}\NormalTok{(predicted\_result, }\FunctionTok{aes}\NormalTok{(dbh\_cm, predicted))}\SpecialCharTok{+}
+  \FunctionTok{geom\_ribbon}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{ymin=}\NormalTok{pred\_ci\_low, }\AttributeTok{ymax=}\NormalTok{pred\_ci\_high, }\AttributeTok{fill=}\StringTok{\textquotesingle{}predicted\_ci\textquotesingle{}}\NormalTok{),  }
+              \AttributeTok{alpha=}\FloatTok{0.4}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{data=}\NormalTok{model\_result, }\FunctionTok{aes}\NormalTok{(dbh\_cm, mass\_kg, }\AttributeTok{color=}\StringTok{\textquotesingle{}observation\textquotesingle{}}\NormalTok{),  }
+             \AttributeTok{shape=}\DecValTok{1}\NormalTok{, }\AttributeTok{size=}\DecValTok{3}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{data=}\NormalTok{mod\_result, }\FunctionTok{aes}\NormalTok{(dbh\_cm, fit\_exp, }\AttributeTok{color=}\StringTok{\textquotesingle{}fitted\textquotesingle{}}\NormalTok{), }
+             \AttributeTok{alpha=}\FloatTok{0.7}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{color=}\StringTok{\textquotesingle{}predicted\textquotesingle{}}\NormalTok{), }\AttributeTok{size=}\FloatTok{2.6}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{geom\_text}\NormalTok{(}\AttributeTok{data=}\NormalTok{mod\_result[}\FunctionTok{c}\NormalTok{(}\DecValTok{33}\NormalTok{,}\DecValTok{63}\NormalTok{,}\DecValTok{64}\NormalTok{,}\DecValTok{65}\NormalTok{,}\DecValTok{66}\NormalTok{), ], }\FunctionTok{aes}\NormalTok{(dbh\_cm, mass\_kg, }
+                \AttributeTok{label=}\NormalTok{id), }\AttributeTok{hjust=}\SpecialCharTok{{-}}\DecValTok{1}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{x=}\StringTok{\textquotesingle{}Діаметр дерев [см]\textquotesingle{}}\NormalTok{, }\AttributeTok{y=}\StringTok{\textquotesingle{}Фітомаса дерев [кг]\textquotesingle{}}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}\AttributeTok{name =} \StringTok{""}\NormalTok{,}
+    \AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"observation"} \OtherTok{=} \StringTok{"goldenrod3"}\NormalTok{ , }
+               \StringTok{"fitted"} \OtherTok{=} \StringTok{"orangered3"}\NormalTok{,}
+               \StringTok{"predicted"} \OtherTok{=} \StringTok{"cadetblue"}\NormalTok{),}
+    \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"observation"} \OtherTok{=} \StringTok{"Спостереження"}\NormalTok{, }
+               \StringTok{"fitted"} \OtherTok{=} \StringTok{"Модель"}\NormalTok{, }
+               \StringTok{"predicted"}\OtherTok{=}\StringTok{"Передбачення"}\NormalTok{))}\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{name =} \StringTok{""}\NormalTok{,}
+                     \AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"predicted\_ci"} \OtherTok{=} \StringTok{"cadetblue"}\NormalTok{),}
+                     \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"predicted\_ci"}\OtherTok{=}\StringTok{"95\% ДІ"}\NormalTok{))}\SpecialCharTok{+}
+  \FunctionTok{guides}\NormalTok{(}\AttributeTok{color =} \FunctionTok{guide\_legend}\NormalTok{(}\AttributeTok{ncol =} \DecValTok{2}\NormalTok{, }\AttributeTok{nrow=}\DecValTok{3}\NormalTok{), }\AttributeTok{fill =} \FunctionTok{guide\_legend}\NormalTok{(}\AttributeTok{nrow=}\DecValTok{1}\NormalTok{))}
+
+\FunctionTok{ggarrange}\NormalTok{(a, b, }\AttributeTok{nrow=}\DecValTok{1}\NormalTok{, }\AttributeTok{labels=}\FunctionTok{c}\NormalTok{(}\StringTok{\textquotesingle{}а\textquotesingle{}}\NormalTok{, }\StringTok{\textquotesingle{}б\textquotesingle{}}\NormalTok{), }\AttributeTok{common.legend =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{legend=}\StringTok{\textquotesingle{}bottom\textquotesingle{}}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+
+{\centering \includegraphics{instructions_files/figure-latex/prediction-1} 
+
+}
+
+\caption{Спостереження, модельні дані і передбачення фітомаси дерев для моделі без впливових спостережень (а) і з ними (б). Довірчі інтервали зображені світло-бірюзовою стрічкою.}\label{fig:prediction}
+\end{figure}
+
+\begin{itemize}
+\tightlist
+\item
+  На додаток, оцінимо якість припасовування моделі без впливових
+  спостережень і з ними (рисунок 11). Застосуємо функцію
+  \texttt{stat\_poly\_eq(use\_label("R2"))} з пакету ggpmisc
+  (\textbf{ggpmisc?}) для обчислення коефіцієнта детермінації
+  R\textsuperscript{2}.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(ggpmisc)}
+
+\NormalTok{c}\OtherTok{=}\FunctionTok{ggplot}\NormalTok{(model\_result\_leverage, }\FunctionTok{aes}\NormalTok{(mass\_kg, fit\_exp))}\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{color=}\StringTok{\textquotesingle{}orangered3\textquotesingle{}}\NormalTok{, }\AttributeTok{alpha=}\FloatTok{0.8}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{se =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{color=}\StringTok{\textquotesingle{}cadetblue\textquotesingle{}}\NormalTok{, }
+              \AttributeTok{fill=}\StringTok{\textquotesingle{}cadetblue\textquotesingle{}}\NormalTok{, }\AttributeTok{alpha=}\FloatTok{0.3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{stat\_poly\_eq}\NormalTok{(}\FunctionTok{use\_label}\NormalTok{(}\StringTok{"R2"}\NormalTok{))}\SpecialCharTok{+}
+  \FunctionTok{scale\_y\_continuous}\NormalTok{(}\AttributeTok{limit=}\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{8001}\NormalTok{))}\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_continuous}\NormalTok{(}\AttributeTok{limit=}\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{8005}\NormalTok{))}\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{x=}\StringTok{\textquotesingle{}Спостереження, фітомаса дерев [кг]\textquotesingle{}}\NormalTok{ , }\AttributeTok{y=}\StringTok{\textquotesingle{}Модельна фітомаса [кг]\textquotesingle{}}\NormalTok{)}
+
+\NormalTok{d}\OtherTok{=}\FunctionTok{ggplot}\NormalTok{(model\_result, }\FunctionTok{aes}\NormalTok{(mass\_kg, fit\_exp))}\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{color=}\StringTok{\textquotesingle{}orangered3\textquotesingle{}}\NormalTok{, }\AttributeTok{alpha=}\FloatTok{0.8}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{se =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{color=}\StringTok{\textquotesingle{}cadetblue\textquotesingle{}}\NormalTok{, }
+              \AttributeTok{fill=}\StringTok{\textquotesingle{}cadetblue\textquotesingle{}}\NormalTok{, }\AttributeTok{alpha=}\FloatTok{0.3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{stat\_poly\_eq}\NormalTok{(}\FunctionTok{use\_label}\NormalTok{(}\StringTok{"R2"}\NormalTok{))}\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{x=}\StringTok{\textquotesingle{}Спостереження, фітомаса дерев [кг]\textquotesingle{}}\NormalTok{ , }\AttributeTok{y=}\StringTok{\textquotesingle{}Модельна фітомаса [кг]\textquotesingle{}}\NormalTok{)}
+
+\FunctionTok{ggarrange}\NormalTok{(c, d, }\AttributeTok{nrow=}\DecValTok{1}\NormalTok{, }\AttributeTok{labels=}\FunctionTok{c}\NormalTok{(}\StringTok{\textquotesingle{}в\textquotesingle{}}\NormalTok{, }\StringTok{\textquotesingle{}г\textquotesingle{}}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+
+{\centering \includegraphics{instructions_files/figure-latex/goodness-fit-1} 
+
+}
+
+\caption{Якість припасування моделі без впливових спостережень (в) і з ними (г).}\label{fig:goodness-fit}
+\end{figure}
+
+\subparagraph{3.7 Інтерпретація
+результатів}\label{ux456ux43dux442ux435ux440ux43fux440ux435ux442ux430ux446ux456ux44f-ux440ux435ux437ux443ux43bux44cux442ux430ux442ux456ux432}
+
+\begin{itemize}
+\item
+  Опубліковані дані фітомаси Quercus robur з регіону Галіція застосували
+  для побудови регіонального алометричного рівняння і передбачення
+  фітомаси виду в сусідньому регіоні Кантабрія, Іспанія, використовуючи
+  метод узагальненого лінійної регресії (GLM). Серед незалежних змінних
+  були відібрані тільки діаметр і густота дерев на гектар. Висота в
+  поєднанні з діаметром дерев демонструвала високий коефіцієнт інфляції
+  дисперсії \textgreater5. Інші незалежні змінні, такі як сума площ
+  попречних перерізів дерев на гектар і координат пробних площ
+  спричиняли сингулярність моделі через відсутність мінливості
+  спостережень. Відбір моделі здійснювався на основі найменшого
+  баєсівського інформаційного критерію (BIC=1022).
+\item
+  Модель задовольняє всім основним припущенням: і) незалежності
+  спостережень; іі) нормальності розподілу залишків; ііі) однорідності
+  дисперсії залишків. QQ-графік не показав відхилень від нормальності, а
+  формальний тест Бройша-Пагана не виявив неоднорідності дисперсії
+  (р-значення \textgreater0.05). П''ять впливових спостереженнь були
+  виявлені застосувавши в три рази більшу відстань від середньої
+  відстані Кука. Впливові спостереження були спричинені малою вибіркою
+  дерев у великих класах діаметрів і з великою фітомасою, а не помилками
+  вимірювань. Оскільки такі спостереження впливають на константу,
+  коефіцієнти регресії і стандартні похибки, то модель була припасована
+  з впливовими спостереженнями і без них.
+\item
+  Обидві незалежні змінні пояснюють 91\% мінливості моделі : міра
+  відхилення нульової моделі дорівнює 175948870 з них 156324027 пояснює
+  ln-трансформований діаметр дерева (p-значення \textless0.05) і 3788423
+  пояснює густота дерев на гектар (p-значення \textless0.05). Вплив
+  діаметра дерева на фітомасу дерева позитивний, а густоти дерев -
+  негативний. В моделі з повним набором спостережень при збільшенні
+  діаметра дерева на 1\% фітомаса збільшується на 1.01\^{}3.54 = 1.03,
+  тобто на 3\%, 95\% ДІ{[}21.76 см - 58.59 см{]}, p-значення
+  \textless0.05 за умови, що інші змінні фіксовані. При збільшенні
+  густоти дерев на 1\%, фітомаса дерева зменшується на exp(-0.00079) - 1
+  = -0.0796*100, тобто на 0.1\% {[}0.99 дерево - 0.99 дерево{]},
+  p-значення \textless0.05 за умови, що інші змінні фіксовані. В моделі
+  з виключеними впливовими спостереженнями діаметр дерева також збільшує
+  фітомасу на 3\%, але з вужчими довірчими інтервалами діаметрів 95\%
+  ДІ{[}16.75 см - 29.89 см{]}, p-значення \textless0.05, а густота дерев
+  на гектар зменшує на 0.03\%, 95\% ДІ{[}0.99 дерево - 1.00 дерево{]},
+  p-значення \textless0.05. Алометричне рівняння без впливових
+  спостережень краще описує спостереження (R2=0.96), ніж з повним
+  набором даних (R2=0.91). Детальніше про тлумачення регресії тут -
+  \url{https://stats.oarc.ucla.edu/other/mult-pkg/faq/general/faqhow-do-i-interpret-a-regression-model-when-some-variables-are-log-transformed/}.
+\end{itemize}
+
+\subparagraph*{Бібліографія}\label{ux431ux456ux431ux43bux456ux43eux433ux440ux430ux444ux456ux44f}
+\addcontentsline{toc}{subparagraph}{Бібліографія}
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{1}
+\bibitem[\citeproctext]{ref-R-ggpmisc}
+Aphalo, Pedro J. 2025. \emph{ggpmisc: Miscellaneous Extensions to
+ggplot2}. \url{https://docs.r4photobiology.info/ggpmisc/}.
+
+\bibitem[\citeproctext]{ref-Balboa-murias2006}
+Balboa-murias, Miguel A, Alberto Rojo, Juan G Alvarez, et al. 2006.
+\emph{{Carbon and nutrient stocks in mature Quercus robur L . stands in
+NW Spain ın Merino To cite this version : Original article Carbon and
+nutrient stocks in mature Quercus robur L . stands in NW Spain}}.
+
+\bibitem[\citeproctext]{ref-BreuschT.S.ux26Pagan1979}
+Breusch, T. S., Pagan, A. R. 1979. {«{A Simple Test for
+Heteroscedasticity and Random Coefficient Variation}»}.
+\emph{Econometrica} 47 (5): 1287--94.
+
+\bibitem[\citeproctext]{ref-Cohen1988}
+Cohen, J. 1988. \emph{{Statistical power analysis for the behavioral
+sciences}}. Lawrence Erlbaum Associates.
+
+\bibitem[\citeproctext]{ref-Forrester2017}
+Forrester, David I, I H H Tachauer, Peter Annighoefer, et al. 2017.
+{«{Generalized biomass and leaf area allometric equations for European
+tree species incorporating stand structure, tree age and climate}»}.
+\emph{Forest Ecology and Management} 396: 160-----175.
+\url{https://doi.org/10.1016/j.foreco.2017.04.011}.
+
+\bibitem[\citeproctext]{ref-Gomez-Garcia2015}
+Gómez-García, Esteban, Felipe Crecente-Campo, Marcos Barrio-Anta, і
+Ulises Diéguez-Aranda. 2015. {«{A disaggregated dynamic model for
+predicting volume, biomass and carbon stocks in even-aged pedunculate
+oak stands in Galicia (NW Spain)}»}. \emph{European Journal of Forest
+Research} 134 (3): 569--83.
+\url{https://doi.org/10.1007/s10342-015-0873-3}.
+
+\bibitem[\citeproctext]{ref-GreenhouseS.W.Geisser1959}
+Greenhouse, S. W., Geisser, S. 1959. {«{On methods in the analysis of
+profile data}»}. \emph{Psychometrika} 24 (2): 95--112.
+
+\bibitem[\citeproctext]{ref-Holm1979}
+Holm, S. 1979. {«{A simple sequentially rejective multiple test
+procedure}»}. \emph{Scandinavian Journal of Statistics} 6 (2): 65--70.
+
+\bibitem[\citeproctext]{ref-ggfortify2018}
+Horikoshi, Masaaki, і Yuan Tang. 2018. \emph{ggfortify: Data
+Visualization Tools for Statistical Analysis Results}.
+\url{https://CRAN.R-project.org/package=ggfortify}.
+
+\bibitem[\citeproctext]{ref-R-ggfortify}
+Horikoshi, Masaaki, і Yuan Tang. 2025. \emph{ggfortify: Data
+Visualization Tools for Statistical Analysis Results}.
+\url{https://github.com/sinhrks/ggfortify}.
+
+\bibitem[\citeproctext]{ref-HuynhH.Feldt1970}
+Huynh, H., Feldt, L. S. 1970. {«{Conditions under which mean square
+ratios in repeated measurements designs have exact F-distributions}»}.
+\emph{Journal of the American Statistical Association} 65 (332):
+1582--89.
+
+\bibitem[\citeproctext]{ref-R-rstatix}
+Kassambara, Alboukadel. 2026. \emph{rstatix: Pipe-Friendly Framework for
+Basic Statistical Tests}. \url{https://rpkgs.datanovia.com/rstatix/}.
+
+\bibitem[\citeproctext]{ref-Mauchly1940}
+Mauchly, J. W. 1940. {«{Significance test for sphericity of a normal
+n-variate distribution}»}. \emph{The Annals of Mathematical Statistics}
+11 (2): 204--9.
+
+\bibitem[\citeproctext]{ref-Nagelkerke1991}
+Nagelkerke, N. J. D. 1991. {«{A note on a general definition of the
+coefficient of determination}»}. \emph{Biometrika} 78 (3): 691--92.
+
+\bibitem[\citeproctext]{ref-R-usdm}
+Naimi, Babak. 2023. \emph{usdm: Uncertainty Analysis for Species
+Distribution Models}. \url{https://r-gis.net/}.
+
+\bibitem[\citeproctext]{ref-usdm2014}
+Naimi, Babak, Nicholas a.s. Hamm, Thomas A. Groen, Andrew K. Skidmore, і
+Albertus G. Toxopeus. 2014. {«Where is positional uncertainty a problem
+for species distribution modelling»}. \emph{Ecography} 37: 191--203.
+\url{https://doi.org/10.1111/j.1600-0587.2013.00205.x}.
+
+\bibitem[\citeproctext]{ref-R-GGally}
+Schloerke, Barret, Di Cook, Joseph Larmarange, et al. 2025.
+\emph{GGally: Extension to ggplot2}.
+\url{https://ggobi.github.io/ggally/}.
+
+\bibitem[\citeproctext]{ref-ShapiroS.S.ux26Wilk1965}
+Shapiro, S. S., Wilk, M. B. 1965. {«{An analysis of variance test for
+normality (complete samples)}»}. \emph{Biometrika} 52 (3-4): 591--611.
+
+\bibitem[\citeproctext]{ref-ggfortify2016}
+Tang, Yuan, Masaaki Horikoshi, і Wenxuan Li. 2016. {«ggfortify: Unified
+Interface to Visualize Statistical Result of Popular R Packages»}.
+\emph{The R Journal} 8 (2): 474--85.
+\url{https://doi.org/10.32614/RJ-2016-060}.
+
+\bibitem[\citeproctext]{ref-R-forestables}
+Tovar, Adriana, і Víctor Granda. 2026. \emph{forestables: Making Forest
+Inventory Data Tidy}. \url{https://emf-creaf.github.io/forestables/}.
+
+\bibitem[\citeproctext]{ref-ggplot22016}
+Wickham, Hadley. 2016. \emph{ggplot2: Elegant Graphics for Data
+Analysis}. Springer-Verlag New York.
+\url{https://ggplot2.tidyverse.org}.
+
+\bibitem[\citeproctext]{ref-R-readxl}
+Wickham, Hadley, і Jennifer Bryan. 2025. \emph{readxl: Read Excel
+Files}. \url{https://readxl.tidyverse.org}.
+
+\bibitem[\citeproctext]{ref-R-ggplot2}
+{Wickham, Hadley, Winston Chang, Lionel Henry, et al.} 2026.
+\emph{ggplot2: Create Elegant Data Visualisations Using the Grammar of
+Graphics}. \url{https://ggplot2.tidyverse.org}.
+
+\bibitem[\citeproctext]{ref-R-dplyr}
+Wickham, Hadley, Romain François, Lionel Henry, Kirill Müller, і Davis
+Vaughan. 2026. \emph{dplyr: A Grammar of Data Manipulation}.
+\url{https://dplyr.tidyverse.org}.
+
+\bibitem[\citeproctext]{ref-R-readr}
+Wickham, Hadley, Jim Hester, і Jennifer Bryan. 2026. \emph{readr: Read
+Rectangular Text Data}. \url{https://readr.tidyverse.org}.
+
+\bibitem[\citeproctext]{ref-R-tidyr}
+Wickham, Hadley, Davis Vaughan, і Maximilian Girlich. 2025. \emph{tidyr:
+Tidy Messy Data}. \url{https://tidyr.tidyverse.org}.
+
+\end{CSLReferences}
+
+\end{document}
