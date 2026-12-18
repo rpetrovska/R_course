@@ -1,9 +1,9 @@
-This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.11.15)  24 NOV 2026 22:07
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.12.9)  18 DEC 2026 17:00
  restricted system commands enabled.
 **instructions.tex
 (./instructions.tex
 LaTeX2e <2026-11-01>
-L3 programming layer <2026-09-09>
+L3 programming layer <2026-12-02>
 Lua module: luaotfload 2024-12-03 v3.29 Lua based OpenType font support
 Lua module: lualibs 2023-07-13 v2.76 ConTeXt Lua standard libraries.
 Lua module: lualibs-extended 2023-07-13 v2.76 ConTeXt Lua libraries -- extended collection.
@@ -47,8 +47,8 @@ luaotfload | db : Font names database loaded from C:/Users/Roksolana/AppData/Roa
 \c@subparagraph=\count279
 \c@figure=\count280
 \c@table=\count281
-\abovecaptionskip=\skip49
-\belowcaptionskip=\skip50
+\abovecaptionskip=\skip50
+\belowcaptionskip=\skip51
 \bibindent=\dimen149
 ) (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/xcolor/xcolor.sty
 Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
@@ -69,7 +69,7 @@ Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
 ) (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/geometry/geometry.sty
-Package: geometry 2026/11/15 v6.2 Page Geometry
+Package: geometry 2026/11/24 v6.3a Page Geometry
 (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty
 Package: keyval 2026-06-01 v1.15 key=value parser (DPC)
 \KV@toks@=\toks17
@@ -92,7 +92,7 @@ Package: iftex 2026/11/17 v1.0h TeX engine tests
 \Gm@dimlist=\toks18
 ) (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
 Package: amsmath 2026-08-26 v2.18e AMS math features
-\@mathmargin=\skip51
+\@mathmargin=\skip52
 For additional information on amsmath, use the `?' option.
 (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty
 Package: amstext 2026/06/26 v2.01 AMS text
@@ -148,8 +148,8 @@ LaTeX Info: Redefining \Relbar on input line 942.
 \totwidth@=\dimen165
 \lineht@=\dimen166
 \@envbody=\toks22
-\multlinegap=\skip52
-\multlinetaggap=\skip53
+\multlinegap=\skip53
+\multlinetaggap=\skip54
 \mathdisplay@stack=\toks23
 LaTeX Info: Redefining \[ on input line 2937.
 LaTeX Info: Redefining \] on input line 2938.
@@ -163,11 +163,12 @@ LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
 )) (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/unicode-math/unicode-math.sty (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/l3kernel/expl3.sty
-Package: expl3 2026-09-09 L3 programming layer (loader) 
+Package: expl3 2026-12-02 L3 programming layer (loader) 
 (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-luatex.def
-File: l3backend-luatex.def 2026-09-09 L3 backend support: PDF output (LuaTeX)
+File: l3backend-luatex.def 2026-12-02 L3 backend support: PDF output (LuaTeX)
 \l__color_backend_stack_int=\count297
-Inserting `l3color' in `luaotfload.parse_color'.))
+Inserting `l3color' in `luaotfload.parse_color'.
+Lua function __pdf_backend_object_stream_generate:w = 31))
 Package: unicode-math 2023/08/13 v0.8r Unicode maths in XeLaTeX and LuaLaTeX
 (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/unicode-math/unicode-math-luatex.sty
 Package: unicode-math-luatex 2023/08/13 v0.8r Unicode maths in XeLaTeX and LuaLaTeX
@@ -598,7 +599,7 @@ LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
 (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/setspace/setspace.sty
 Package: setspace 2022/12/04 v6.7b set line spacing
 ) (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/fancyvrb/fancyvrb.sty
-Package: fancyvrb 2026/10/20 4.8 verbatim text (tvz,hv)
+Package: fancyvrb 2026/12/01 5.0 verbatim text (tvz,hv)
 \c@FV@Env=\count313
 \FV@CodeLineNo=\count314
 \FV@InFile=\read2
@@ -608,17 +609,17 @@ Package: fancyvrb 2026/10/20 4.8 verbatim text (tvz,hv)
 \FV@OutFile=\write3
 ) (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/framed/framed.sty
 Package: framed 2011/10/22 v 0.96: framed or shaded text with page breaks
-\OuterFrameSep=\skip54
+\OuterFrameSep=\skip55
 \fb@frw=\dimen170
 \fb@frh=\dimen171
 \FrameRule=\dimen172
 \FrameSep=\dimen173
 ) (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tools/longtable.sty
 Package: longtable 2026-10-05 v4.28 Multi-page Table package (DPC)
-\LTleft=\skip55
-\LTright=\skip56
-\LTpre=\skip57
-\LTpost=\skip58
+\LTleft=\skip56
+\LTright=\skip57
+\LTpre=\skip58
+\LTpost=\skip59
 \LTchunksize=\count317
 \LTcapwidth=\dimen174
 \LT@head=\box56
@@ -656,8 +657,8 @@ Package: array 2026/06/26 v2.7b Tabular extension package (FMi)
 \ar@mcellbox=\box61
 \extrarowheight=\dimen189
 \NC@list=\toks25
-\extratabsurround=\skip59
-\backup@length=\skip60
+\extratabsurround=\skip60
+\backup@length=\skip61
 \ar@cellbox=\box62
 )
 \c@none=\count326
@@ -667,12 +668,12 @@ Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
 \calc@Bcount=\count328
 \calc@Adimen=\dimen190
 \calc@Bdimen=\dimen191
-\calc@Askip=\skip61
-\calc@Bskip=\skip62
+\calc@Askip=\skip62
+\calc@Bskip=\skip63
 LaTeX Info: Redefining \setlength on input line 86.
 LaTeX Info: Redefining \addtolength on input line 87.
 \calc@Ccount=\count329
-\calc@Cskip=\skip63
+\calc@Cskip=\skip64
 ) (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/mdwtools/footnote.sty
 Package: footnote 1997/01/28 1.13 Save footnotes around boxes
 \fn@notes=\box63
@@ -692,6 +693,8 @@ Package graphics Info: Driver file: luatex.def on input line 106.
 \Gin@req@width=\dimen194
 )
 \pandoc@box=\box64
+\cslhangindent=\skip65
+\csllabelwidth=\skip66
 (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/babel/babel.sty
 Package: babel 2026/11/10 v26.16 The multilingual framework for LuaLaTeX, pdfLaTeX and XeLaTeX
 (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/babel/luababel.def
@@ -798,7 +801,7 @@ Package fontspec Info:
 (fontspec)             <->s*[1]"name:Tahoma/B:mode=node;script=cyrl;language=UKR;+tlig;family=rm;"
 
 LaTeX Font Info:    Font shape `TU/Tahoma(3)/m/n' will be
-(Font)              scaled to size 10.0pt on input line 120.
+(Font)              scaled to size 10.0pt on input line 153.
 (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/lualatex/selnolig/selnolig.sty
 === Package selnolig, Version 0.302, Date 2015/10/26 ===
 Package: selnolig 2015/10/26
@@ -926,7 +929,7 @@ Package fontspec Info:
 (fontspec)             UI/BI:mode=node;script=latn;language=dflt;+tlig;+smcp;"
 
 LaTeX Font Info:    Font shape `TU/SegoeUI(0)/m/n' will be
-(Font)              scaled to size 10.0pt on input line 130.
+(Font)              scaled to size 10.0pt on input line 163.
 
 Package fontspec Info: 
 (fontspec)             Segoe UI scale = 0.9999969482515008.
@@ -1306,8 +1309,8 @@ Package polyglossia Info: Default language is ukrainian
 (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/titlesec/titlesec.sty
 Package: titlesec 2025/01/04 v2.17 Sectioning titles
 \ttl@box=\box65
-\beforetitleunit=\skip64
-\aftertitleunit=\skip65
+\beforetitleunit=\skip67
+\aftertitleunit=\skip68
 \ttl@plus=\dimen196
 \ttl@minus=\dimen197
 \ttl@toksa=\toks27
@@ -1517,7 +1520,7 @@ Package fontspec Info:
 (fontspec)             New/BI:mode=harf;script=cyrl;language=dflt;"
 
 (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tcolorbox/tcolorbox.sty
-Package: tcolorbox 2026/05/28 version 6.10.0 text color boxes
+Package: tcolorbox 2026/12/04 version 6.11.0 text color boxes
 (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
 \pgfutil@everybye=\toks28
 \pgfutil@tempdima=\dimen323
@@ -1556,7 +1559,7 @@ Package: pgfsys 2026-08-01 v3.1.12 (3.1.12)
 \t@pgf@tokb=\toks33
 \t@pgf@tokc=\toks34
 \pgf@sys@id@count=\count384
-Lua function pgfsys@strcmp = 31 (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
+Lua function pgfsys@strcmp = 32 (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
 File: pgf.cfg 2026-08-01 v3.1.12 (3.1.12)
 )
 Driver file for pgf: pgfsys-luatex.def
@@ -1727,9 +1730,9 @@ Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \@floatcapt=\box115
 ) (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/multirow/multirow.sty
 Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
-\multirow@colwidth=\skip66
+\multirow@colwidth=\skip69
 \multirow@cntb=\count405
-\multirow@dima=\skip67
+\multirow@dima=\skip70
 \bigstrutjot=\dimen374
 ) (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/wrapfig/wrapfig.sty
 \wrapoverhang=\dimen375
@@ -1741,7 +1744,7 @@ Package: wrapfig 2003/01/31  v 3.6
 ) (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/colortbl/colortbl.sty
 Package: colortbl 2026/05/01 v1.0l Color table columns (DPC)
 new hooks used!!
-\minrowclearance=\skip68
+\minrowclearance=\skip71
 ) (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tools/tabularx.sty
 Package: tabularx 2026-06-01 v2.12a `tabularx' package (DPC)
 \TX@col@width=\dimen377
@@ -1760,11 +1763,11 @@ Package: threeparttable 2003/06/13  v 3.0
 \@tempboxb=\box117
 ) (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/threeparttablex/threeparttablex.sty
 Package: threeparttablex 2013/07/23 v0.3 by daleif
-\TPTL@width=\skip69
+\TPTL@width=\skip72
 ) (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/ulem/ulem.sty
 \UL@box=\box118
 \UL@hyphenbox=\box119
-\UL@skip=\skip70
+\UL@skip=\skip73
 \UL@hook=\toks46
 \UL@height=\dimen382
 \UL@pe=\count408
@@ -1780,7 +1783,7 @@ Package: makecell 2009/08/03 V0.1e Managing of Tab Column Heads and Cells
 ) (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/bookmark/bookmark.sty
 Package: bookmark 2026-10-17 v1.33 PDF bookmarks (HO)
 (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty
-Package: hyperref 2026-11-03 v7.01t Hypertext links for LaTeX
+Package: hyperref 2026-12-01 v7.01u Hypertext links for LaTeX
 (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
 ) (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
@@ -1817,28 +1820,28 @@ Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
 \Hy@linkcounter=\count411
 \Hy@pagecounter=\count412
 (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def
-File: pd1enc.def 2026-11-03 v7.01t Hyperref: PDFDocEncoding definition (HO)
+File: pd1enc.def 2026-12-01 v7.01u Hyperref: PDFDocEncoding definition (HO)
 ) (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
 \Hy@SavedSpaceFactor=\count413
 (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def
-File: puenc.def 2026-11-03 v7.01t Hyperref: PDF Unicode definition (HO)
+File: puenc.def 2026-12-01 v7.01u Hyperref: PDF Unicode definition (HO)
 )
-Package hyperref Info: Option `unicode' set `true' on input line 4070.
-Package hyperref Info: Hyper figures OFF on input line 4199.
-Package hyperref Info: Link nesting OFF on input line 4204.
-Package hyperref Info: Hyper index ON on input line 4207.
-Package hyperref Info: Plain pages OFF on input line 4214.
-Package hyperref Info: Backreferencing OFF on input line 4219.
+Package hyperref Info: Option `unicode' set `true' on input line 4069.
+Package hyperref Info: Hyper figures OFF on input line 4198.
+Package hyperref Info: Link nesting OFF on input line 4203.
+Package hyperref Info: Hyper index ON on input line 4206.
+Package hyperref Info: Plain pages OFF on input line 4213.
+Package hyperref Info: Backreferencing OFF on input line 4218.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
-Package hyperref Info: Bookmarks ON on input line 4466.
+Package hyperref Info: Bookmarks ON on input line 4465.
 \c@Hy@tempcnt=\count414
 (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/url/url.sty
 \Urlmuskip=\muskip19
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
-LaTeX Info: Redefining \url on input line 4805.
+LaTeX Info: Redefining \url on input line 4807.
 \XeTeXLinkMargin=\dimen387
 (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
@@ -1848,20 +1851,20 @@ Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
 \Fld@menulength=\count415
 \Field@Width=\dimen388
 \Fld@charsize=\dimen389
-Package hyperref Info: Hyper figures OFF on input line 6091.
-Package hyperref Info: Link nesting OFF on input line 6096.
-Package hyperref Info: Hyper index ON on input line 6099.
-Package hyperref Info: backreferencing OFF on input line 6106.
-Package hyperref Info: Link coloring OFF on input line 6111.
-Package hyperref Info: Link coloring with OCG OFF on input line 6116.
-Package hyperref Info: PDF/A mode OFF on input line 6121.
+Package hyperref Info: Hyper figures OFF on input line 6093.
+Package hyperref Info: Link nesting OFF on input line 6098.
+Package hyperref Info: Hyper index ON on input line 6101.
+Package hyperref Info: backreferencing OFF on input line 6108.
+Package hyperref Info: Link coloring OFF on input line 6113.
+Package hyperref Info: Link coloring with OCG OFF on input line 6118.
+Package hyperref Info: PDF/A mode OFF on input line 6123.
 \Hy@abspage=\count416
 \c@Item=\count417
 \c@Hfootnote=\count418
 )
 Package hyperref Info: Driver (autodetected): hluatex.
 (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/hluatex.def
-File: hluatex.def 2026-11-03 v7.01t Hyperref driver for luaTeX
+File: hluatex.def 2026-12-01 v7.01u Hyperref driver for luaTeX
 \Fld@listcount=\count419
 \c@bookmark@seq@number=\count420
 (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
@@ -1871,7 +1874,7 @@ Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 )
 Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
 )
-\Hy@SectionHShift=\skip71
+\Hy@SectionHShift=\skip74
 ) (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/bookmark/bkm-luatex.def
 File: bkm-luatex.def 2026-10-17 v1.33 bookmark driver for luaTeX (HO)
 \BKM@id=\count421
@@ -1897,26 +1900,26 @@ Package babel Info: The following font families will use the default
 )
 \openout1 = instructions.aux
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 183.
-LaTeX Font Info:    ... okay on input line 183.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 183.
-LaTeX Font Info:    ... okay on input line 183.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 183.
-LaTeX Font Info:    ... okay on input line 183.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 183.
-LaTeX Font Info:    ... okay on input line 183.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 183.
-LaTeX Font Info:    ... okay on input line 183.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 183.
-LaTeX Font Info:    ... okay on input line 183.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 183.
-LaTeX Font Info:    ... okay on input line 183.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 183.
-LaTeX Font Info:    ... okay on input line 183.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 183.
-LaTeX Font Info:    ... okay on input line 183.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 183.
-LaTeX Font Info:    ... okay on input line 183.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 220.
+LaTeX Font Info:    ... okay on input line 220.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 220.
+LaTeX Font Info:    ... okay on input line 220.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 220.
+LaTeX Font Info:    ... okay on input line 220.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 220.
+LaTeX Font Info:    ... okay on input line 220.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 220.
+LaTeX Font Info:    ... okay on input line 220.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 220.
+LaTeX Font Info:    ... okay on input line 220.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 220.
+LaTeX Font Info:    ... okay on input line 220.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 220.
+LaTeX Font Info:    ... okay on input line 220.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 220.
+LaTeX Font Info:    ... okay on input line 220.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 220.
+LaTeX Font Info:    ... okay on input line 220.
 (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
@@ -1931,15 +1934,15 @@ File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 * layout: <same size as paper>
 * layoutoffset:(h,v)=(0.0pt,0.0pt)
 * modes: 
-* h-part:(L,W,R)=(56.9055pt, 500.484pt, 56.9055pt)
-* v-part:(T,H,B)=(56.9055pt, 681.15898pt, 56.9055pt)
+* h-part:(L,W,R)=(51.21504pt, 511.86491pt, 51.21504pt)
+* v-part:(T,H,B)=(51.21504pt, 692.5399pt, 51.21504pt)
 * \paperwidth=614.295pt
 * \paperheight=794.96999pt
-* \textwidth=500.484pt
-* \textheight=681.15898pt
-* \oddsidemargin=-15.36449pt
-* \evensidemargin=-15.36449pt
-* \topmargin=-52.36449pt
+* \textwidth=511.86491pt
+* \textheight=692.5399pt
+* \oddsidemargin=-21.05495pt
+* \evensidemargin=-21.05495pt
+* \topmargin=-58.05495pt
 * \headheight=12.0pt
 * \headsep=25.0pt
 * \topskip=10.0pt
@@ -1986,13 +1989,13 @@ Package fontspec Info:
 (fontspec)             <->"[latinmodern-math.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;"
 
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `normal' on input line 183.
+(Font)              `operators' in the math version `normal' on input line 220.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/lmr/m/n --> TU/latinmodern-math.otf(1)/m/n on input line 183.
+(Font)                  OT1/lmr/m/n --> TU/latinmodern-math.otf(1)/m/n on input line 220.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `bold' on input line 183.
+(Font)              `operators' in the math version `bold' on input line 220.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/lmr/bx/n --> TU/latinmodern-math.otf(1)/b/n on input line 183.
+(Font)                  OT1/lmr/bx/n --> TU/latinmodern-math.otf(1)/b/n on input line 220.
 
 Package fontspec Info: 
 (fontspec)             Font family 'latinmodern-math.otf(2)' created for font
@@ -2008,13 +2011,13 @@ Package fontspec Info:
 (fontspec)             <->"[latinmodern-math.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;mathfontdimen=tex2;"
 
 LaTeX Font Info:    Encoding `OMS' has changed to `TU' for symbol font
-(Font)              `symbols' in the math version `normal' on input line 183.
+(Font)              `symbols' in the math version `normal' on input line 220.
 LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
-(Font)                  OMS/lmsy/m/n --> TU/latinmodern-math.otf(2)/m/n on input line 183.
+(Font)                  OMS/lmsy/m/n --> TU/latinmodern-math.otf(2)/m/n on input line 220.
 LaTeX Font Info:    Encoding `OMS' has changed to `TU' for symbol font
-(Font)              `symbols' in the math version `bold' on input line 183.
+(Font)              `symbols' in the math version `bold' on input line 220.
 LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
-(Font)                  OMS/lmsy/b/n --> TU/latinmodern-math.otf(2)/b/n on input line 183.
+(Font)                  OMS/lmsy/b/n --> TU/latinmodern-math.otf(2)/b/n on input line 220.
 
 Package fontspec Info: 
 (fontspec)             Font family 'latinmodern-math.otf(3)' created for font
@@ -2030,22 +2033,22 @@ Package fontspec Info:
 (fontspec)             <->"[latinmodern-math.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;mathfontdimen=tex3;"
 
 LaTeX Font Info:    Encoding `OMX' has changed to `TU' for symbol font
-(Font)              `largesymbols' in the math version `normal' on input line 183.
+(Font)              `largesymbols' in the math version `normal' on input line 220.
 LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
-(Font)                  OMX/lmex/m/n --> TU/latinmodern-math.otf(3)/m/n on input line 183.
+(Font)                  OMX/lmex/m/n --> TU/latinmodern-math.otf(3)/m/n on input line 220.
 LaTeX Font Info:    Encoding `OMX' has changed to `TU' for symbol font
-(Font)              `largesymbols' in the math version `bold' on input line 183.
+(Font)              `largesymbols' in the math version `bold' on input line 220.
 LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
-(Font)                  OMX/lmex/m/n --> TU/latinmodern-math.otf(3)/b/n on input line 183.
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 183.
+(Font)                  OMX/lmex/m/n --> TU/latinmodern-math.otf(3)/b/n on input line 220.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 220.
 (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for U+msa on input line 183.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 220.
 (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 183.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 220.
 (c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
@@ -2065,189 +2068,363 @@ Package caption Info: hyperref package is loaded.
 Package caption Info: threeparttable package is loaded.
 Package caption Info: wrapfig package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring OFF on input line 183.
+Package hyperref Info: Link coloring OFF on input line 220.
 Package babel Info: Main language set to 'ukrainian'.
 
-LaTeX Font Warning: Font shape `TU/Tahoma(4)/b/sc' undefined
-(Font)              using `TU/Tahoma(4)/b/n' instead on input line 219.
-
-
-LaTeX Font Warning: Font shape `TU/Tahoma(4)/b/scit' undefined
-(Font)              using `TU/Tahoma(4)/b/it' instead on input line 219.
-
-
-LaTeX Font Warning: Font shape `TU/Tahoma(4)/b/it' undefined
-(Font)              using `TU/Tahoma(4)/b/n' instead on input line 219.
-
-
-Overfull \hbox (7.19862pt too wide) detected at line 249
-[]\TU/CourierNew(2)/m/n/9 files_to_copy []=[] []\TU/CourierNew(2)/b/n/9 c[]\TU/CourierNew(2)/m/n/9 ([]"C:/Users/Roksolana/Documents/R_course/instruction_data/nfi_spain_plot.csv"[], 
+Underfull \hbox (badness 1210) in paragraph at lines 229--249
+[][]\TU/Tahoma(4)/b/n/10 ЗАМІСТЬ ПЕРЕДМОВИ[] \TU/Tahoma(4)/m/n/10 В цілому український курс програмування в R адаптований для учасників з
  []
 
 
-LaTeX Font Warning: Font shape `TU/Tahoma(4)/b/scit' undefined
-(Font)              using `TU/Tahoma(4)/b/it' instead on input line 262.
+Underfull \hbox (badness 1270) in paragraph at lines 229--249
+\TU/Tahoma(4)/m/n/10 обмеженими знаннями іноземних мов. Проте використання англомовних навчальних ресурсів, форумів
+ []
+
+
+Underfull \hbox (badness 1173) in paragraph at lines 229--249
+\TU/Tahoma(4)/m/n/10 прискорює процес вивчення і написання коду, проте відповіді ШІ можуть бути точнішими на запити
+ []
+
+
+Underfull \hbox (badness 1132) in paragraph at lines 229--249
+\TU/Tahoma(4)/m/n/10 базовими курсами і включають лекції О. Прилуцького - []$https://www.youtube.com/watch?v=w51JgtJvOVE$[],
+ []
+
+
+LaTeX Warning: Hyper reference `0' on page 1 undefined on input line 272.
 
 [1
 
 {c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
 
+LaTeX Font Warning: Font shape `TU/Tahoma(4)/b/sc' undefined
+(Font)              using `TU/Tahoma(4)/b/n' instead on input line 328.
+
+
 LaTeX Font Warning: Font shape `TU/Tahoma(4)/b/scit' undefined
-(Font)              using `TU/Tahoma(4)/b/it' instead on input line 298.
+(Font)              using `TU/Tahoma(4)/b/it' instead on input line 328.
 
 
-Overfull \hbox (9.06721pt too wide) in paragraph at lines 303--306
-[]\TU/Tahoma(4)/m/n/10 Спочатку змініть установки \TU/Tahoma(4)/b/it/10 R \TU/Tahoma(4)/m/n/10 для прочитання кирилиці: \TU/CourierNew(2)/m/n/10 Sys.setlocale("LC_CTYPE", "ukrainian") 
- []
+LaTeX Font Warning: Font shape `TU/Tahoma(4)/b/it' undefined
+(Font)              using `TU/Tahoma(4)/b/n' instead on input line 328.
 
 
-Overfull \hbox (141.6205pt too wide) in paragraph at lines 349--349
+LaTeX Font Warning: Font shape `TU/Tahoma(4)/b/scit' undefined
+(Font)              using `TU/Tahoma(4)/b/it' instead on input line 371.
+
+[2]
+
+LaTeX Font Warning: Font shape `TU/Tahoma(4)/b/scit' undefined
+(Font)              using `TU/Tahoma(4)/b/it' instead on input line 407.
+
+
+Overfull \hbox (130.23958pt too wide) in paragraph at lines 458--458
 []\TU/CourierNew(2)/m/n/10 ##  $ department_district: chr [1:5] "Verkhnenske_19" "Verkhnenske_19" "Verkhnenske_19" "Verkhnenske_6" ...[] 
  []
 
 
 LaTeX Font Warning: Font shape `TU/Tahoma(4)/b/scit' undefined
-(Font)              using `TU/Tahoma(4)/b/it' instead on input line 354.
-
-[2]
-
-LaTeX Font Warning: Font shape `TU/Tahoma(4)/b/scit' undefined
-(Font)              using `TU/Tahoma(4)/b/it' instead on input line 382.
-
-
-LaTeX Font Warning: Font shape `TU/Tahoma(4)/b/scit' undefined
-(Font)              using `TU/Tahoma(4)/b/it' instead on input line 400.
-
-
-LaTeX Font Warning: Font shape `TU/Tahoma(4)/b/scit' undefined
-(Font)              using `TU/Tahoma(4)/b/it' instead on input line 424.
-
-
-Underfull \hbox (badness 1087) in paragraph at lines 428--436
-[]\TU/Tahoma(4)/m/n/10 Основні функції пакета dplyr/tidyvers застосовують для маніпуляції табличними даними. Функції
- []
-
-
-Underfull \hbox (badness 1221) in paragraph at lines 441--447
-[]\TU/Tahoma(4)/m/n/10 Функція \TU/CourierNew(2)/m/n/10 distinct \TU/Tahoma(4)/m/n/10 відкидає (але не видаляє) дуплікати, залишаючи тільки унікальні значення
- []
+(Font)              using `TU/Tahoma(4)/b/it' instead on input line 463.
 
 [3]
-Overfull \hbox (1929.91884pt too wide) in alignment at lines 474--480
- [][][][][][][][][][] 
+
+LaTeX Font Warning: Font shape `TU/Tahoma(4)/b/scit' undefined
+(Font)              using `TU/Tahoma(4)/b/it' instead on input line 490.
+
+
+LaTeX Font Warning: Font shape `TU/Tahoma(4)/b/scit' undefined
+(Font)              using `TU/Tahoma(4)/b/it' instead on input line 524.
+
+
+LaTeX Font Warning: Font shape `TU/Tahoma(4)/b/scit' undefined
+(Font)              using `TU/Tahoma(4)/b/it' instead on input line 548.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 552--560
+\TU/Tahoma(4)/m/n/10 табличними даними. Функції \TU/CourierNew(2)/m/n/10 filter, distinct, mutate, group_by, select, summarize,
  []
 
-[4]
-<../../Desktop/R_course/join_diagram.png, id=68, 602.25pt x 852.18375pt>
+[4] [5]
+<../../Desktop/R_course/join_diagram.png, id=89, 602.25pt x 852.18375pt>
 File: ../../Desktop/R_course/join_diagram.png Graphic file (type png)
 <use ../../Desktop/R_course/join_diagram.png>
-Package luatex.def Info: ../../Desktop/R_course/join_diagram.png  used on input line 574.
-(luatex.def)             Requested size: 200.19054pt x 283.27602pt.
-
-Underfull \hbox (badness 1308) in paragraph at lines 584--593
-\TU/CourierNew(2)/m/n/10 mean(d_cm, na.rm=TRUE) \TU/Tahoma(4)/m/n/10 підраховує середній діаметр дерев, НЕ враховуючи пропущені дані
+Package luatex.def Info: ../../Desktop/R_course/join_diagram.png  used on input line 680.
+(luatex.def)             Requested size: 204.74283pt x 289.71263pt.
+[6<../../Desktop/R_course/join_diagram.png>]
+Underfull \hbox (badness 1454) in paragraph at lines 716--725
+\TU/Tahoma(4)/m/n/10 відкидає непотрібні стовпчики, а вираз без мінусу відбирає їх як потрібні для аналізу. Функція
  []
 
-[5] [6<../../Desktop/R_course/join_diagram.png>]
-<../../Desktop/R_course/ggplot2_simple.png, id=103, 1156.32pt x 1156.32pt>
-File: ../../Desktop/R_course/ggplot2_simple.png Graphic file (type png)
-<use ../../Desktop/R_course/ggplot2_simple.png>
-Package luatex.def Info: ../../Desktop/R_course/ggplot2_simple.png  used on input line 712.
-(luatex.def)             Requested size: 275.26772pt x 275.26404pt.
-[7] [8<../../Desktop/R_course/ggplot2_simple.png>]
-<instructions_files/figure-latex/boxplot-1.pdf, id=143, 433.62pt x 252.945pt>
+
+Underfull \hbox (badness 1303) in paragraph at lines 803--811
+\TU/CourierNew(2)/m/n/10 tree$species_name\TU/Tahoma(4)/m/n/10 ; іі) \TU/CourierNew(2)/m/n/10 tree[, 'species_name']\TU/Tahoma(4)/m/n/10 , де кома включає вибір всіх рядків і назву
+ []
+
+[7]
+<instruction_data/ggplot2_simple.png, id=127, 1156.32pt x 1156.32pt>
+File: instruction_data/ggplot2_simple.png Graphic file (type png)
+<use instruction_data/ggplot2_simple.png>
+Package luatex.def Info: instruction_data/ggplot2_simple.png  used on input line 845.
+(luatex.def)             Requested size: 281.52725pt x 281.52765pt.
+[8<./instruction_data/ggplot2_simple.png>]
+<instructions_files/figure-latex/boxplot-1.pdf, id=136, 433.62pt x 252.945pt>
 File: instructions_files/figure-latex/boxplot-1.pdf Graphic file (type pdf)
 <use instructions_files/figure-latex/boxplot-1.pdf>
-Package luatex.def Info: instructions_files/figure-latex/boxplot-1.pdf  used on input line 786.
+Package luatex.def Info: instructions_files/figure-latex/boxplot-1.pdf  used on input line 919.
 (luatex.def)             Requested size: 433.61894pt x 252.94438pt.
 
 LaTeX Font Warning: Font shape `TU/Tahoma(4)/m/it' undefined
-(Font)              using `TU/Tahoma(4)/m/n' instead on input line 800.
+(Font)              using `TU/Tahoma(4)/m/n' instead on input line 933.
 
-[9<./instructions_files/figure-latex/boxplot-1.pdf>]
-Underfull \hbox (badness 5161) in paragraph at lines 859--871
-[]\TU/CourierNew(2)/m/n/10 p-значення \TU/Tahoma(4)/m/it/10 показує чи перевищує різниця/вплив рівень випадкової мінливості, \TU/Tahoma(4)/b/it/10 проте не
+[9] [10<./instructions_files/figure-latex/boxplot-1.pdf>]
+Underfull \hbox (badness 1748) in paragraph at lines 978--983
+[]\TU/Tahoma(4)/m/it/10 Нульова гіпотеза H[]  стверджує, що немає різниці чи впливу між виміряними спостереженнями.
  []
 
 
-Underfull \hbox (badness 2142) in paragraph at lines 859--871
-\TU/Tahoma(4)/b/it/10 дає відповіді, наскільки велика ця різниця/вплив. В практичній площині не тільки
+Underfull \hbox (badness 1303) in paragraph at lines 983--991
+\TU/Tahoma(4)/m/it/10 спостерігався. Поріг, який визначає, наскільки малим має бути \TU/CourierNew(2)/m/n/10 p-значення\TU/Tahoma(4)/m/it/10 , щоб не вірити H[] ,
  []
 
-<../../Desktop/R_course/data_types.png, id=166, 963.6pt x 571.38469pt>
+<../../Desktop/R_course/data_types.png, id=187, 963.6pt x 571.38469pt>
 File: ../../Desktop/R_course/data_types.png Graphic file (type png)
 <use ../../Desktop/R_course/data_types.png>
-Package luatex.def Info: ../../Desktop/R_course/data_types.png  used on input line 886.
-(luatex.def)             Requested size: 350.33727pt x 207.73848pt.
-[10<../../Desktop/R_course/data_types.png>] [11] [12] [13
+Package luatex.def Info: ../../Desktop/R_course/data_types.png  used on input line 1018.
+(luatex.def)             Requested size: 358.30386pt x 212.45525pt.
+[11<../../Desktop/R_course/data_types.png>] [12] [13]
+<instruction_data/nfi_plot.png, id=207, 968.61874pt x 468.75125pt>
+File: instruction_data/nfi_plot.png Graphic file (type png)
+<use instruction_data/nfi_plot.png>
+Package luatex.def Info: instruction_data/nfi_plot.png  used on input line 1126.
+(luatex.def)             Requested size: 383.89868pt x 185.78055pt.
+[14
 
 
-]
-Overfull \hbox (19.33534pt too wide) in paragraph at lines 1051--1051
-[][]\TU/Tahoma(4)/b/it/10 2.4 Перевірка припущень лля однофакторного дисперсійного аналізу з повторними вимірюваннями
+<./instruction_data/nfi_plot.png>]
+Overfull \hbox (7.88606pt too wide) in paragraph at lines 1182--1182
+[][]\TU/Tahoma(4)/b/it/10 2.4 Перевірка припущень для однофакторного дисперсійного аналізу з повторними вимірюваннями
  []
 
-[14]
-<instructions_files/figure-latex/ba_boxplot-1.pdf, id=215, 361.35pt x 216.81pt>
+
+Underfull \hbox (badness 1264) in paragraph at lines 1191--1197
+[]\TU/Tahoma(4)/m/it/10 Для дискретних значень осі Х, функція \TU/CourierNew(2)/m/n/10 stat_summary(aes(group=1)) \TU/Tahoma(4)/m/it/10 дозволяє згрупувати і
+ []
+
+[15]
+<instructions_files/figure-latex/ba_boxplot-1.pdf, id=238, 361.35pt x 216.81pt>
 File: instructions_files/figure-latex/ba_boxplot-1.pdf Graphic file (type pdf)
 <use instructions_files/figure-latex/ba_boxplot-1.pdf>
-Package luatex.def Info: instructions_files/figure-latex/ba_boxplot-1.pdf  used on input line 1091.
+Package luatex.def Info: instructions_files/figure-latex/ba_boxplot-1.pdf  used on input line 1222.
 (luatex.def)             Requested size: 361.34912pt x 216.80946pt.
-[15<./instructions_files/figure-latex/ba_boxplot-1.pdf>]
-<instructions_files/figure-latex/normality-1.pdf, id=250, 505.89pt x 252.945pt>
+[16<./instructions_files/figure-latex/ba_boxplot-1.pdf>]
+<instructions_files/figure-latex/normality-1.pdf, id=273, 505.89pt x 252.945pt>
 File: instructions_files/figure-latex/normality-1.pdf Graphic file (type pdf)
 <use instructions_files/figure-latex/normality-1.pdf>
-Package luatex.def Info: instructions_files/figure-latex/normality-1.pdf  used on input line 1154.
+Package luatex.def Info: instructions_files/figure-latex/normality-1.pdf  used on input line 1285.
 (luatex.def)             Requested size: 505.88875pt x 252.94438pt.
+[17<./instructions_files/figure-latex/normality-1.pdf>] [18]
 
-Overfull \hbox (5.40475pt too wide) in paragraph at lines 1154--1155
+LaTeX Font Warning: Font shape `TU/Tahoma(1)/m/it' undefined
+(Font)              using `TU/Tahoma(1)/m/n' instead on input line 1394.
+
+LaTeX Font Info:    Font shape `TU/Tahoma(1)/m/n' will be
+(Font)              scaled to size 10.0pt on input line 1394.
+LaTeX Font Info:    Font shape `TU/Tahoma(1)/m/it' will be
+(Font)              scaled to size 7.0pt on input line 1394.
+LaTeX Font Info:    Font shape `TU/Tahoma(1)/m/it' will be
+(Font)              scaled to size 5.0pt on input line 1394.
+LaTeX Font Info:    Font shape `TU/Tahoma(1)/m/n' will be
+(Font)              scaled to size 7.0pt on input line 1394.
+LaTeX Font Info:    Font shape `TU/Tahoma(1)/m/n' will be
+(Font)              scaled to size 5.0pt on input line 1394.
+
+Underfull \hbox (badness 5578) in paragraph at lines 1446--1463
+\TU/Tahoma(4)/m/it/10 спостереження. Тому був застосований однофакторний дисперсійний аналіз з повторюваними
+ []
+
+[19]
+Underfull \hbox (badness 2065) in paragraph at lines 1480--1487
+\TU/Tahoma(4)/m/it/10 допомогою функцій \TU/CourierNew(2)/m/n/10 apa_print() /apa_table() \TU/Tahoma(4)/m/it/10 можна дізнатися, що саме треба включати.
+ []
+
+[20]
+<instructions_files/figure-latex/allotree_plot-1.pdf, id=356, 469.755pt x 325.215pt>
+File: instructions_files/figure-latex/allotree_plot-1.pdf Graphic file (type pdf)
+<use instructions_files/figure-latex/allotree_plot-1.pdf>
+Package luatex.def Info: instructions_files/figure-latex/allotree_plot-1.pdf  used on input line 1528.
+(luatex.def)             Requested size: 469.75386pt x 325.2142pt.
+[21<./instructions_files/figure-latex/allotree_plot-1.pdf>]
+Underfull \hbox (badness 3792) in paragraph at lines 1564--1571
+[]\TU/Tahoma(4)/m/it/10 Як правило, розподіл фітомаси дерев відхиляється від нормального і потребує логарифмічної
+ []
+
+<instructions_files/figure-latex/ggpairs-1.pdf, id=384, 433.62pt x 433.62pt>
+File: instructions_files/figure-latex/ggpairs-1.pdf Graphic file (type pdf)
+<use instructions_files/figure-latex/ggpairs-1.pdf>
+Package luatex.def Info: instructions_files/figure-latex/ggpairs-1.pdf  used on input line 1604.
+(luatex.def)             Requested size: 433.61894pt x 433.61894pt.
+[22] [23<./instructions_files/figure-latex/ggpairs-1.pdf>]
+Overfull \hbox (9.12288pt too wide) in paragraph at lines 1666--1678
+\TU/Tahoma(4)/m/it/10 вбудованій функції логарифмічного зв''язку для нормального розподілу: \TU/CourierNew(2)/m/n/10 family=gaussian(link='log')\TU/Tahoma(4)/m/it/10 .
+ []
+
+[24] [25] [26]
+LaTeX Font Info:    Font shape `TU/Tahoma(1)/m/it' will be
+(Font)              scaled to size 10.0pt on input line 1859.
+
+Overfull \hbox (93.03352pt too wide) detected at line 1885
+[]          []\TU/CourierNew(2)/m/n/9 cap-tion =[] []"Таблиця 4. Трансформовані коефіцієнти і довірчі інтервали алометричного рівняння фітомаси"[]) 
+ []
+
+[27]
+<instructions_files/figure-latex/diagnostics-1.pdf, id=452, 505.89pt x 361.35pt>
+File: instructions_files/figure-latex/diagnostics-1.pdf Graphic file (type pdf)
+<use instructions_files/figure-latex/diagnostics-1.pdf>
+Package luatex.def Info: instructions_files/figure-latex/diagnostics-1.pdf  used on input line 1955.
+(luatex.def)             Requested size: 505.88875pt x 361.34912pt.
+[28] [29<./instructions_files/figure-latex/diagnostics-1.pdf>]
+Overfull \hbox (34.22395pt too wide) in paragraph at lines 2076--2076
+[]\TU/CourierNew(2)/m/n/10 ##  $ species    : chr  "Quercus robur" "Quercus robur" "Quercus robur" "Quercus robur" ...[] 
+ []
+
+[30]
+Underfull \hbox (badness 10000) in paragraph at lines 2079--2079
+[]\TU/CourierNew(2)/m/n/10 ##  $ longitude  : num  -7.95 -7.95 -7.95 -7.95 -7.95 -7.95 -7.95 -7.95 -7.95 -
+ []
+
+
+Underfull \hbox (badness 1655) in paragraph at lines 2097--2104
+\TU/CourierNew(2)/m/n/10 = "response"\TU/Tahoma(4)/m/it/10 . Зауважте, що \TU/CourierNew(2)/m/n/10 type = "response" \TU/Tahoma(4)/m/it/10 без \TU/CourierNew(2)/m/n/10 newdata\TU/Tahoma(4)/m/it/10 , а тільки з моделлю не буде
+ []
+
+
+Overfull \hbox (16.22102pt too wide) in paragraph at lines 2108--2108
+[]\TU/CourierNew(2)/m/n/10 ##  $ year                  : int  2009 2009 2009 2009 2009 2009 2009 2010 2010 2010 ...[] 
+ []
+
+
+Overfull \hbox (4.21907pt too wide) in paragraph at lines 2111--2111
+[]\TU/CourierNew(2)/m/n/10 ##  $ province_name_original: chr  "Cantabria" "Cantabria" "Cantabria" "Cantabria" ...[] 
+ []
+
+
+Overfull \hbox (100.2347pt too wide) in paragraph at lines 2113--2113
+[]\TU/CourierNew(2)/m/n/10 ##  $ tree_sp_name          : chr  "Quercus robur" "Quercus robur" "Quercus robur" "Quercus robur" ...[] 
+ []
+
+
+Overfull \hbox (130.83968pt too wide) detected at line 2130
+[]\TU/CourierNew(2)/m/n/9 biomass_pre-dict-ed[]=[][]\TU/CourierNew(2)/b/n/9 da-ta.frame[]\TU/CourierNew(2)/m/n/9 ([]\TU/CourierNew(2)/b/n/9 predict[]\TU/CourierNew(2)/m/n/9 (fit2, []new-da-ta=[]nfi_ex-tend-ed[[]\TU/CourierNew(2)/b/n/9 -[][]c[]\TU/CourierNew(2)/m/n/9 ([]87[]), []\TU/CourierNew(2)/b/n/9 c[]\TU/CourierNew(2)/m/n/9 ([]8[],[]18[])], []type =[] []"re-sponse"[], []se.fit =[] []TRUE[]))[]\TU/CourierNew(2)/b/n/9 %>%[] 
+ []
+
+[31]
+Underfull \hbox (badness 3199) in paragraph at lines 2149--2154
+[]\TU/Tahoma(4)/m/it/10 Отримані таблиці передбачених результатів об''єднаємо з даними інвентаризації. Це дозволить
+ []
+
+<instructions_files/figure-latex/prediction-1.pdf, id=536, 542.025pt x 397.485pt>
+File: instructions_files/figure-latex/prediction-1.pdf Graphic file (type pdf)
+<use instructions_files/figure-latex/prediction-1.pdf>
+Package luatex.def Info: instructions_files/figure-latex/prediction-1.pdf  used on input line 2191.
+(luatex.def)             Requested size: 542.02367pt x 397.48402pt.
+
+Overfull \hbox (30.15875pt too wide) in paragraph at lines 2191--2192
  [][] 
  []
 
-[16<./instructions_files/figure-latex/normality-1.pdf>] [17]
+[32] [33<./instructions_files/figure-latex/prediction-1.pdf>]
+<instructions_files/figure-latex/goodness-fit-1.pdf, id=598, 505.89pt x 252.945pt>
+File: instructions_files/figure-latex/goodness-fit-1.pdf Graphic file (type pdf)
+<use instructions_files/figure-latex/goodness-fit-1.pdf>
+Package luatex.def Info: instructions_files/figure-latex/goodness-fit-1.pdf  used on input line 2236.
+(luatex.def)             Requested size: 505.88875pt x 252.94438pt.
 
-LaTeX Font Warning: Font shape `TU/Tahoma(1)/m/it' undefined
-(Font)              using `TU/Tahoma(1)/m/n' instead on input line 1259.
-
-LaTeX Font Info:    Font shape `TU/Tahoma(1)/m/n' will be
-(Font)              scaled to size 10.0pt on input line 1259.
-LaTeX Font Info:    Font shape `TU/Tahoma(1)/m/it' will be
-(Font)              scaled to size 7.0pt on input line 1259.
-LaTeX Font Info:    Font shape `TU/Tahoma(1)/m/it' will be
-(Font)              scaled to size 5.0pt on input line 1259.
-LaTeX Font Info:    Font shape `TU/Tahoma(1)/m/n' will be
-(Font)              scaled to size 7.0pt on input line 1259.
-LaTeX Font Info:    Font shape `TU/Tahoma(1)/m/n' will be
-(Font)              scaled to size 5.0pt on input line 1259.
-[18]
-Overfull \hbox (12.5995pt too wide) detected at line 1356
-[]  []\TU/CourierNew(2)/m/n/9 cap-tion =[] []"Результати однофакторного дисперсійного аналізу з повторними вимірюваннями ANO-VA"[]) 
+Underfull \hbox (badness 2426) in paragraph at lines 2248--2260
+\TU/Tahoma(4)/m/it/10 алометричного рівняння і передбачення фітомаси виду в сусідньому регіоні Кантабрія, Іспанія,
  []
 
-[19] (./instructions.aux)
+[34<./instructions_files/figure-latex/goodness-fit-1.pdf>]
+Underfull \hbox (badness 1152) in paragraph at lines 2260--2272
+[]\TU/Tahoma(4)/m/it/10 Модель задовольняє всім основним припущенням: і) незалежності спостережень; іі) нормальності
+ []
+
+[35]
+Overfull \hbox (124.2386pt too wide) in paragraph at lines 2335--2335
+[]\TU/CourierNew(2)/m/n/10 ## names       :           NOM_MUN CO_INE_PRO CO_INE_MUN Shape_Leng  Shape_Area NOM_PARQUE      d_NOM_PARQ[] 
+ []
+
+
+Overfull \hbox (124.2386pt too wide) in paragraph at lines 2336--2336
+[]\TU/CourierNew(2)/m/n/10 ## type        :             <chr>      <chr>      <chr>      <num>       <num>      <chr>           <chr>[] 
+ []
+
+
+Overfull \hbox (124.2386pt too wide) in paragraph at lines 2337--2337
+[]\TU/CourierNew(2)/m/n/10 ## values      : Oseja de Sajambre         24      24106    37910.9 7.17732e+07         05 Parque Naciona~[] 
+ []
+
+
+Overfull \hbox (124.2386pt too wide) in paragraph at lines 2338--2338
+[]\TU/CourierNew(2)/m/n/10 ##                 Posada de Vald~         24      24116    60689.3 1.64031e+08         05 Parque Naciona~[] 
+ []
+
+
+Overfull \hbox (124.2386pt too wide) in paragraph at lines 2339--2339
+[]\TU/CourierNew(2)/m/n/10 ##                          Amieva         33      33003    59927.6 1.14969e+08         05 Parque Naciona~[] 
+ []
+
+
+Overfull \hbox (16.22102pt too wide) in paragraph at lines 2376--2384
+[]\TU/CourierNew(2)/m/n/10 {r, utm, echo=FALSE, message=FALSE, warning=FALSE,  out.width="50%", fig.align="center",
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2376--2384
+\TU/CourierNew(2)/m/n/10 fig.cap="Коди північної універсальної проєкції Меркатора UTM (EPSG:326XX) в Європі."}
+ []
+
+
+Overfull \hbox (34.22395pt too wide) in paragraph at lines 2376--2384
+\TU/CourierNew(2)/m/n/10 knitr::include_graphics("C:/Users/Roksolana/Documents/R_course/instruction_data/utm_n.png")
+ []
+
+[36] [37]
+Overfull \hbox (60.62825pt too wide) detected at line 2500
+[]\TU/CourierNew(2)/m/n/9 osm_tiles []=[] []\TU/CourierNew(2)/b/n/9 get_tiles[]\TU/CourierNew(2)/m/n/9 (picos_web, []provider =[] []"Open-StreetMap"[], []zoom =[] []13[], []crop =[] []TRUE[], []cachedir =[] []\TU/CourierNew(2)/b/n/9 tem-pdir[]\TU/CourierNew(2)/m/n/9 ()) 
+ []
+
+<instructions_files/figure-latex/vector-map-1.pdf, id=684, 361.35pt x 252.945pt>
+File: instructions_files/figure-latex/vector-map-1.pdf Graphic file (type pdf)
+<use instructions_files/figure-latex/vector-map-1.pdf>
+Package luatex.def Info: instructions_files/figure-latex/vector-map-1.pdf  used on input line 2519.
+(luatex.def)             Requested size: 361.34912pt x 252.94438pt.
+[38] [39<./instructions_files/figure-latex/vector-map-1.pdf>] [40] [41] (./instructions.aux)
  ***********
 LaTeX2e <2026-11-01>
-L3 programming layer <2026-09-09>
+L3 programming layer <2026-12-02>
  ***********
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
+
+LaTeX Warning: There were undefined references.
+
 )
 
 Here is how much of LuaTeX's memory you used:
- 39942 strings out of 475522
+ 40402 strings out of 475436
  156684,1648299 words of node,token memory allocated
- 2085 words of node memory still in use:
-   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 514 attribute, 66 glue_spec, 257 attribute_list, 2 write, 1 user_defined, 1 pdf_action nodes
-   avail lists: 1:5,2:23449,3:1367,4:458,5:406,6:134,7:10751,8:12,9:1348,10:13,11:99
- 61905 multiletter control sequences out of 65536+600000
- 131 fonts using 84341815 bytes
- 106i,14n,122p,1799b,653s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<c:/Windows/Fonts/tahoma.ttf><c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf><c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf><c:/Windows/Fonts/cour.ttf><c:/Windows/Fonts/courbd.ttf><c:/Windows/Fonts/tahomabd.ttf><c:/Windows/Fonts/tahoma.ttf>
-Output written on instructions.pdf (19 pages, 1307562 bytes).
+ 3759 words of node memory still in use:
+   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 1051 attribute, 68 glue_spec, 525 attribute_list, 2 write, 1 user_defined, 10 pdf_action nodes
+   avail lists: 1:4,2:22668,3:1490,4:652,5:805,6:125,7:10751,8:136,9:1348,10:18,11:411
+ 62210 multiletter control sequences out of 65536+600000
+ 138 fonts using 87630619 bytes
+ 106i,14n,122p,1799b,660s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<c:/Windows/Fonts/couri.ttf><c:/Windows/Fonts/tahoma.ttf><c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf><c:/Users/Roksolana/AppData/Roaming/TinyTeX/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf><c:/Windows/Fonts/courbd.ttf><c:/Windows/Fonts/cour.ttf><c:/Windows/Fonts/tahomabd.ttf><c:/Windows/Fonts/tahoma.ttf>
+Output written on instructions.pdf (41 pages, 2440531 bytes).
 
-PDF statistics: 385 PDF objects out of 1000 (max. 8388607)
- 314 compressed objects within 4 object streams
- 196 named destinations out of 1000 (max. 1048576)
+PDF statistics: 864 PDF objects out of 1000 (max. 8388607)
+ 720 compressed objects within 8 object streams
+ 416 named destinations out of 1000 (max. 1048576)
  16 words of extra memory for PDF output out of 10000 (max. 100000000)
 
